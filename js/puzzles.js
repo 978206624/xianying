@@ -434,6 +434,13 @@ const Puzzles = {
   },
 
   async _faceSolved() {
+    // 有补脸完成图就换上，停一下再收起 / show the finished face if the art exists
+    if (typeof Art !== 'undefined' && Art.has('photo-done')) {
+      const im = document.querySelector('.photo-wrap img');
+      if (im) im.src = 'assets/bg/bride-photo-done.webp';
+      document.querySelectorAll('.face-zone').forEach(z => z.classList.add('hidden'));
+      await wait(1600);
+    }
     await wait(600);
     $('photo-overlay').classList.remove('show');
     Items.remove('photoFaceless');

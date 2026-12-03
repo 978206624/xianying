@@ -25,19 +25,19 @@
     </section>
 
     <div id="area-name">大堂</div>
+
+    <!-- ============ HUD（叠在舞台顶部）/ HUD over the stage top ============ -->
+    <header id="hud">
+      <div id="clock" title="挂钟 · 午夜 12 点前离开">11:00</div>
+      <div id="hud-actions">
+        <button id="audio-toggle" type="button" title="音效开关（默认静音）">🔇</button>
+        <button id="notebook-btn" type="button" title="线索本">线索本</button>
+      </div>
+    </header>
+
+    <!-- ============ 消息条（舞台底部）/ Message bar ============ -->
+    <div id="msgbar" role="status" aria-live="polite"></div>
   </div>
-
-  <!-- ============ HUD ============ -->
-  <header id="hud">
-    <div id="clock" title="挂钟 · 午夜 12 点前离开">🕘 11:00</div>
-    <div id="hud-actions">
-      <button id="audio-toggle" type="button" title="音效开关（默认静音）">🔇</button>
-      <button id="notebook-btn" type="button" title="线索本">线索本</button>
-    </div>
-  </header>
-
-  <!-- ============ 消息条 / Message bar ============ -->
-  <div id="msgbar" role="status" aria-live="polite"></div>
 
   <!-- ============ 背包 / Inventory ============ -->
   <footer id="inventory">
@@ -49,7 +49,7 @@
 <!-- ============ 开场叠层 / Intro overlay（打字机） ============ -->
 <div id="intro-overlay" class="overlay show">
   <div class="overlay-inner">
-    <h1 class="game-title">显 影</h1>
+    <h1 class="game-title">显影<span class="title-seal">时光<br>照相</span></h1>
     <!-- 序幕 1：手机聊天记录 / phone messages -->
     <div id="intro-chat" aria-live="polite"></div>
     <button id="intro-chat-next" class="overlay-btn hidden" type="button">放下手机</button>
@@ -70,10 +70,13 @@
 
 <!-- ============ 对话/独白叠层 / Monologue overlay ============ -->
 <div id="monologue" class="overlay">
-  <div class="overlay-inner">
+  <div class="overlay-inner dialog">
     <img id="monologue-img" class="portrait hidden" alt="">
-    <p id="monologue-text"></p>
-    <button id="monologue-next" class="overlay-btn" type="button">……</button>
+    <div id="monologue-box">
+      <span id="monologue-name" class="hidden"></span>
+      <p id="monologue-text"></p>
+      <button id="monologue-next" type="button" aria-label="继续">▾</button>
+    </div>
   </div>
 </div>
 
@@ -172,6 +175,7 @@
 <script src="js/state.js"></script>
 <script src="js/scene.js"></script>
 <script src="js/items.js"></script>
+<script src="js/art.js"></script>
 <script src="js/puzzles.js"></script>
 <script src="js/notebook.js"></script>
 <script src="js/audio.js"></script>

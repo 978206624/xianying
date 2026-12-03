@@ -123,7 +123,11 @@ function renderInventory() {
     b.type = 'button';
     b.className = 'inv-item' + (state.selectedItem === id ? ' selected' : '');
     b.title = it.name;
-    b.innerHTML = it.icon + '<span class="tip">' + it.name + '：' + itemDesc(it) + '</span>';
+    // 有生成的道具图就用图，否则用内联 SVG / painted icon if available, else SVG
+    const icon = (typeof Art !== 'undefined' && Art.has('item-' + id))
+      ? '<img class="inv-art" src="assets/items/' + id + '.webp" alt="">'
+      : it.icon;
+    b.innerHTML = icon + '<span class="tip">' + it.name + '：' + itemDesc(it) + '</span>';
     b.onclick = () => Items.select(id);
     host.appendChild(b);
   }

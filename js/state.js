@@ -58,7 +58,7 @@ function clockText() {
 function renderClock() {
   const el = document.getElementById('clock');
   if (!el) return;
-  el.textContent = '🕘 ' + clockText();
+  el.textContent = clockText();
   el.classList.toggle('urgent', state.clockMin >= 11 * 60 + 45);
 }
 
@@ -87,6 +87,13 @@ function msg(text, ms = 3200) {
  * lines: 字符串数组，或 { text, img } 对象（img 为立绘路径）。
  * Strings, or { text, img } for a portrait. */
 
+/** 立绘 → 说话人名牌 / portrait → speaker name tag */
+const SPEAKERS = {
+  'assets/characters/lin-xiaoyue.webp': '林晓月',
+  'assets/characters/shen-nianzi.webp': '沈念慈',
+  'assets/characters/supporting.webp': '陈教授'
+};
+
 const monologue = {
   show(lines) {
     if (typeof lines === 'string') lines = [lines];
@@ -95,17 +102,18 @@ const monologue = {
       const p = document.getElementById('monologue-text');
       const img = document.getElementById('monologue-img');
       const btn = document.getElementById('monologue-next');
+      const nameEl = document.getElementById('monologue-name');
+      const box = document.getElementById('monologue-box');
       let i = 0;
+      let shownAt = Date.now();
       const render = (idx) => {
-        const line = lines[idx];
-        if (typeof line === 'object' && line) {
-          p.textContent = line.text;
-          if (line.img) { img.src = line.img; img.classList.remove('hidden'); }
-          else img.classList.add('hidden');
-        } else {
-          p.textContent = line;
-          img.classList.add('hidden');
-        }
+        const line = (typeof lines[idx] === 'object' && lines[idx]) ? lines[idx] : { text: lines[idx] };
+        p.textContent = line.text;
+        if (line.img) { img.src = line.img; img.classList.remove('hidden'); }
+        else img.classList.add('hidden');
+        const who = line.name || (line.img && SPEAKERS[line.img]) || '';
+        if (nameEl) { nameEl.textContent = who; nameEl.classList.toggle('hidden', !who); }
+        if (box) box.classList.toggle('narration', !who); // 旁白/内心：无名牌
       };
       render(0);
       ov.classList.add('show');
@@ -113,12 +121,20 @@ const monologue = {
         ov.classList.remove('show');
         img.classList.add('hidden');
         btn.onclick = null;
+        ov.onclick = null;
         resolve();
       };
       btn.onclick = () => {
         i += 1;
+        shownAt = Date.now();
         if (i >= lines.length) finish();
         else render(i);
+      };
+      // 点对话框任意处翻页；刚弹出时忽略同一次点按的 click / tap anywhere, but
+      // ignore the click that belongs to the tap which opened the dialog
+      ov.onclick = (e) => {
+        if (e.target === btn || Date.now() - shownAt < 350) return;
+        btn.onclick();
       };
     });
   }

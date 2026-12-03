@@ -117,6 +117,7 @@ function startGame() {
 function boot() {
   Scene.init();
   Puzzles.init();
+  Art.probe();
   renderClock();
   renderInventory();
   renderNotebook();

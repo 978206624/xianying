@@ -32,6 +32,7 @@ const Endings = {
     } else {
       txt.textContent = TXT.trueEnding;
     }
+    ov.dataset.type = isBad ? 'bad' : 'true'; // CSS 按类型换结局底图 / ending art
     stats.textContent = '用时 / time: ' + Endings.elapsedText();
     rollback.classList.toggle('hidden', !isBad || !state.snapshot);
     restart.textContent = isBad ? '重新开始' : '再玩一次';

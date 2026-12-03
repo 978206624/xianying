@@ -47,6 +47,10 @@ css/style.css     全部样式
 js/               state / scene / items / puzzles / notebook / audio / endings / main
 assets/bg/        场景图（大堂、暗房、镜中婚礼、新娘出嫁照）
 assets/characters/ 角色设定图（林晓月、沈念慈、老周与陈教授）
+assets/items/     道具图标（生成图，缺省时用内联 SVG）
+assets/ui/        界面材质（宣纸 / 暗木 / 印章，缺省时用 CSS）
+tools/            生图清单 art-manifest.mjs 与脚本 gen-art.mjs（仅开发期）
+docs/ART_PROMPTS.md 生图提示词与构图（由清单生成）
 STORY_DESIGN.md   剧情、台词、谜题答案的唯一来源
 .kiro/            Kiro 工作目录（steering / specs / hooks）
 ```
