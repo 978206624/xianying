@@ -1,72 +1,149 @@
-# 《显影》 Xianying — 时光照相馆 · 中式恐怖解谜网页游戏
+# 《显影》 Xianying — 时光照相馆
 
-> Kiroween 2026 Costume Contest 参赛作品 / An original Chinese-horror point-and-tap
-> escape-room web game, a tribute to the *Paper Bride*-style genre (fully original story & art).
+**A Chinese folk-horror escape-room game for your phone.** Built with Kiro for **Kiroween 2026 · Costume Contest**.
 
-## 玩法 / Gameplay
+### ▶ Play now: **https://978206624.github.io/xianying/**
 
-2026 年周五深夜，民俗学学生**林晓月**为了学年论文走进「时光照相馆」，底片显影的
-瞬间被困进 1937 年与 2026 年之间的世界。午夜 12 点前，完成沈念慈等了九十年的
-仪式——**把名字写回去、把照片挂回去**。
+Phone, portrait, sound on (🔇 at the top right). Desktop works too. About 15–20 minutes. The game text is Chinese; an
+English walkthrough is [below](#english-walkthrough).
 
-- 点按场景热点调查，拾取物品进背包；在背包里选中物品，再点场景使用
-- 四道链式解锁的谜题（暗房红灯 / 镜中藏数 / 补脸 / 送她走），每解开一题挂钟前进 15 分钟
-- 双结局：坏结局·替身（烧照片或写错名字触发，可反复回溯到 11:45）与真结局·记住（+ 尾声彩蛋）
-- 线索本里有折叠提示，卡住时可以看一眼
-- 流程约 15–20 分钟；桌面鼠标与手机触摸均可完整通关
-- 音效为 WebAudio 合成，默认静音，可随时开关
+<p>
+<img src="docs/screenshots/01-title.jpg" width="160" alt="Title screen">
+<img src="docs/screenshots/02-develop.jpg" width="160" alt="The print develops; a veiled bride behind the counter">
+<img src="docs/screenshots/03-lobby-lin.jpg" width="160" alt="Lin Xiaoyue in the lobby">
+<img src="docs/screenshots/04-darkroom.jpg" width="160" alt="Darkroom with three red lamps">
+<img src="docs/screenshots/05-push-lid.jpg" width="160" alt="Push the chest lid open">
+</p>
+<p>
+<img src="docs/screenshots/06-key.jpg" width="160" alt="Drag the key into the padlock">
+<img src="docs/screenshots/07-phone-reflection.jpg" width="160" alt="A bride reflected in the dead phone">
+<img src="docs/screenshots/08-veiled-bride.jpg" width="160" alt="The veiled bride speaks through the mirror">
+<img src="docs/screenshots/09-true-ending.jpg" width="160" alt="True ending at dawn">
+</p>
 
-> The game is a single static page: tap hotspots to investigate, pick up items,
-> use them on the right spots, and solve four chained puzzles before midnight.
-> Two endings; the bad ending can be rolled back instead of restarting.
+## The story
 
-## 运行方法 / How to run
+December 2026, Friday, 11 p.m. Folklore student **Lin Xiaoyue** goes alone to an old photo studio that is about to be
+demolished. The keeper left her the key and one strange text: *"Don't burn anything tonight. Hang it back."*
+She develops an old negative in the darkroom. The print shows this lobby, the clock at eleven, and a bride standing
+behind the counter. The door shuts behind her.
 
-无需构建、无依赖、无后端：
+Before midnight she has to finish a ritual a bride from 1937 has waited ninety years for. That bride is
+**Shen Nianci**, and her face is missing from her own wedding photo.
+
+## What makes it a costume
+
+The spooky design *is* the interface. Every scare is attached to a real piece of game state:
+
+- **Title screen that develops like a photograph.** The brush-lettered 「显影」 fades in from over-exposed white to ink,
+  with a red double exposure. The bride appears in the upstairs window every eleven seconds.
+- **Opening cut-scene.** Push in on the shopfront → the print develops in a red-lit tray and a veiled bride surfaces
+  behind the counter → the door slams and the screen jolts.
+- **Every object has its own painted close-up** (20 of them) with the investigation line underneath.
+- **Open things with your hands.** Spin the brass wheels of the combination lock, push the chest lid up, drag the key
+  into the padlock and swipe to turn it, pull the drawer, drag the loose brick out of the wall. After you open
+  something, the room art changes to match.
+- **Fear rises with the clock.** Each solved puzzle moves the clock 15 minutes. The lobby gets darker and the lamps
+  stutter more often. At 11:30 the lights die twice.
+- **Nine one-time scares.** A face surfaces between the window bars; a figure flits behind the mirror's dust; the dead
+  phone screen reflects a bride standing behind you; after you restore her face she is suddenly *in* the family photo;
+  the clock hands spin backwards; idle too long and someone knocks on the front door.
+- **The bride has no face until you give her one.** Every glimpse of Shen before the face puzzle is veiled. The first
+  time you see her face is the moment you paint it back.
+
+## Puzzles
+
+Four chained puzzles. Each one moves the clock 15 minutes toward midnight.
+
+1. **Darkroom lamps.** Light the three lamps 生 / 死 / 归 in the right order.
+2. **Number in the mirror.** Wipe the mirror and read the date on the bride's fan, then open the four-wheel lock.
+3. **Give her back her face.** Paint lips, brows and eyes onto the blank bride photo in the order the makeup scroll gives.
+4. **Send her home.** The obvious move is to burn the photo. That is the trap.
+
+Two endings. The bad ending (*Substitute*) can be rolled back without restarting. The true ending (*Remembered*) has
+an epilogue twist.
+
+## English walkthrough
+
+<details><summary>Spoilers: full solution</summary>
+
+1. Lobby: the **price list** (tap twice) and the darkroom **torn page** both say *"Death first, then life, then you
+   may return."* In the darkroom, light **死 (centre) → 生 (left) → 归 (right)**. Then pull the loose brick: you get
+   the **wedding negative** and a note, *"I lost my face. Help me find it."* Put the negative in the **developing tray**.
+2. Take the **handkerchief** from the half-open counter drawer and use it on the **dressing mirror**. The bride's fan
+   reads 冬月初七, the 7th day of the 11th lunar month. Open the chest with **1107**. Inside: diary, rouge, brush,
+   brass key. The key opens the **small drawer**, which holds a genealogy page with her name struck out.
+3. With rouge and brush in the bag, tap the **photo stand** in the darkroom. The makeup scroll says *"vermilion first,
+   distant mountains next, autumn water last"*, so paint **lips → brows → eyes**.
+4. Don't burn it. Select the **brush** and then the **photo** to write a name on the back. Choose **沈念慈**
+   (her own name). 林晓月 (your name) and 陆沈氏 (her married name) are traps. Then hang the photo in the **empty
+   frame** on the right wall.
+
+</details>
+
+## Run it locally
+
+No build step, no dependencies, no backend. It works offline.
 
 ```bash
-# 任选其一 / either way:
-python3 -m http.server 8000     # 然后打开 http://localhost:8000
-# 或直接用浏览器打开 index.html / or just open index.html in a browser
+python3 -m http.server 8000     # open http://localhost:8000
+node test/smoke.js              # headless full playthrough: every puzzle, both bad endings, rollback, true ending
 ```
 
-离线可玩：页面不请求任何外部资源（CDN、字体、脚本均无外链）。
+## Built with Kiro
 
-开发自检 / dev checks：
-
-```bash
-node --check js/*.js   # 语法检查 / syntax
-node test/smoke.js     # 无头全流程烟测（T2→T5、两种坏结局与多次回溯、真结局）/ headless full-run smoke
-```
-
-## 开发 / Development
+The whole game (code, tools and art pipeline) was built in Kiro during the contest. See **[KIRO.md](KIRO.md)**:
+spec-driven start (`.kiro/specs/`), steering rules (`.kiro/steering/`), agent hooks (`.kiro/hooks/`), sub-agents,
+Playwright via MCP, and an image pipeline Kiro wrote for itself.
 
 ```
-index.html        唯一入口
-css/style.css     全部样式
-js/               state / scene / items / puzzles / notebook / audio / endings / main
-assets/bg/        场景图（大堂、暗房、镜中婚礼、新娘出嫁照）
-assets/characters/ 角色设定图（林晓月、沈念慈、老周与陈教授）
-assets/items/     道具图标（生成图，缺省时用内联 SVG）
-assets/ui/        界面材质（宣纸 / 暗木 / 印章，缺省时用 CSS）
-tools/            生图清单 art-manifest.mjs 与脚本 gen-art.mjs（仅开发期）
-docs/ART_PROMPTS.md 生图提示词与构图（由清单生成）
-STORY_DESIGN.md   剧情、台词、谜题答案的唯一来源
-.kiro/            Kiro 工作目录（steering / specs / hooks）
+index.html            single entry point
+css/style.css         all styles
+js/state.js           state, message bar, dialogue, snapshot/rollback
+js/scene.js           lobby and darkroom hotspots
+js/items.js           items and inventory
+js/puzzles.js         the four puzzles
+js/notebook.js        clue book and hints
+js/endings.js         endings and epilogue
+js/fx.js              cut-scene, item peek, pickup fly-in, close-ups, opening animation, scene patches
+js/interact.js        hands-on opening: lock wheels, lid, key, drawer, brick
+js/eggs.js            rising tension and the nine scares
+js/audio.js           synthesized WebAudio SFX (muted by default)
+js/art.js             optional-art probing
+assets/               scenes, portraits, close-ups, items, UI textures, scene patches, font
+tools/                art manifest + generator (dev only), hook scripts
+test/                 headless smoke test
+STORY_DESIGN.md       story, dialogue and puzzle answers (single source of truth)
+.kiro/                specs / steering / hooks
 ```
 
-进度记录见 `PROGRESS.md`。提交按 `.kiro/specs/xianying/tasks.md` 的任务粒度进行：
-代码由 Kiro 编写，Muse 负责核验与推送（Kiro 使用说明见 `.kiro/steering/`）。
+## Credits and assets
 
-## 素材来源 / Assets
+- **Story, dialogue, puzzles:** original. A tribute to the Chinese folk-horror puzzle genre; no characters, story or
+  assets from any existing game.
+- **Art:** all 59 images in `assets/` (scenes, portraits and expression variants, close-ups, opened and empty states,
+  items, textures, scene patches) were AI-generated during the contest period with an OpenAI-compatible image model,
+  selected and placed by the team. Prompts are in [`docs/ART_PROMPTS.md`](docs/ART_PROMPTS.md). No text is painted into
+  any image; all lettering is HTML/CSS.
+- **Font:** [Ma Shan Zheng](https://fonts.google.com/specimen/Ma+Shan+Zheng) by Ma Shan Zheng, SIL Open Font License
+  1.1. A subset with only the title glyphs is bundled at `assets/fonts/` together with its licence.
+- **Sound:** synthesized in the browser with WebAudio. No recorded or third-party audio.
 
-- `assets/bg/` 四张场景图（大堂 / 暗房 / 镜中婚礼 / 新娘出嫁照）与
-  `assets/characters/` 三张角色设定图（林晓月 / 沈念慈 / 老周与陈教授）为比赛期间
-  用 AI 生成、经人工筛选与修改的原创美术；剧情、台词、谜题均为原创。
-- 未使用任何现有游戏的美术资产。All art was AI-generated during the contest
-  period and curated by the team; the story, dialogue and puzzles are fully
-  original. No third-party or *Paper Bride* assets are used.
+## License
 
-## 语言 / Language
+[MIT](LICENSE). The bundled font keeps its own licence (OFL 1.1, `assets/fonts/MaShanZheng-OFL.txt`).
 
-游戏内文字为中文；代码注释与本文档为中英双语（中文为主）。
+---
+
+## 中文简介
+
+2026 年 12 月的一个周五深夜，民俗学学生**林晓月**独自走进即将拆除的「时光照相馆」。底片显影的那一刻，她被困在
+1937 年与 2026 年之间。午夜 12 点前，她要完成沈念慈等了九十年的仪式：**把名字写回去，把照片挂回去**。
+
+- 手机竖屏优先，电脑也能玩；约 15–20 分钟；音效默认关闭，右上角开关。
+- 四道连环谜题：暗房红灯 / 镜中藏数 / 补脸 / 送她走；双结局，坏结局可以回溯，不用重开。
+- 亲手打开：拨密码转轮、推开箱盖、插钥匙转锁拉抽屉、抽出松砖。
+- 20 张物件近景、开场过场、9 个恐怖彩蛋；越接近午夜，大堂越暗。
+- 线索本里有折叠提示，卡住时可以看一眼。
+
+在线试玩：https://978206624.github.io/xianying/ · Kiro 使用说明：[KIRO.md](KIRO.md) · 剧情设计：[STORY_DESIGN.md](STORY_DESIGN.md)

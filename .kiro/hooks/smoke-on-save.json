@@ -1,0 +1,12 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Smoke test after editing game code",
+      "description": "After a game script or the test harness is saved, syntax-check every script and run the headless full-playthrough smoke test (node test/smoke.js). Presentation work must never break puzzle logic.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|/)(js|test)/[^/]+\\.js$",
+      "action": { "type": "command", "command": "sh tools/hooks/check.sh" }
+    }
+  ]
+}
