@@ -10,17 +10,20 @@
  *   node tools/gen-art.mjs --dry --only lobby     # 只打印请求，不调用
  *   node tools/gen-art.mjs --only lobby,darkroom --n 2   # 出候选到 art-candidates/<id>/<k>.webp
  *   node tools/gen-art.mjs --group 道具           # 按分组出图
- *   node tools/gen-art.mjs --pick lobby:2         # 把候选 2 拷到正式路径（assets/...）
+ *   node tools/gen-art.mjs --pick lobby:2         # 把候选 2 转 WebP 放到正式路径（assets/...）
+ *   node tools/gen-art.mjs --only bride-photo-done --from bride-photo:1   # 在候选上改图（/images/edits）
  *
  * 环境变量 / env（密钥只放环境变量，不写进仓库）:
  *   IMAGE_API_URL   默认 https://api.openai.com/v1/images/generations（OpenAI 兼容接口）
  *   IMAGE_API_KEY   必填 / required
  *   IMAGE_MODEL     默认 gpt-image-1
+ *   SHARP_DIR       可选：装有 sharp 的目录，--pick 时把 PNG 转成 WebP / optional, PNG→WebP on --pick
  * ============================================================ */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ART, SIZES, STYLE, fullPrompt, stageToSrcX } from './art-manifest.mjs';
+import { createRequire } from 'node:module';
+import { ART, SIZES, STYLE, TALL, fullPrompt, stageToSrcX } from './art-manifest.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CAND = path.join(ROOT, 'art-candidates');
@@ -39,6 +42,9 @@ function writeDoc() {
     '> 由 `node tools/gen-art.mjs --doc` 从 `tools/art-manifest.mjs` 生成，请改清单而不是改本文件。\n\n' +
     '## 规格\n\n' +
     '- 舞台固定 **9:16 竖屏**。场景图按 1024×1536（2:3）生成，显示时居中裁掉左右各约 7.8%，所以重要物件都在中间 84% 宽度内。\n' +
+    '- **实测（2026-12，gpt-image-2.5）**：接口不严格按 size 出图。竖版场景实际返回 941×1672（9:16），舞台整图显示、不裁切，' +
+    '`js/scene.js` 热点按成图实测坐标；所以竖版场景提示词里会再强调 9:16。PNG 由 `--pick` 转 WebP。' +
+    '`--from <id>:<k>` 走 `/images/edits`，`size=auto` 保持原图比例（补脸前后两张照片靠它对齐）。\n' +
     '- 立绘、道具、印章用**透明背景**；场景与底纹不透明。全部输出 WebP。\n' +
     '- 画面里**不出现任何文字**：灯下的「生/死/归」、价目表、妆容图、铭牌等文字都由游戏用 CSS 叠加，避免生图写错字。\n' +
     '- 提示词只描述画风特征，不写任何现有游戏名，保证原创。\n\n' +
@@ -71,13 +77,34 @@ async function generate(a, n) {
   } else {
     body.response_format = 'b64_json';
   }
-  if (flag('dry')) { console.log(a.id, JSON.stringify(body, null, 2)); return; }
+  // --from <id>:<k>：在已有候选上改图（/images/edits），保证构图一致
+  // --from <id>:<k>: edit an existing candidate so framing stays identical
+  const from = opt('from');
+  if (from) {
+    body.size = 'auto'; // 保持输入图比例 / keep the input's aspect ratio
+    body.prompt = 'Edit this exact image. Keep the composition, framing, border, aspect ratio, clothing, headdress and background identical; ' +
+      'change only what is described next. ' + body.prompt.replace(TALL, '');
+  }
+  if (flag('dry')) { console.log(a.id, from ? '(edit from ' + from + ')' : '', JSON.stringify(body, null, 2)); return; }
   if (!KEY) throw new Error('IMAGE_API_KEY 未设置 / not set');
-  const res = await fetch(URL_, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + KEY },
-    body: JSON.stringify(body)
-  });
+  let res;
+  if (from) {
+    const [fid, fk] = from.split(':');
+    const img = fs.readFileSync(path.join(CAND, fid, (fk || '1') + '.webp'));
+    const type = isWebp(img) ? 'image/webp' : 'image/png';
+    const fd = new FormData();
+    for (const [k, v] of Object.entries(body)) fd.append(k, String(v));
+    fd.append('image', new Blob([img], { type }), 'input.' + type.split('/')[1]);
+    res = await fetch(URL_.replace(/\/generations$/, '/edits'), {
+      method: 'POST', headers: { Authorization: 'Bearer ' + KEY }, body: fd
+    });
+  } else {
+    res = await fetch(URL_, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + KEY },
+      body: JSON.stringify(body)
+    });
+  }
   const text = await res.text();
   if (!res.ok) throw new Error(`${a.id}: HTTP ${res.status} ${text.slice(0, 300)}`);
   const data = JSON.parse(text).data || [];
@@ -95,22 +122,41 @@ async function generate(a, n) {
 }
 
 /* ---------------- 选定候选 / pick a candidate ---------------- */
-function pick(spec) {
+// 接口可能忽略 output_format 而返回 PNG；有 sharp 时转成真正的 WebP。
+// sharp 不是仓库依赖：可全局装，或用 SHARP_DIR 指向装有 sharp 的目录。
+// The API may ignore output_format and return PNG; convert with sharp if available.
+async function loadSharp() {
+  try { return (await import('sharp')).default; } catch {}
+  if (process.env.SHARP_DIR) {
+    try { return createRequire(path.join(path.resolve(process.env.SHARP_DIR), 'x.js'))('sharp'); } catch {}
+  }
+  return null;
+}
+const isWebp = (buf) => buf.slice(0, 4).toString() === 'RIFF' && buf.slice(8, 12).toString() === 'WEBP';
+
+async function pick(spec) {
   const [id, k] = spec.split(':');
   const a = ART.find(x => x.id === id);
   if (!a) throw new Error('unknown id ' + id);
   const src = path.join(CAND, id, (k || '1') + '.webp');
   const dst = path.join(ROOT, a.out);
   fs.mkdirSync(path.dirname(dst), { recursive: true });
-  fs.copyFileSync(src, dst);
-  console.log('picked', path.relative(ROOT, src), '→', a.out);
+  const buf = fs.readFileSync(src);
+  const sharp = isWebp(buf) ? null : await loadSharp();
+  if (sharp) {
+    await sharp(buf).webp({ quality: 82, alphaQuality: 90, effort: 5 }).toFile(dst);
+  } else {
+    if (!isWebp(buf)) console.warn('WARN 源图不是 WebP 且未找到 sharp，原样拷贝 / not WebP and no sharp, copying as-is');
+    fs.copyFileSync(src, dst);
+  }
+  console.log('picked', path.relative(ROOT, src), '→', a.out, Math.round(fs.statSync(dst).size / 1024) + 'KB');
 }
 
 /* ---------------- main ---------------- */
 (async () => {
   if (flag('doc')) return writeDoc();
   if (flag('list')) return ART.forEach(a => console.log(a.id.padEnd(20), a.group, a.title));
-  if (opt('pick')) return opt('pick').split(',').forEach(pick);
+  if (opt('pick')) { for (const s of opt('pick').split(',')) await pick(s); return; }
   const only = opt('only') ? opt('only').split(',') : null;
   const group = opt('group');
   const n = Number(opt('n', 1));

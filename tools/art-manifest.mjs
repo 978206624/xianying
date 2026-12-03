@@ -217,5 +217,9 @@ export function fullPrompt(a) {
     p += ' ' + SCENE + ' Object placement (x = % of image width from the left, y = % of image height from the top): ' +
       a.layout.map(([, x, y, d]) => `${d} at about x ${stageToSrcX(x)}%, y ${y}%`).join('; ') + '.';
   }
+  // 接口会忽略 size 自选比例，竖版场景在提示词里再强调一次 / the API may ignore `size`
+  if (a.size === 'portrait' && !a.transparent) p += ' ' + TALL;
   return p + ' ' + STYLE;
 }
+
+export const TALL = 'Tall vertical portrait-orientation image in 9:16 aspect ratio, much taller than wide, never landscape.';

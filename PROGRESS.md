@@ -98,20 +98,27 @@
 - [x] 线索本顶部折叠提示（按进度）；试衣镜可再看；物品用错后自动取消选中；手机热点图标
 - [x] 烟测 55 项全过；Playwright 真浏览器（390×844）走通序幕 → 真结局，两次回溯，无报错
 
-## 竖屏 UI 重设计 / Portrait UI redesign — 代码完成，等美术
+## 竖屏 UI 重设计 / Portrait UI redesign — 完成 ✔
 
 - [x] 9:16 固定舞台、宣纸/暗木/朱砂界面、对话框名牌、线装线索本、铜锁密码盘、纸签写名
 - [x] `js/art.js`：生成图到位自动替换材质；`ART_ALIGNED` 开关（透明点击区 + 微光 + 灯下刻字叠加）
 - [x] 生图清单 `tools/art-manifest.mjs`（25 张）+ 脚本 `tools/gen-art.mjs` + 文档 `docs/ART_PROMPTS.md`
-- [ ] 出图（需要能访问生图接口的网络；接口地址与 key 只放环境变量，不入库）
-- [ ] 挑图 → `--pick` 到正式路径 → 按成图微调 `js/scene.js` 热点坐标与 `index.html` 补脸 `.face-zone` 位置
-- [ ] `ART_ALIGNED = true` → 截图核对（手机 390×844 / 桌面 1280×720）→ 烟测
+- [x] 出图：OpenAI 兼容接口，模型 `gpt-image-2.5`，每张 2 个候选（接口地址与 key 只放环境变量，不入库）
+- [x] 挑图 → `--pick`（PNG 转 WebP）→ 按成图重定 `js/scene.js` 全部 25 个热点；补脸 `.face-zone` 改为眉 31.5% / 眼 37% / 唇 44.5%
+- [x] `ART_ALIGNED = true`；`node --check`、`node test/smoke.js` 通过；Playwright 390×844 / 1280×720 截图核对
 
-接手步骤 / next session:
-1. `IMAGE_API_URL=<接口>/v1/images/generations IMAGE_API_KEY=<key> node tools/gen-art.mjs --only lobby,darkroom --n 2`
-   （接口若非 OpenAI 兼容，先看报错再改 `generate()`）
-2. 看 `art-candidates/<id>/*.webp` 选图，`node tools/gen-art.mjs --pick lobby:1,darkroom:2`
-3. 其余分组：`--group 立绘` / `--group 道具` / `--group 界面` / `--only mirror-wedding,bride-photo,bride-photo-done,intro,ending-bad,ending-true`
+选定 / picks: lobby 2 · darkroom 2 · lin 1 · shen 2 · prof 1 · mirror-wedding 2 · bride-photo 2 · bride-photo-done 7（由 bride-photo 2 用 `--from` 改出）·
+intro 1 · ending-bad 3 · ending-true 3 · 道具：note 2，其余 1 · 界面：paper 1 / wood 1 / seal 1
+
+实测备注 / notes:
+- 接口不严格按 `size` 出图：竖版场景实际为 941×1672（9:16），整图显示不裁切；结局第一轮出过 16:9 横图，已在提示词里强调 9:16。
+- 道具与印章裁掉透明边、缩到 ≤256px（道具格只有 50px）；场景、立绘保留原尺寸。
+- 补脸三区按照片百分比定尺寸（宽 34%、高 5.5%），上下相接不重叠；手机上每区约 120×26px。
+- 已知小瑕疵：真结局墙上那张照片里的新娘与补脸照不是同一个人；需要的话可用 `--from bride-photo-done:7` 重做。
+
+重新出某张图 / redo one image:
+`IMAGE_API_URL=<接口>/v1/images/generations IMAGE_MODEL=gpt-image-2.5 IMAGE_API_KEY=<key> node tools/gen-art.mjs --only <id> --n 2`，
+然后 `SHARP_DIR=<装有 sharp 的目录> node tools/gen-art.mjs --pick <id>:<k>`。
 
 ## 运行 / Run
 

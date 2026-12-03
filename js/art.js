@@ -12,7 +12,7 @@
  * true：热点变成透明点击区 + 微光；false：显示图标 + 文字（旧图兜底）。
  * Set true once lobby/darkroom art follows the layout in art-manifest.mjs.
  */
-const ART_ALIGNED = false;
+const ART_ALIGNED = true;
 
 /** 可选资源 / optional assets */
 const OPTIONAL_ART = {
