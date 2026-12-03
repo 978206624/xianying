@@ -1,0 +1,621 @@
+/* ============================================================
+ * puzzles.js — 四道谜题 / four puzzles
+ * T2 暗房红灯 · T3 镜中藏数 · T4 补脸 · T5 送她走（双结局）
+ *
+ * 链式门控：谜题 N 的热点在 solved[N-1] 为真前只给中性反馈。
+ * Chained gating: puzzle N stays neutral until N-1 is solved.
+ * 剧情/台词照搬 STORY_DESIGN.md，不得改动。
+ * ============================================================ */
+'use strict';
+
+/** 小工具 / helpers */
+const wait = (ms) => new Promise(r => setTimeout(r, ms));
+const $ = (id) => document.getElementById(id);
+const hasItem = (id) => state.inventory.includes(id);
+
+/* ---------- 立绘 / portraits ---------- */
+const FACE = {
+  lin:  'assets/characters/lin-xiaoyue.webp',
+  shen: 'assets/characters/shen-nianzi.webp',
+  prof: 'assets/characters/supporting.webp'
+};
+
+/* ---------- 剧情文本（STORY_DESIGN 原文） ---------- */
+
+const TXT = {
+  lampOrder: ['lamp-center', 'lamp-left', 'lamp-right'], // 中(死)→左(生)→右(归)
+  lampWrong: '三盏灯一齐灭了。顺序……不对。',
+  lampDone: '三盏红灯齐齐亮起，墙角的暗格「咔」地弹开了。',
+  develop1: '药水一荡，底片上的影子慢慢浮上来……',
+  develop2: '照片里的新娘，没有脸。',
+  develop3: '不对——她有脸。',
+  develop4: '那张脸，是我的脸。',
+
+  diaryTitle: '沈念慈的日记',
+  diaryPages: [
+    '冬月初三。娘说，冬月初七我就要出嫁了。嫁的是城东沈家的大少爷，我没见过他。',
+    '冬月初五。今天去照相馆拍了出嫁照。师傅说，照片会把人的魂留住一半。我有点怕。',
+    '冬月初六，出嫁前夜。我不是第一个，也不会是最后一个。下一个，是我的重孙女。她会回来，替我把名字写回去。'
+  ],
+  genealogyTitle: '族谱残页',
+  genealogyText: '一行名字被朱笔划掉了——「沈念慈」。旁边小字：「冬月初七出嫁」。',
+
+  mirrorSpeech: '林晓月。A 大民俗学，大二。论文题目是《民国照相馆与民间丧葬影像》。\n——你以为，是你选了这个题吗？',
+  mirrorAfter: '她知道我的一切。她等了我九十年。',
+
+  makeup: '「眉如远山，眼含秋水，唇点朱砂。」',
+  faceOrder: ['brow', 'eye', 'lip'],
+  faceWrong: '胭脂晕开了……顺序不对。妆容图上写的是：眉如远山，眼含秋水，唇点朱砂。',
+
+  shenSpeech: [
+    '谢谢你，晓月。你终于来了。',
+    '九十年前，我出嫁前夜，把自己的名字从族谱上划掉了——我不想嫁。我把魂留在了底片里，等一个和我八字一样的人回来，替我把名字写回去。',
+    '你的论文选题、导师给你的地址、馆主留下的钥匙——每一步，都是我牵着你走的。不是你选了这个题，是这个题选了你。',
+    '照片显影的瞬间，你就走进底片里了。这里是 1937 年和 2026 年之间。只有把名字写回去，你才能走出去。',
+    '你小时候，外婆给你讲过一张没有脸的新娘照片吧？那不是鬼故事。那是我。'
+  ],
+  twist3: '我不是来救她的。我是她等的人。我来这里，不是偶然。',
+
+  hangThanks: '照片里的新娘对我微微一笑，轻声说：\n「谢谢你，记得我。」',
+  hangDawn: '挂钟「咔、咔、咔」——十二点整。门开了，天亮了。',
+
+  burnFlash: '火光一闪，照片卷成灰。门——开了？',
+  badEnding: '你替她留下了。下一张底片里的人，是你。',
+  badLabel: '—— 坏结局 · 替身（可回到烧照片之前）',
+  trueEnding: '沈念慈要的不是被送走，是被记住。\n有些名字不能被划掉。被记住的人，才不会真的消失。\n\n——《显影》完',
+  epilogueProf: '你这篇论文，我三十年前也指导过一个学生写，题目一模一样。\n那个学生，叫沈念慈。',
+  epilogueLast: '最后一帧：林晓月的毕业照洗出来，角落里站着一个穿嫁衣的女人，正在对她笑。'
+};
+
+const Puzzles = {
+
+  /* ============================================================
+   * 初始化：叠层事件与物品用法 / overlay wiring & item uses
+   * ============================================================ */
+  init() {
+    Puzzles._wireReading();
+    Puzzles._wireCode();
+    Puzzles._wirePhoto();
+    Puzzles._wireWrite();
+    Puzzles._wireConfirm();
+    $('mirror-close').onclick = () => $('mirror-overlay').classList.remove('show');
+
+    // ---- 物品×热点 / item-on-hotspot uses ----
+    // T2：底片 → 显影盘
+    Items.registerUse('negative', 'dev-tray', () => Puzzles.develop());
+    // T3：手帕 → 试衣镜；黄铜钥匙 → 小抽屉
+    Items.registerUse('handkerchief', 'mirror', () => Puzzles.wipeMirror());
+    Items.registerUse('brassKey', 'small-drawer', () => Puzzles.openSmallDrawer());
+    // T4：胭脂 / 毛笔 → 照片架
+    Items.registerUse('rouge', 'photo-stand', () => Puzzles.faceCheck());
+    Items.registerUse('brush', 'photo-stand', () => Puzzles.faceCheck());
+    // T5：火柴 / 照片 → 香炉（陷阱）；照片 → 墙上相框（真解）
+    Items.registerUse('matches', 'incense', () => Puzzles.tryBurn());
+    Items.registerUse('photoDone', 'incense', () => Puzzles.tryBurn());
+    Items.registerUse('photoDone', 'wall-frame', () => Puzzles.hangPhoto());
+  },
+
+  /* ============================================================
+   * 谜题接管入口 / puzzle hook（scene.activate 调用）
+   * ============================================================ */
+  tryHotspot(id) {
+    switch (id) {
+      // ---- T2 暗房红灯 ----
+      case 'price-table':  Puzzles.priceTable();  return true;
+      case 'formula-page': Puzzles.formulaPage(); return true;
+      case 'lamp-left':
+      case 'lamp-center':
+      case 'lamp-right':   Puzzles.lampPress(id); return true;
+      case 'alcove':       return Puzzles.alcove();
+      case 'dev-tray':      return Puzzles.trayTap();
+      // ---- T3 镜中藏数 ----
+      case 'counter-drawer': return Puzzles.drawerTap();
+      case 'matches':        return Puzzles.matchesTap();
+      case 'makeup-chart': return Puzzles.makeupChart();
+      case 'mirror':       return Puzzles.mirrorTap();
+      case 'wooden-box':   return Puzzles.boxTap();
+      case 'small-drawer': return Puzzles.smallDrawerTap();
+      // ---- T4 补脸 ----
+      case 'photo-stand':  return Puzzles.standTap();
+      default: return false;
+    }
+  },
+
+  /* ============================================================
+   * T2.1 价目表：正面 → 背面口诀
+   * ============================================================ */
+  priceTable() {
+    if (!state.priceFlipped) {
+      state.priceFlipped = true;
+      msg('全家福一块二，单人半身八毛……字迹很旧。背面好像还写着什么。');
+    } else if (!Notebook.has('price-verse')) {
+      Notebook.found('price-verse');
+      msg('背面一行小字：「先死后生，方能归。」——像是句口诀。');
+    } else {
+      msg('价目表背面：「先死后生，方能归。」');
+    }
+  },
+
+  /* ============================================================
+   * T2.3 显影口诀残页
+   * ============================================================ */
+  formulaPage() {
+    if (!Notebook.has('dev-formula')) {
+      Notebook.found('dev-formula');
+      msg('残页：「先死后生，方能归。灯下之字，其序亦然。」');
+    } else {
+      msg('残页写着：先死后生，方能归。灯下之字，其序亦然。');
+    }
+  },
+
+  /* ============================================================
+   * T2.2 三盏红灯（中死 → 左生 → 右归）
+   * ============================================================ */
+  lampPress(id) {
+    if (state.solved.lamp) { msg('三盏红灯都亮着，暖得像烛火。'); return; }
+    if (state.lampOpen) { return; }
+    const seq = state.attempts.lampSeq;
+    const expected = TXT.lampOrder[seq.length];
+    if (id === expected) {
+      seq.push(id);
+      Scene.el(id).classList.add('lit');
+      SoundFX.candle();
+      if (seq.length === 3) Puzzles._lampSolved();
+    } else {
+      seq.length = 0;
+      for (const l of TXT.lampOrder) Scene.el(l).classList.remove('lit');
+      SoundFX.shutter();
+      msg(TXT.lampWrong + '（口诀是「先死后生，方能归」……）');
+    }
+  },
+
+  _lampSolved() {
+    state.lampOpen = true;
+    SoundFX.whoosh();
+    msg(TXT.lampDone + '（去墙角看看）');
+  },
+
+  /** 恢复快照后重绘红灯 / redraw lamps after restore */
+  refreshLamps() {
+    const lit = state.lampOpen || state.solved.lamp;
+    for (const l of TXT.lampOrder) {
+      Scene.el(l).classList.toggle('lit', lit);
+    }
+  },
+
+  /* ============================================================
+   * T2.4 暗格：底片与字条
+   * ============================================================ */
+  alcove() {
+    if (!state.lampOpen) { return false; }
+    if (!state.alcoveTaken) {
+      state.alcoveTaken = true;
+      Items.add('negative');
+      Items.add('note');
+      Notebook.found('note-clue');
+      SoundFX.candle();
+      msg('暗格里有一张底片，和一张字条：「我的脸丢了，帮我找回来。」');
+      const el = Scene.el('alcove');
+      el.querySelector('.hs-label').textContent = '空暗格';
+    } else {
+      msg('暗格空了。');
+    }
+    return true;
+  },
+
+  /* ============================================================
+   * 显影盘
+   * ============================================================ */
+  trayTap() {
+    if (state.solved.lamp) { msg('药水映着红光，很静。'); return true; }
+    if (hasItem('negative')) {
+      msg('把底片放进去？先在背包里选中「底片·婚礼」。');
+      return true;
+    }
+    return false;
+  },
+
+  /* ============================================================
+   * T2.5 显影 → 反转 1 → T2.6 解锁
+   * ============================================================ */
+  async develop() {
+    if (state.solved.lamp || state.negativeDeveloped) { msg('已经显过影了。'); return; }
+    if (state.selectedItem) Items.deselect();
+    state.negativeDeveloped = true;
+    SoundFX.shutter();
+    msg('把底片浸进药水……');
+    await wait(1400);
+    Items.remove('negative');
+    Items.add('photoFaceless', true);
+    await monologue.show([
+      TXT.develop1,
+      TXT.develop2,
+      TXT.develop3,
+      TXT.develop4,
+      { text: '（底片背面一行小字：「1937 年冬月，沈念慈出嫁前夜。」）' }
+    ]);
+    Notebook.found('negative-back');
+    state.solved.lamp = true;
+    advanceClock(); // 11:15
+    msg('大堂那面试衣镜，好像亮了一下。');
+  },
+
+  /* ============================================================
+   * T3 · 镜中藏数 / the mirror hides a number
+   * ============================================================ */
+
+  /** 柜台抽屉 → 手帕 / the drawer holds a handkerchief */
+  drawerTap() {
+    if (!state.handkerchiefTaken) {
+      state.handkerchiefTaken = true;
+      Items.add('handkerchief');
+      SoundFX.candle();
+      msg('抽屉里叠着一块干净的旧手帕。');
+    } else {
+      msg('抽屉空了。');
+    }
+    return true;
+  },
+
+  /** 供桌 → 火柴 / the altar holds matches */
+  matchesTap() {
+    if (!state.matchesTaken) {
+      state.matchesTaken = true;
+      Items.add('matches');
+      SoundFX.candle();
+      msg('拿起火柴盒。指腹有点抖。');
+    } else {
+      msg('火柴已经拿在手里了……在背包里。');
+    }
+    return true;
+  },
+
+  mirrorTap() {
+    if (!state.solved.lamp) return false;            // 默认：蒙灰文案
+    if (state.mirrorRevealed) { msg('镜子里还是那场婚礼。团扇上写着「冬月初七」。'); return true; }
+    if (hasItem('handkerchief')) {
+      msg('镜面的灰还在。背包里有块手帕——选中它再擦。');
+    } else {
+      msg('镜面蒙着灰。也许找块干净的手帕……柜台下的抽屉？');
+    }
+    return true;
+  },
+
+  /** 手帕擦镜 → 镜中婚礼 + 团扇日期 */
+  wipeMirror() {
+    if (!state.solved.lamp) { msg('镜面擦亮了一些，映出的还是这间大堂。也许……还不到时候。'); return; }
+    if (state.mirrorRevealed) { Puzzles.mirrorTap(); return; }
+    Items.remove('handkerchief');
+    state.mirrorRevealed = true;
+    SoundFX.whoosh();
+    $('mirror-overlay').classList.add('show');
+    SoundFX.candle();
+  },
+
+  boxTap() {
+    if (!state.solved.lamp) return false;            // 默认：锁着
+    if (state.boxOpen) { msg('箱子开着，里面已经空了。'); return true; }
+    if (!state.mirrorRevealed) { msg('四位数的密码锁。四位数字……线索还没找到。'); return true; }
+    Puzzles.openCode((code) => {
+      if (code === '1107') { Puzzles._boxOpen(); return true; }
+      msg('密码不对。团扇上写着「冬月初七」……冬月，是几月？');
+      return false;
+    });
+    return true;
+  },
+
+  _boxOpen() {
+    state.boxOpen = true;
+    SoundFX.candle();
+    Items.add('diary');
+    Items.add('rouge');
+    Items.add('brush');
+    Items.add('brassKey');
+    Notebook.found('diary-pages');
+    msg('木箱开了：一本日记、一盒胭脂、一支毛笔，还有一把小小的黄铜钥匙。');
+    const el = Scene.el('wooden-box');
+    el.querySelector('.hs-label').textContent = '开着的箱';
+  },
+
+  smallDrawerTap() {
+    if (state.smallDrawerOpen) { msg('小抽屉开着，已经空了。'); return true; }
+    msg('锁着。锁孔小小的——像是配那把黄铜钥匙的。');
+    return true;
+  },
+
+  /** 黄铜钥匙 → 小抽屉 → 族谱残页 → 反转 2 → 11:30 */
+  async openSmallDrawer() {
+    if (!state.solved.lamp || !state.boxOpen) { msg('这里好像还用不上钥匙。'); return; }
+    if (state.smallDrawerOpen) { msg('小抽屉已经开过了。'); return; }
+    state.smallDrawerOpen = true;
+    Items.remove('brassKey');
+    Items.add('genealogy');
+    Notebook.found('genealogy-clue');
+    SoundFX.candle();
+    Puzzles.read({ title: TXT.genealogyTitle, text: TXT.genealogyText }, async () => {
+      await monologue.show([
+        { text: TXT.mirrorSpeech, img: FACE.shen },
+        { text: TXT.mirrorAfter, img: FACE.lin }
+      ]);
+      state.solved.mirror = true;
+      advanceClock(); // 11:30
+      msg('暗房的照片架上，好像多了什么。该去补上那张脸了。');
+    });
+  },
+
+  /* ============================================================
+   * T4 · 补脸 / repair the face
+   * ============================================================ */
+
+  makeupChart() {
+    Notebook.found('makeup-chart');
+    msg(TXT.makeup + '（妆容图：给照片补脸的次序，就藏在句子里。）');
+    return true;
+  },
+
+  standTap() {
+    if (!state.solved.mirror) return false;          // 默认文案
+    if (state.solved.face) { msg('照片架上空了。照片……该挂回墙上的相框。'); return true; }
+    if (!hasItem('photoFaceless')) { msg('木架空着。照片呢？'); return true; }
+    Puzzles.faceCheck();
+    return true;
+  },
+
+  /** 前置：胭脂 + 毛笔都在 / prerequisites */
+  faceCheck() {
+    if (!state.solved.mirror) { msg('还用不上这些。'); return; }
+    const missing = [];
+    if (!hasItem('rouge')) missing.push('胭脂');
+    if (!hasItem('brush')) missing.push('毛笔');
+    if (missing.length) {
+      msg('要补脸，还缺：' + missing.join('、') + '。（木箱里也许有。）');
+      return;
+    }
+    if (state.selectedItem) Items.deselect();
+    state.attempts.faceSeq = [];
+    document.querySelectorAll('.face-zone').forEach(z => {
+      z.classList.remove('done', 'smudge');
+    });
+    document.querySelector('.photo-wrap').classList.remove('smudged');
+    $('photo-overlay').classList.add('show');
+  },
+
+  _faceZone(zone) {
+    const seq = state.attempts.faceSeq;
+    const idx = TXT.faceOrder.indexOf(zone);
+    if (idx === seq.length) {
+      seq.push(zone);
+      const z = document.querySelector('.face-zone[data-zone="' + zone + '"]');
+      z.classList.add('done');
+      SoundFX.candle();
+      if (seq.length === 3) Puzzles._faceSolved();
+    } else {
+      // 点错：该处晕开，清空重试 / smudge, reset
+      const z = document.querySelector('.face-zone[data-zone="' + zone + '"]');
+      z.classList.add('smudge');
+      document.querySelector('.photo-wrap').classList.add('smudged');
+      SoundFX.shutter();
+      state.attempts.faceSeq = [];
+      setTimeout(() => {
+        document.querySelectorAll('.face-zone').forEach(x => x.classList.remove('done', 'smudge'));
+        document.querySelector('.photo-wrap').classList.remove('smudged');
+      }, 900);
+      msg(TXT.faceWrong);
+    }
+  },
+
+  async _faceSolved() {
+    await wait(600);
+    $('photo-overlay').classList.remove('show');
+    Items.remove('photoFaceless');
+    await monologue.show(
+      TXT.shenSpeech.map(t => ({ text: t, img: FACE.shen }))
+        .concat([{ text: TXT.twist3, img: FACE.lin }])
+    );
+    Items.add('photoDone');
+    state.solved.face = true;
+    advanceClock(); // 11:45
+    snapshot(); // T5.1：进入谜题 4 前留快照
+    msg('照片洗好了。送她走——把名字写回去，把照片挂回去。');
+  },
+
+  /* ============================================================
+   * T5 · 送她走（双结局）/ send her off
+   * ============================================================ */
+
+  /** 毛笔×照片 组合 → 写名字 */
+  onItemSelected(id) {
+    if (id === 'diary') {
+      Puzzles.read({ title: TXT.diaryTitle, pages: TXT.diaryPages });
+      return true;
+    }
+    if (id === 'genealogy') {
+      Puzzles.read({ title: TXT.genealogyTitle, text: TXT.genealogyText });
+      return true;
+    }
+    if (id === 'note') {
+      msg('「我的脸丢了，帮我找回来。」');
+      return true;
+    }
+    if (state.solved.face) {
+      if (id === 'brush' && hasItem('photoDone') && !state.nameWritten) {
+        if (state.selectedItem) Items.deselect();
+        $('write-overlay').classList.add('show');
+        return true;
+      }
+      if (id === 'photoDone') {
+        msg(state.nameWritten
+          ? '照片背面写着「沈念慈」。把它挂回大堂墙上的相框。'
+          : '照片的背面还是空的。先用毛笔把她的名字写上去。');
+        return true;
+      }
+    }
+    return false;
+  },
+
+  /** 写名字确认 / confirm the name */
+  _confirmName() {
+    $('write-overlay').classList.remove('show');
+    state.nameWritten = true;
+    ITEMS.photoDone.desc = '新娘有了脸。背面写着「沈念慈」。';
+    SoundFX.candle();
+    msg('名字写回去了。接下来——把照片挂回墙上的相框。');
+  },
+
+  /** 烧照片陷阱（需确认） / the trap: burning */
+  tryBurn() {
+    if (!state.solved.face) { msg('现在烧东西，恐怕不妥。'); return; }
+    if (state.photosHanged) { msg('已经不需要烧什么了。'); return; }
+    Puzzles.confirm('真的要烧吗？（馆主说过：今晚别烧东西，挂回去。）', (yes) => {
+      if (!yes) { msg('火柴收了回去。手心全是汗。'); return; }
+      Puzzles._burn();
+    });
+  },
+
+  _burn() {
+    SoundFX.shutter();
+    msg(TXT.burnFlash);
+    setTimeout(() => { Endings.show('bad'); }, 1600);
+  },
+
+  /** 照片挂回相框 / hang the photo（真结局） */
+  async hangPhoto() {
+    if (!state.solved.face) { msg('相框空着，像在等一张照片。'); return; }
+    if (state.photosHanged) { msg('照片端端正正地挂在相框里。'); return; }
+    if (!state.nameWritten) {
+      msg('照片的背面还是空的。先用毛笔把她的名字写上去——在背包里选毛笔，再点照片。');
+      return;
+    }
+    if (state.selectedItem) Items.deselect();
+    state.photosHanged = true;
+    state.solved.farewell = true;
+    state.clockMin = 12 * 60;
+    renderClock();
+    SoundFX.candle();
+    await monologue.show([
+      { text: TXT.hangThanks, img: FACE.shen },
+      { text: TXT.hangDawn, img: FACE.lin }
+    ]);
+    await monologue.show([
+      { text: TXT.epilogueProf, img: FACE.prof },
+      { text: TXT.epilogueLast, img: FACE.lin }
+    ]);
+    Endings.show('true');
+  },
+
+  /* ============================================================
+   * 阅读叠层（日记/族谱）/ reading overlay
+   * doc: { title, text } 或 { title, pages: [...] }；onDone 在合上时触发
+   * ============================================================ */
+  _reader: null,
+  _wireReading() {
+    $('reading-close').onclick = () => {
+      $('reading-overlay').classList.remove('show');
+      const r = Puzzles._reader;
+      Puzzles._reader = null;
+      if (r && r.onDone) r.onDone();
+    };
+    $('reading-prev').onclick = () => Puzzles._page(-1);
+    $('reading-next').onclick = () => Puzzles._page(1);
+  },
+  read(doc, onDone) {
+    Puzzles._reader = Object.assign({ i: 0 }, doc);
+    Puzzles._reader.onDone = onDone;
+    $('reading-title').textContent = doc.title;
+    Puzzles._renderPage();
+    $('reading-overlay').classList.add('show');
+  },
+  _page(d) {
+    const r = Puzzles._reader;
+    if (!r || !r.pages) return;
+    r.i = Math.min(r.pages.length - 1, Math.max(0, r.i + d));
+    Puzzles._renderPage();
+  },
+  _renderPage() {
+    const r = Puzzles._reader;
+    if (!r) return;
+    $('reading-text').textContent = r.pages ? r.pages[r.i] : r.text;
+    $('reading-page').textContent = r.pages ? (r.i + 1) + ' / ' + r.pages.length : '';
+    $('reading-nav').style.display = r.pages ? 'flex' : 'none';
+  },
+
+  /* ============================================================
+   * 密码盘 / keypad
+   * ============================================================ */
+  _code: '',
+  _codeOk: null,
+  _wireCode() {
+    $('code-close').onclick = () => $('code-overlay').classList.remove('show');
+    document.querySelectorAll('#keypad .key').forEach(k => {
+      k.addEventListener('pointerup', () => {
+        const v = k.dataset.k;
+        if (v === 'del') Puzzles._code = Puzzles._code.slice(0, -1);
+        else if (v === 'ok') { Puzzles._submitCode(); return; }
+        else if (Puzzles._code.length < 4) Puzzles._code += v;
+        Puzzles._renderCode();
+      });
+    });
+  },
+  openCode(onOk) {
+    Puzzles._code = '';
+    Puzzles._codeOk = onOk;
+    Puzzles._renderCode();
+    $('code-overlay').classList.add('show');
+  },
+  _renderCode() {
+    const d = $('code-display');
+    d.classList.remove('wrong');
+    d.textContent = (Puzzles._code + '----').slice(0, 4).split('').join(' ').replace(/-/g, '—');
+  },
+  _submitCode() {
+    if (Puzzles._code.length < 4) { msg('四位都拨好再开。'); return; }
+    const ok = Puzzles._codeOk && Puzzles._codeOk(Puzzles._code);
+    if (!ok) {
+      $('code-display').classList.add('wrong');
+      SoundFX.shutter();
+      setTimeout(() => Puzzles._renderCode(), 500);
+    } else {
+      $('code-overlay').classList.remove('show');
+    }
+  },
+
+  /* ============================================================
+   * 补脸叠层接线 / face overlay wiring
+   * ============================================================ */
+  _wirePhoto() {
+    $('photo-close').onclick = () => $('photo-overlay').classList.remove('show');
+    document.querySelectorAll('.face-zone').forEach(z => {
+      z.addEventListener('pointerup', () => Puzzles._faceZone(z.dataset.zone));
+    });
+  },
+
+  /* ============================================================
+   * 写名字叠层接线 / write overlay wiring
+   * ============================================================ */
+  _wireWrite() {
+    $('write-cancel').onclick = () => $('write-overlay').classList.remove('show');
+    $('write-confirm').onclick = () => Puzzles._confirmName();
+  },
+
+  /* ============================================================
+   * 通用确认 / generic confirm
+   * ============================================================ */
+  _confirmCb: null,
+  _wireConfirm() {
+    $('confirm-yes').onclick = () => {
+      $('confirm-overlay').classList.remove('show');
+      const cb = Puzzles._confirmCb; Puzzles._confirmCb = null;
+      if (cb) cb(true);
+    };
+    $('confirm-no').onclick = () => {
+      $('confirm-overlay').classList.remove('show');
+      const cb = Puzzles._confirmCb; Puzzles._confirmCb = null;
+      if (cb) cb(false);
+    };
+  },
+  confirm(text, cb) {
+    $('confirm-text').textContent = text;
+    Puzzles._confirmCb = cb;
+    $('confirm-overlay').classList.add('show');
+  }
+};

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<!-- 移动端视口 / Mobile viewport -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>显影 · 时光照相馆</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ============ 舞台：两个区域视图层 ============ -->
+  <div id="stage">
+    <!-- 大堂 / Lobby -->
+    <section id="scene-lobby" class="scene active" data-area="lobby" aria-label="照相馆大堂">
+      <div class="scene-bg lobby-bg"></div>
+      <!-- 热点由 scene.js 动态注入 / hotspots injected by scene.js -->
+    </section>
+
+    <!-- 暗房 / Darkroom -->
+    <section id="scene-darkroom" class="scene" data-area="darkroom" aria-label="暗房">
+      <div class="scene-bg darkroom-bg"></div>
+    </section>
+
+    <div id="area-name">大堂</div>
+  </div>
+
+  <!-- ============ HUD ============ -->
+  <header id="hud">
+    <div id="clock" title="挂钟 · 午夜 12 点前离开">🕘 11:00</div>
+    <div id="hud-actions">
+      <button id="audio-toggle" type="button" title="音效开关（默认静音）">🔇</button>
+      <button id="notebook-btn" type="button" title="线索本">线索本</button>
+    </div>
+  </header>
+
+  <!-- ============ 消息条 / Message bar ============ -->
+  <div id="msgbar" role="status" aria-live="polite"></div>
+
+  <!-- ============ 背包 / Inventory ============ -->
+  <footer id="inventory">
+    <div id="inv-label">背包</div>
+    <div id="inv-slots" aria-label="背包物品"></div>
+  </footer>
+</div>
+
+<!-- ============ 开场叠层 / Intro overlay（打字机） ============ -->
+<div id="intro-overlay" class="overlay show">
+  <div class="overlay-inner">
+    <h1 class="game-title">显 影</h1>
+    <p id="intro-text"></p>
+    <button id="intro-start" class="overlay-btn hidden" type="button">进入照相馆</button>
+  </div>
+</div>
+
+<!-- ============ 线索本面板 / Notebook panel ============ -->
+<div id="notebook-panel" class="overlay">
+  <div class="overlay-inner panel">
+    <h2>线索本</h2>
+    <div id="notebook-list"></div>
+    <button id="notebook-close" class="overlay-btn" type="button">合上</button>
+  </div>
+</div>
+
+<!-- ============ 对话/独白叠层 / Monologue overlay ============ -->
+<div id="monologue" class="overlay">
+  <div class="overlay-inner">
+    <img id="monologue-img" class="portrait hidden" alt="">
+    <p id="monologue-text"></p>
+    <button id="monologue-next" class="overlay-btn" type="button">……</button>
+  </div>
+</div>
+
+<!-- ============ 阅读叠层 / Reading overlay（日记·族谱） ============ -->
+<div id="reading-overlay" class="overlay">
+  <div class="overlay-inner panel">
+    <h2 id="reading-title"></h2>
+    <p id="reading-text"></p>
+    <div id="reading-nav">
+      <button id="reading-prev" class="overlay-btn" type="button">上一页</button>
+      <span id="reading-page" class="dim"></span>
+      <button id="reading-next" class="overlay-btn" type="button">下一页</button>
+    </div>
+    <button id="reading-close" class="overlay-btn" type="button">合上</button>
+  </div>
+</div>
+
+<!-- ============ 镜中婚礼叠层 / Mirror reveal ============ -->
+<div id="mirror-overlay" class="overlay">
+  <div class="overlay-inner">
+    <img class="full-img" src="assets/bg/mirror-wedding.webp" alt="镜中 1937 年的婚礼">
+    <p class="dim">镜子里映出的不是大堂，是 1937 年的婚礼。<br>新娘手中的团扇，扇面上写着：「冬月初七」。</p>
+    <button id="mirror-close" class="overlay-btn" type="button">移开目光</button>
+  </div>
+</div>
+
+<!-- ============ 密码盘叠层 / Wooden box keypad ============ -->
+<div id="code-overlay" class="overlay">
+  <div class="overlay-inner">
+    <h2 class="small-title">木箱 · 四位密码锁</h2>
+    <div id="code-display">— — — —</div>
+    <div id="keypad">
+      <button class="key" data-k="1">1</button><button class="key" data-k="2">2</button><button class="key" data-k="3">3</button>
+      <button class="key" data-k="4">4</button><button class="key" data-k="5">5</button><button class="key" data-k="6">6</button>
+      <button class="key" data-k="7">7</button><button class="key" data-k="8">8</button><button class="key" data-k="9">9</button>
+      <button class="key" data-k="del">退</button><button class="key" data-k="0">0</button><button class="key" data-k="ok">开</button>
+    </div>
+    <button id="code-close" class="overlay-btn" type="button">先不开了</button>
+  </div>
+</div>
+
+<!-- ============ 补脸叠层 / Face-repair overlay ============ -->
+<div id="photo-overlay" class="overlay">
+  <div class="overlay-inner">
+    <h2 class="small-title">婚礼照 · 新娘还没有脸</h2>
+    <div class="photo-wrap">
+      <img class="full-img" src="assets/bg/bride-photo.webp" alt="婚礼照">
+      <button class="face-zone" data-zone="brow" style="left:50%;top:34%"><span>眉</span></button>
+      <button class="face-zone" data-zone="eye"  style="left:50%;top:46%"><span>眼</span></button>
+      <button class="face-zone" data-zone="lip"  style="left:50%;top:62%"><span>唇</span></button>
+    </div>
+    <p class="dim">选中胭脂与毛笔后……「眉如远山，眼含秋水，唇点朱砂。」</p>
+    <button id="photo-close" class="overlay-btn" type="button">先放下</button>
+  </div>
+</div>
+
+<!-- ============ 写名字叠层 / Write the name ============ -->
+<div id="write-overlay" class="overlay">
+  <div class="overlay-inner">
+    <h2 class="small-title">在照片背面写下她的名字</h2>
+    <p id="write-name">沈 念 慈</p>
+    <p class="dim">笔锋落定，朱墨未干。</p>
+    <div>
+      <button id="write-confirm" class="overlay-btn" type="button">写好了</button>
+      <button id="write-cancel" class="overlay-btn" type="button">再描一遍</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 通用确认叠层 / Generic confirm ============ -->
+<div id="confirm-overlay" class="overlay">
+  <div class="overlay-inner">
+    <p id="confirm-text"></p>
+    <div>
+      <button id="confirm-yes" class="overlay-btn" type="button">是</button>
+      <button id="confirm-no" class="overlay-btn" type="button">再想想</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 结局叠层 / Ending overlay ============ -->
+<div id="ending-overlay" class="overlay">
+  <div class="overlay-inner">
+    <p id="ending-text"></p>
+    <p id="ending-stats" class="dim"></p>
+    <div id="ending-actions">
+      <button id="ending-rollback" class="overlay-btn hidden" type="button">回到烧照片之前</button>
+      <button id="ending-restart" class="overlay-btn" type="button">重新开始</button>
+    </div>
+  </div>
+</div>
+
+<!-- 按依赖顺序引入脚本 / scripts in dependency order -->
+<script src="js/state.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/items.js"></script>
+<script src="js/puzzles.js"></script>
+<script src="js/notebook.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/endings.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

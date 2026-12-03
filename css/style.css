@@ -1,0 +1,470 @@
+/* ============================================================
+   《显影》 style.css — 暗房红 / 黑 / 金
+   Darkroom red / black / gold, two-area switch, hotspot glow,
+   lamp flicker, clock jitter, mobile adaptation.
+   ============================================================ */
+
+:root {
+  --red: #8a1a1a;          /* 暗房红 darkroom red */
+  --red-deep: #4d0d0d;
+  --red-glow: #c03030;
+  --black: #0a0808;
+  --black-2: #141010;
+  --gold: #c9a24b;         /* 金 gold */
+  --gold-dim: #8a7036;
+  --ink: #e8ded0;          /* 文字色 text */
+  --dim: #7d746a;
+  --font-serif: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  background: var(--black);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  overflow: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+/* ---------- 舞台 / Stage ---------- */
+#app {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+#stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--black);
+}
+
+/* 两个区域视图层：淡入淡出切换
+   Two area layers: cross-fade switch */
+.scene {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1.2s ease;
+}
+.scene.active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 1;
+}
+
+.scene-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+.lobby-bg {
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(201,162,75,.10), transparent 55%),
+    url('../assets/bg/lobby.webp');
+  background-size: cover, cover;
+  background-position: center;
+}
+.lobby-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(10,8,8,.55) 100%);
+  pointer-events: none;
+}
+.darkroom-bg {
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(138,26,26,.20), transparent 60%),
+    url('../assets/bg/darkroom.webp');
+  background-size: cover, cover;
+  background-position: center;
+}
+.darkroom-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 40%, transparent 40%, rgba(0,0,0,.65) 100%);
+  pointer-events: none;
+}
+
+#area-name {
+  position: absolute;
+  top: .6rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  font-size: .85rem;
+  letter-spacing: .4em;
+  color: var(--gold-dim);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .8s;
+}
+#area-name.show { opacity: 1; }
+
+/* ---------- 热点 / Hotspots ---------- */
+.hotspot {
+  position: absolute;
+  min-width: 44px;   /* 触摸目标 ≥ 44px */
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  transform: translate(-50%, -50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--ink);
+  font-family: inherit;
+  padding: 4px;
+}
+.hotspot svg { width: 34px; height: 34px; opacity: .8; }
+.hotspot .hs-label {
+  font-size: .7rem;
+  letter-spacing: .15em;
+  color: var(--dim);
+  white-space: nowrap;
+}
+/* 微光呼吸 / breathing glow */
+.hotspot::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,162,75,.28), transparent 70%);
+  animation: hs-glow 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes hs-glow {
+  0%, 100% { opacity: .25; transform: scale(.9); }
+  50%      { opacity: .9;  transform: scale(1.15); }
+}
+.hotspot:active { transform: translate(-50%, -50%) scale(.94); }
+.hotspot svg .stroke { stroke: var(--gold); }
+.hotspot svg .fill   { fill: var(--red); }
+
+/* 暗房红灯 flicker（谜题一用，骨架先给三盏灯通用样式） */
+.hotspot.lamp svg .fill { fill: #3a0a0a; }
+.hotspot.lamp.lit svg .fill { fill: var(--red-glow); }
+.hotspot.lamp.lit::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(192,48,48,.55), transparent 65%);
+  animation: lamp-flicker 1.6s steps(12) infinite;
+  pointer-events: none;
+}
+@keyframes lamp-flicker {
+  0%, 100% { opacity: .9; } 18% { opacity: .55; }
+  22% { opacity: .95; } 40% { opacity: .6; } 47% { opacity: 1; }
+  70% { opacity: .65; }
+}
+
+/* ---------- HUD ---------- */
+#hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: .45rem .8rem;
+  background: linear-gradient(180deg, #000, rgba(10,8,8,.2));
+  border-top: 1px solid rgba(201,162,75,.25);
+  z-index: 10;
+  flex-shrink: 0;
+}
+#clock {
+  font-size: 1.05rem;
+  letter-spacing: .2em;
+  color: var(--gold);
+}
+#clock.urgent { animation: clock-tremble .25s infinite; }
+@keyframes clock-tremble {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(.5px, -.5px); }
+  75% { transform: translate(-.5px, .5px); }
+}
+#hud-actions { display: flex; gap: .5rem; }
+#hud-actions button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 .9rem;
+  background: rgba(20,16,16,.9);
+  color: var(--gold);
+  border: 1px solid rgba(201,162,75,.4);
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: .85rem;
+  letter-spacing: .1em;
+  cursor: pointer;
+}
+
+/* ---------- 消息条 / Message bar ---------- */
+#msgbar {
+  position: absolute;
+  left: 50%;
+  bottom: 6.2rem;
+  transform: translateX(-50%);
+  max-width: min(34rem, 88vw);
+  padding: .6rem 1.1rem;
+  background: rgba(10,8,8,.92);
+  border: 1px solid rgba(201,162,75,.35);
+  border-radius: 4px;
+  font-size: .92rem;
+  line-height: 1.6;
+  color: var(--ink);
+  opacity: 0;
+  transition: opacity .3s;
+  pointer-events: none;
+  z-index: 20;
+  text-align: center;
+}
+#msgbar.show { opacity: 1; }
+
+/* ---------- 背包 / Inventory ---------- */
+#inventory {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .5rem .8rem calc(.5rem + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, rgba(10,8,8,.4), #000);
+  border-top: 1px solid rgba(201,162,75,.25);
+  flex-shrink: 0;
+  z-index: 10;
+  min-height: 4.4rem;
+}
+#inv-label {
+  font-size: .75rem;
+  letter-spacing: .3em;
+  color: var(--gold-dim);
+  writing-mode: vertical-rl;
+}
+#inv-slots { display: flex; gap: .5rem; flex-wrap: wrap; flex: 1; }
+.inv-item {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(26,18,18,.95);
+  border: 1px solid rgba(201,162,75,.3);
+  border-radius: 4px;
+  cursor: pointer;
+  position: relative;
+  font-size: .95rem;
+}
+.inv-item svg { width: 30px; height: 30px; }
+.inv-item.selected {
+  border-color: var(--gold);
+  box-shadow: 0 0 10px rgba(201,162,75,.5);
+  background: rgba(60,44,20,.95);
+}
+.inv-item .tip {
+  position: absolute;
+  bottom: 105%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: .25rem .55rem;
+  background: #000;
+  border: 1px solid rgba(201,162,75,.4);
+  border-radius: 3px;
+  font-size: .72rem;
+  white-space: nowrap;
+  display: none;
+}
+.inv-item:active .tip, .inv-item:hover .tip { display: block; }
+
+/* ---------- 叠层 / Overlays ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5,3,3,.96);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .6s;
+  z-index: 50;
+  padding: 1.5rem;
+}
+.overlay.show { opacity: 1; visibility: visible; }
+.overlay-inner {
+  max-width: 36rem;
+  width: 100%;
+  text-align: center;
+  line-height: 2;
+  font-size: 1.02rem;
+}
+.overlay-inner.panel {
+  max-height: 82vh;
+  overflow-y: auto;
+  text-align: left;
+  background: rgba(20,14,12,.98);
+  border: 1px solid rgba(201,162,75,.35);
+  border-radius: 6px;
+  padding: 1.4rem 1.6rem;
+}
+.game-title {
+  font-size: 2.6rem;
+  letter-spacing: 1.2rem;
+  margin-bottom: 2rem;
+  color: var(--gold);
+  text-shadow: 0 0 24px rgba(138,26,26,.8);
+}
+#intro-text {
+  min-height: 10rem;
+  white-space: pre-wrap;
+  text-align: left;
+  text-shadow: 0 0 6px rgba(232,222,208,.25);
+}
+#intro-text .caret { animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+#monologue-text {
+  min-height: 6rem;
+  white-space: pre-wrap;
+  font-size: 1.1rem;
+}
+
+.overlay-btn {
+  margin-top: 1.6rem;
+  min-height: 44px;
+  padding: .5rem 1.6rem;
+  background: rgba(20,14,12,.9);
+  color: var(--gold);
+  border: 1px solid var(--gold-dim);
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: .95rem;
+  letter-spacing: .15em;
+  cursor: pointer;
+}
+.overlay-btn:hover, .overlay-btn:active {
+  background: rgba(60,44,20,.9);
+  box-shadow: 0 0 12px rgba(201,162,75,.35);
+}
+.hidden { display: none !important; }
+.dim { color: var(--dim); font-size: .85rem; margin-top: 1rem; }
+.small-title { color: var(--gold); letter-spacing: .3em; margin-bottom: 1rem; font-size: 1rem; font-weight: normal; }
+
+/* 大图（镜中婚礼 / 婚礼照）/ full images */
+.full-img {
+  display: block;
+  max-width: min(30rem, 82vw);
+  max-height: 42vh;
+  margin: 0 auto 1rem;
+  border: 1px solid var(--gold-dim);
+  border-radius: 4px;
+  box-shadow: 0 0 30px rgba(138,26,26,.45);
+}
+
+/* 立绘 / character portraits */
+.portrait {
+  display: block;
+  width: 8rem;
+  margin: 0 auto 1rem;
+  border: 1px solid var(--gold-dim);
+  border-radius: 4px;
+}
+
+/* 密码盘 / keypad */
+#code-display {
+  font-size: 2.2rem;
+  letter-spacing: 1.1em;
+  color: var(--gold);
+  text-align: center;
+  margin: 1rem 0 1.2rem;
+  min-height: 3rem;
+}
+#code-display.wrong { animation: shake .4s; color: var(--red-glow); }
+#keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .5rem;
+  width: min(15rem, 78vw);
+  margin: 0 auto;
+}
+.key {
+  min-height: 44px;
+  font-family: inherit;
+  font-size: 1.1rem;
+  color: var(--ink);
+  background: rgba(26,18,18,.95);
+  border: 1px solid rgba(201,162,75,.35);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.key:active { background: rgba(60,44,20,.95); }
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); } 40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); } 80% { transform: translateX(5px); }
+}
+
+/* 补脸照片 / face-repair photo */
+.photo-wrap { position: relative; display: inline-block; }
+.face-zone {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 64px; height: 44px;
+  min-width: 44px; min-height: 44px;
+  border: 1px dashed rgba(232,222,208,.5);
+  border-radius: 50%;
+  background: rgba(138,26,26,.12);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: .8rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.face-zone:hover { background: rgba(192,48,48,.3); }
+.face-zone.done { border-color: var(--gold); color: var(--gold); background: rgba(201,162,75,.25); }
+.face-zone.smudge { animation: shake .4s; border-color: var(--red-glow); }
+.photo-wrap.smudged img { filter: blur(2px) saturate(.7); transition: filter .4s; }
+
+/* 写名字 / write the name */
+#write-name {
+  font-size: 3rem;
+  letter-spacing: 1.5rem;
+  color: #b03030;
+  text-shadow: 0 0 18px rgba(176,48,48,.5);
+  margin: 1.5rem 0;
+  min-height: 4.5rem;
+}
+
+/* 结局文本 / ending text */
+#ending-text { white-space: pre-wrap; font-size: 1.15rem; }
+#ending-text .ghost { display:block; margin-top: 1.2rem; color: var(--dim); font-size: .9rem; }
+
+/* ---------- 线索本 / Notebook ---------- */
+#notebook-list { margin: 1rem 0; }
+.note-entry {
+  padding: .6rem .2rem;
+  border-bottom: 1px dashed rgba(201,162,75,.25);
+  line-height: 1.7;
+  font-size: .92rem;
+}
+.note-entry b { color: var(--gold); display: block; margin-bottom: .2rem; }
+.note-empty { color: var(--dim); font-style: italic; }
+
+/* ---------- 手机竖屏 / Portrait phones ---------- */
+@media (max-width: 700px), (orientation: portrait) and (max-width: 900px) {
+  .hotspot { min-width: 52px; min-height: 52px; }
+  .hotspot svg { width: 30px; height: 30px; }
+  .hotspot .hs-label { font-size: .62rem; }
+  #clock { font-size: .95rem; }
+  #msgbar { bottom: 7rem; font-size: .85rem; }
+  .game-title { font-size: 2rem; letter-spacing: .8rem; }
+  .overlay-inner { line-height: 1.9; font-size: .95rem; }
+}
