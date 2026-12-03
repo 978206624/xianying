@@ -41,10 +41,25 @@
 
   <!-- ============ 背包 / Inventory ============ -->
   <footer id="inventory">
-    <div id="inv-label">背包</div>
+    <!-- 背包图标（包袱）代替文字 / a cloth-bundle icon instead of the word 背包 -->
+    <div id="inv-label" role="img" aria-label="背包" title="背包">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5.2 10.5c-.6 4.6.6 8.5 6.8 8.5s7.4-3.9 6.8-8.5c-1.9-1.3-4.2-1.9-6.8-1.9s-4.9.6-6.8 1.9z"/>
+        <path class="knot" d="M9.3 9c.2-1.9 1.2-3.4 2.7-3.4s2.5 1.5 2.7 3.4M12 8.6l-2.6-3.4M12 8.6l2.6-3.4"/>
+        <path class="fold" d="M7.6 13.2c2.8 1.2 6 1.2 8.8 0"/>
+      </svg>
+    </div>
     <div id="inv-slots" aria-label="背包物品"></div>
   </footer>
 </div>
+
+<!-- 墨迹滤镜（封面标题用）/ ink-edge filter for the title -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="ink-rough" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
 
 <!-- ============ 封面 / Title screen（轻点开始）============ -->
 <div id="title-screen" class="show" role="button" tabindex="0" aria-label="显影 · 时光照相馆，轻点开始">
@@ -58,7 +73,14 @@
     </div>
     <div class="ts-mist"></div>
     <div class="ts-block">
-      <h1 class="ts-title">显影<span class="title-seal">时光<br>照相</span></h1>
+      <!-- 标题：毛笔字 + 墨边毛糙 + 红色重影（像两次曝光）/ brush title, rough ink edge, red double exposure -->
+      <h1 class="ts-title" aria-label="显影">
+        <span class="ts-word" data-text="显影">显影</span>
+        <span class="title-seal">时光<br>照相</span>
+      </h1>
+      <svg class="ts-stroke" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M4 15 C 60 6, 120 18, 180 10 S 270 8, 296 12 L 294 15 C 250 15, 200 20, 150 18 S 40 22, 6 18 Z"/>
+      </svg>
       <p class="ts-tag">中式民俗恐怖解谜</p>
       <p class="ts-start">轻点开始</p>
     </div>

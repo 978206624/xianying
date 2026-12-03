@@ -113,6 +113,9 @@ const Items = {
   }
 };
 
+/** 背包至少显示几格（空格也画出来）/ always draw at least this many cells */
+const INV_MIN_SLOTS = 6;
+
 /** 背包渲染 / render inventory slots */
 function renderInventory() {
   const host = document.getElementById('inv-slots');
@@ -132,5 +135,11 @@ function renderInventory() {
     // 先看道具卡，再使用 / inspect first, then use
     b.onclick = () => (typeof ItemCard !== 'undefined' ? ItemCard.tap(id) : Items.select(id));
     host.appendChild(b);
+  }
+  // 空格子：凑满一整排 / empty cells to fill the row
+  for (let i = state.inventory.length; i < INV_MIN_SLOTS; i++) {
+    const e = document.createElement('div');
+    e.className = 'inv-empty';
+    host.appendChild(e);
   }
 }
