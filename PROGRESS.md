@@ -98,6 +98,21 @@
 - [x] 线索本顶部折叠提示（按进度）；试衣镜可再看；物品用错后自动取消选中；手机热点图标
 - [x] 烟测 55 项全过；Playwright 真浏览器（390×844）走通序幕 → 真结局，两次回溯，无报错
 
+## 竖屏 UI 重设计 / Portrait UI redesign — 代码完成，等美术
+
+- [x] 9:16 固定舞台、宣纸/暗木/朱砂界面、对话框名牌、线装线索本、铜锁密码盘、纸签写名
+- [x] `js/art.js`：生成图到位自动替换材质；`ART_ALIGNED` 开关（透明点击区 + 微光 + 灯下刻字叠加）
+- [x] 生图清单 `tools/art-manifest.mjs`（25 张）+ 脚本 `tools/gen-art.mjs` + 文档 `docs/ART_PROMPTS.md`
+- [ ] 出图（需要能访问生图接口的网络；接口地址与 key 只放环境变量，不入库）
+- [ ] 挑图 → `--pick` 到正式路径 → 按成图微调 `js/scene.js` 热点坐标与 `index.html` 补脸 `.face-zone` 位置
+- [ ] `ART_ALIGNED = true` → 截图核对（手机 390×844 / 桌面 1280×720）→ 烟测
+
+接手步骤 / next session:
+1. `IMAGE_API_URL=<接口>/v1/images/generations IMAGE_API_KEY=<key> node tools/gen-art.mjs --only lobby,darkroom --n 2`
+   （接口若非 OpenAI 兼容，先看报错再改 `generate()`）
+2. 看 `art-candidates/<id>/*.webp` 选图，`node tools/gen-art.mjs --pick lobby:1,darkroom:2`
+3. 其余分组：`--group 立绘` / `--group 道具` / `--group 界面` / `--only mirror-wedding,bride-photo,bride-photo-done,intro,ending-bad,ending-true`
+
 ## 运行 / Run
 
 ```bash
