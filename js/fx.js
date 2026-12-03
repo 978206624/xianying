@@ -43,7 +43,7 @@ const Cutscene = {
     cs.className = 'show phase-develop phase-ghost'; // 柜台后浮出新娘 / bride appears
     await step(1900);
     cs.className = 'show phase-slam';        // 门合上 / the door slams
-    if (!skipped && SoundFX.shutter) SoundFX.shutter();
+    if (!skipped) { SoundFX.slam(); if (typeof Ambience !== 'undefined') Ambience.start(); }
     const stage = document.getElementById('stage');
     if (stage && !skipped) { stage.classList.remove('shake'); void stage.offsetWidth; stage.classList.add('shake'); }
     await step(650);
@@ -131,7 +131,7 @@ const Pickup = {
       : '<div class="item-card-svg">' + it.icon + '</div>') +
       '<span class="pickup-name">获得 · ' + it.name + '</span>';
     document.body.appendChild(fx);
-    if (SoundFX.candle) SoundFX.candle();
+    SoundFX.ding();
     await fxWait(1100);
     if (slot) {
       slot.scrollIntoView({ block: 'nearest', inline: 'nearest' });
@@ -291,10 +291,10 @@ const OpenFx = {
     if (typeof Interact !== 'undefined' && OPEN_STEPS[id]) {
       // 亲手打开（js/interact.js）；完成前点画面不会关 / hands-on; taps don't close it until done
       frame.classList.remove('jolt'); void frame.offsetWidth; frame.classList.add('jolt');
-      SoundFX.shutter();
+      SoundFX.latch();
       Interact.run(id, o).then(reveal);
     } else {
-      setTimeout(() => { SoundFX.shutter(); frame.classList.remove('jolt'); void frame.offsetWidth; frame.classList.add('jolt'); }, 500);
+      setTimeout(() => { SoundFX.latch(); frame.classList.remove('jolt'); void frame.offsetWidth; frame.classList.add('jolt'); }, 500);
       setTimeout(reveal, 1000);
     }
     ov.onclick = (e) => {

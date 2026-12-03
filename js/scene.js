@@ -140,6 +140,7 @@ const Scene = {
     const s = Scene.find(id);
     if (!s) return;
     Scene.pulse(id);
+    if (typeof SoundFX !== 'undefined') SoundFX.tap();
     // 1) 选中物品 → 尝试对热点使用
     if (state.selectedItem && Items.useItemOn(id)) return;
     const seq = _msgSeq;

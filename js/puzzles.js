@@ -185,12 +185,12 @@ const Puzzles = {
     if (id === expected) {
       seq.push(id);
       Scene.el(id).classList.add('lit');
-      SoundFX.candle();
+      SoundFX.lampOn();
       if (seq.length === 3) Puzzles._lampSolved();
     } else {
       seq.length = 0;
       for (const l of TXT.lampOrder) Scene.el(l).classList.remove('lit');
-      SoundFX.shutter();
+      SoundFX.lampOff();
       msg(TXT.lampWrong + '（口诀是「先死后生，方能归」……）');
     }
   },
@@ -219,7 +219,7 @@ const Puzzles = {
       Items.add('negative');
       Items.add('note');
       Notebook.found('note-clue');
-      SoundFX.candle();
+      // 拾取音由拾取动画播放 / pickup sound plays with the fly-in
       msg('暗格里有一张底片，和一张字条：「我的脸丢了，帮我找回来。」');
       if (typeof OpenFx !== 'undefined') OpenFx.play('alcove', _lastMsg); // 抽砖演出 / pull the brick
       const el = Scene.el('alcove');
@@ -249,7 +249,7 @@ const Puzzles = {
     if (state.solved.lamp || state.negativeDeveloped) { msg('已经显过影了。'); return; }
     if (state.selectedItem) Items.deselect();
     state.negativeDeveloped = true;
-    SoundFX.shutter();
+    SoundFX.develop();
     msg('把底片浸进药水……');
     await wait(1400);
     Items.remove('negative');
@@ -277,7 +277,7 @@ const Puzzles = {
     if (!state.handkerchiefTaken) {
       state.handkerchiefTaken = true;
       Items.add('handkerchief');
-      SoundFX.candle();
+      // 拾取音由拾取动画播放
       msg('抽屉里叠着一块干净的旧手帕。');
     } else {
       msg('抽屉空了。');
@@ -290,7 +290,7 @@ const Puzzles = {
     if (!state.matchesTaken) {
       state.matchesTaken = true;
       Items.add('matches');
-      SoundFX.candle();
+      // 拾取音由拾取动画播放
       msg('拿起火柴盒。指腹有点抖。');
     } else {
       msg('火柴已经拿在手里了……在背包里。');
@@ -315,9 +315,9 @@ const Puzzles = {
     if (state.mirrorRevealed) { Puzzles.mirrorTap(); return; }
     Items.remove('handkerchief');
     state.mirrorRevealed = true;
-    SoundFX.whoosh();
+    SoundFX.wipe();
     $('mirror-overlay').classList.add('show');
-    SoundFX.candle();
+    setTimeout(() => SoundFX.whoosh(), 800); // 镜中显出婚礼 / the wedding surfaces
   },
 
   /** 移开目光：第一次 → 镜中人开口（反转 2）/ first look away → the mirror speaks */
@@ -348,7 +348,7 @@ const Puzzles = {
   /** 木箱开 → T3.6 solved.mirror、11:30 */
   _boxOpen() {
     state.boxOpen = true;
-    SoundFX.candle();
+    // 开箱音由开启演出播放 / opening plays its own sounds
     Items.add('diary', true);
     Items.add('rouge', true);
     Items.add('brush', true);
@@ -377,7 +377,7 @@ const Puzzles = {
     Items.remove('brassKey');
     Items.add('genealogy', true);
     Notebook.found('genealogy-clue');
-    SoundFX.candle();
+    // 开抽屉音由开启演出播放
     Puzzles.read({ title: TXT.genealogyTitle, text: TXT.genealogyText }, () => {
       msg('她自己划掉的名字。没有名字的人，该怎么回家？');
     });
@@ -432,14 +432,14 @@ const Puzzles = {
       seq.push(zone);
       const z = document.querySelector('.face-zone[data-zone="' + zone + '"]');
       z.classList.add('done');
-      SoundFX.candle();
+      SoundFX.brush();
       if (seq.length === 3) Puzzles._faceSolved();
     } else {
       // 点错：该处晕开，清空重试 / smudge, reset
       const z = document.querySelector('.face-zone[data-zone="' + zone + '"]');
       z.classList.add('smudge');
       document.querySelector('.photo-wrap').classList.add('smudged');
-      SoundFX.shutter();
+      SoundFX.wrong();
       state.attempts.faceSeq = [];
       setTimeout(() => {
         document.querySelectorAll('.face-zone').forEach(x => x.classList.remove('done', 'smudge'));
@@ -520,13 +520,13 @@ const Puzzles = {
     if (name === 'shen') {
       state.nameWritten = true;
       renderInventory();
-      SoundFX.candle();
+      SoundFX.brush();
       msg('「沈念慈」。墨迹渗进纸里，再也擦不掉了。', 4200);
     } else if (name === 'lu') {
-      SoundFX.shutter();
+      SoundFX.wrong();
       msg(TXT.wrongName, 5200);
     } else {
-      SoundFX.shutter();
+      SoundFX.wrong();
       monologue.show([{ text: TXT.selfFlash }]).then(() => Endings.show('self'));
     }
   },
@@ -558,7 +558,7 @@ const Puzzles = {
   },
 
   _burn() {
-    SoundFX.shutter();
+    SoundFX.ignite();
     msg(TXT.burnFlash);
     setTimeout(() => { Endings.show('bad'); }, 1600);
   },
@@ -576,7 +576,7 @@ const Puzzles = {
     state.solved.farewell = true;
     state.clockMin = 12 * 60;
     renderClock();
-    SoundFX.candle();
+    SoundFX.clunk(); // 十二点整 / midnight
     await monologue.show([
       { text: TXT.hangThanks, img: face('shenPeace') },
       { text: TXT.hangDawn, img: face('linRelief') }
@@ -657,7 +657,7 @@ const Puzzles = {
     const ok = Puzzles._codeOk && Puzzles._codeOk(Puzzles._code);
     if (!ok) {
       $('code-display').classList.add('wrong');
-      SoundFX.shutter();
+      SoundFX.wrong();
       setTimeout(() => Puzzles._renderCode(), 500);
     } else {
       $('code-overlay').classList.remove('show');

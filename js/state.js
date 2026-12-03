@@ -66,6 +66,7 @@ function renderClock() {
 function advanceClock() {
   state.clockMin = Math.min(12 * 60, state.clockMin + 15);
   renderClock();
+  if (typeof SoundFX !== 'undefined') SoundFX.clunk();
   msg('挂钟「咔」地一响——' + clockText() + '。');
 }
 
@@ -116,10 +117,12 @@ const monologue = {
       const box = document.getElementById('monologue-box');
       let i = 0;
       let shownAt = Date.now();
+      let sighed = false;
       const render = (idx) => {
         const line = (typeof lines[idx] === 'object' && lines[idx]) ? lines[idx] : { text: lines[idx] };
         p.textContent = line.text;
         if (line.img) { img.src = line.img; img.classList.remove('hidden'); }
+        if (!sighed && line.img && line.img.indexOf('shen-') >= 0 && typeof SoundFX !== 'undefined') { sighed = true; SoundFX.sigh(); }
         else img.classList.add('hidden');
         const who = line.name || (line.img && SPEAKERS[line.img]) || '';
         if (nameEl) { nameEl.textContent = who; nameEl.classList.toggle('hidden', !who); }

@@ -75,13 +75,15 @@ const Eggs = {
   blackout() {
     const d = document.getElementById('egg-black');
     if (!d) return;
+    Ambience.duck(2200);
     SoundFX.sting();
     d.classList.remove('blink'); void d.offsetWidth; d.classList.add('blink');
     setTimeout(() => d.classList.remove('blink'), 1800);
   },
 
   knock() {
-    SoundFX.knock();
+    Ambience.duck(2600);
+    setTimeout(() => SoundFX.knock(), 250);
     const st = document.getElementById('stage');
     if (st) { st.classList.remove('knock'); void st.offsetWidth; st.classList.add('knock'); }
     const door = Scene.el('main-door');
@@ -102,17 +104,20 @@ const Eggs = {
     if (id === 'window' && m >= 675 && !Eggs.done.window) {
       Eggs.done.window = true;
       add('egg-window', '<div class="egg-face"></div>');
+      setTimeout(() => Ambience.duck(3000), 1800);
       setTimeout(() => SoundFX.sting(), 2400);
     } else if (id === 'mirror' && !state.mirrorRevealed && !state.solved.mirror) {
       Eggs._mirrorLooks = (Eggs._mirrorLooks || 0) + 1;
       if (Eggs._mirrorLooks >= 2 && !Eggs.done.mirror) {
         Eggs.done.mirror = true;
         add('egg-mirror', shen);
+        setTimeout(() => Ambience.duck(2600), 900);
         setTimeout(() => SoundFX.sting(), 1300);
       }
     } else if (id === 'phone' && m >= 690 && !Eggs.done.phone) {
       Eggs.done.phone = true;
       add('egg-phone', shen);
+      setTimeout(() => { Ambience.duck(4000); SoundFX.sigh(); }, 2600);
     } else if (id === 'family-photo' && state.solved.face) {
       add('egg-family', shen); // 补完脸以后一直在 / stays once her face is restored
     } else if (id === 'wall-clock' && m >= 705 && !state.solved.farewell && !Eggs.done.clock) {
