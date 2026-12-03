@@ -1,17 +1,32 @@
 /* ============================================================
- * audio.js — WebAudio 合成音效与环境声 / synthesized SFX + ambience
- * 全部现场合成，不用任何音频文件（无版权问题，离线可用）。默认开启，右上角可关。
- * Everything is synthesized live; no audio files. On by default, toggle at top right.
+ * audio.js — 真实采样 + WebAudio 合成音效与环境声 / sampled + synthesized SFX & ambience
+ * 核心恐怖/物理音效优先使用免费商用采样（assets/sfx/*.mp3，见 CREDITS.txt），
+ * 加载未完成或离线不可用时自动无缝回退到 WebAudio 现场合成。默认开启，右上角可关。
  *
  * 两条总线：sfx（事件音效）与 amb（环境声）。惊吓前只压环境声，惊吓音照样响。
  * Two buses: sfx and amb. Scares duck only the ambience, never the sting.
  * ============================================================ */
 'use strict';
 
+const SFX_FILES = {
+  sting:     'assets/sfx/sting.mp3',
+  slam:      'assets/sfx/slam.mp3',
+  knock:     'assets/sfx/knock.mp3',
+  creak:     'assets/sfx/creak.mp3',
+  wind:      'assets/sfx/wind.mp3',
+  heartbeat: 'assets/sfx/heartbeat.mp3',
+  shutter:   'assets/sfx/shutter.mp3',
+  ignite:    'assets/sfx/ignite.mp3',
+  clockTick: 'assets/sfx/clock-tick.mp3'
+};
+
 const SoundFX = {
   muted: false,  // 默认开启 / on by default
   ctx: null,
   _windStop: null,
+  _windIsSynth: false,
+  _buffers: {},
+  _preloaded: false,
 
   /** 惰性创建 AudioContext 与两条总线 / lazy init + buses */
   _ctx() {
@@ -29,9 +44,45 @@ const SoundFX = {
       this.sfxBus.connect(comp);
       this.ambBus.connect(comp);
       comp.connect(this.ctx.destination);
+      this._preloadSamples();
     }
     if (this.ctx.state === 'suspended') this.ctx.resume();
     return this.ctx;
+  },
+  /** 异步预加载真实音效采样；失败时静默忽略，自动回退合成音 */
+  _preloadSamples() {
+    if (this._preloaded || !this.ctx || typeof fetch !== 'function') return;
+    this._preloaded = true;
+    const ctx = this.ctx;
+    Object.keys(SFX_FILES).forEach((key) => {
+      fetch(SFX_FILES[key])
+        .then((res) => (res.ok ? res.arrayBuffer() : Promise.reject()))
+        .then((ab) => ctx.decodeAudioData(ab))
+        .then((buf) => {
+          this._buffers[key] = buf;
+          // 若开场时夜风采样尚未就绪而先起了合成风，解码完成后无缝切换为真实夜风
+          if (key === 'wind' && this._windIsSynth && !this.muted && typeof Ambience !== 'undefined' && Ambience.on) {
+            this.stopWind();
+            this.wind();
+          }
+        })
+        .catch(() => {});
+    });
+  },
+  /** 播放已加载的真实采样；未就绪时返回 false 以便回退合成音 */
+  _playSample(key, opts) {
+    const buf = this._buffers[key];
+    if (!buf || !this.ctx) return false;
+    const o = opts || {};
+    const ctx = this.ctx;
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    if (o.rate) src.playbackRate.value = o.rate;
+    const g = ctx.createGain();
+    g.gain.value = o.gain != null ? o.gain : 0.8;
+    src.connect(g).connect(o.out || this._out());
+    src.start(o.when != null ? o.when : ctx.currentTime);
+    return true;
   },
   /** 事件音效的出口 / where SFX go */
   _out() { return this.sfxBus; },
@@ -213,6 +264,7 @@ const SoundFX = {
   /** 点火烧照片 / match strike and a whoomp of flame */
   ignite() {
     const t = this._go(); if (t === null) return;
+    if (this._playSample('ignite', { gain: 0.78 })) return;
     this._hiss('bandpass', 3500, 2, t, 0.2, 0.005, 0.12);
     this._hiss('lowpass', 300, 0.7, t + 0.15, 0.3, 0.2, 0.9, null, 1200);
     this._tone('sine', 80, 50, t + 0.15, 0.2, 0.15, 0.6);
@@ -221,6 +273,7 @@ const SoundFX = {
   /** 门重重合上 / the door slams */
   slam() {
     const t = this._go(); if (t === null) return;
+    if (this._playSample('slam', { gain: 0.9 })) return;
     this._tone('sine', 75, 34, t, 0.7, 0.004, 0.6);
     this._hiss('lowpass', 900, 0.7, t, 0.35, 0.003, 0.25);
     this._hiss('bandpass', 2400, 4, t + 0.02, 0.06, 0.002, 0.4); // 门框的回响 / rattle
@@ -311,6 +364,7 @@ const SoundFX = {
   /** 快门（照相机）/ camera shutter */
   shutter() {
     const t = this._go(); if (t === null) return;
+    if (this._playSample('shutter', { gain: 0.78 })) return;
     this._tone('square', 1600, 300, t, 0.3, 0.001, 0.07);
     this._hiss('highpass', 2500, 0.7, t + 0.06, 0.12, 0.001, 0.04);
   },
@@ -324,6 +378,11 @@ const SoundFX = {
   /** 木头吱呀（开箱、拉抽屉）/ wooden creak */
   creak(out, gainScale) {
     const t = this._go(); if (t === null) return;
+    if (this._playSample('creak', {
+      out,
+      gain: 0.65 * (gainScale || 1),
+      rate: 0.92 + Math.random() * 0.16
+    })) return;
     const ctx = this.ctx;
     const o = ctx.createOscillator();
     o.type = 'sawtooth';
@@ -350,6 +409,7 @@ const SoundFX = {
   /** 敲门：三下闷响 / three muffled knocks on wood */
   knock() {
     const t = this._go(); if (t === null) return;
+    if (this._playSample('knock', { gain: 0.85 })) return;
     [0, 0.42, 0.84].forEach((d) => {
       this._tone('sine', 140, 60, t + d, 0.55, 0.01, 0.21);
       this._hiss('bandpass', 900, 1, t + d, 0.18, 0.002, 0.06);
@@ -359,6 +419,7 @@ const SoundFX = {
   /** 惊吓音：低频一沉 + 刺耳的高音 / scare sting: low thud + dissonant high tones */
   sting() {
     const t = this._go(); if (t === null) return;
+    if (this._playSample('sting', { gain: 0.85 })) return;
     const ctx = this.ctx;
     const lf = ctx.createBiquadFilter();
     lf.type = 'lowpass'; lf.frequency.value = 400;
@@ -378,6 +439,22 @@ const SoundFX = {
     if (this.muted) return;
     const ctx = this._ctx();
     if (!ctx || this._windStop) return;
+    if (this._buffers.wind) {
+      const src = ctx.createBufferSource();
+      src.buffer = this._buffers.wind;
+      src.loop = true;
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass'; filter.frequency.value = 900;
+      const gain = ctx.createGain();
+      gain.gain.value = 0.14;
+      src.connect(filter).connect(gain).connect(this.ambBus);
+      src.start();
+      this._windGain = gain;
+      this._windFilter = filter;
+      this._windIsSynth = false;
+      this._windStop = () => { try { src.stop(); } catch (e) {} this._windGain = null; this._windFilter = null; };
+      return;
+    }
     const src = this._noise(ctx, 4);
     const filter = ctx.createBiquadFilter();
     filter.type = 'lowpass'; filter.frequency.value = 320;
@@ -392,7 +469,8 @@ const SoundFX = {
     src.start(); lfo.start();
     this._windGain = gain;
     this._windFilter = filter;
-    this._windStop = () => { try { src.stop(); lfo.stop(); } catch (e) {} this._windGain = null; };
+    this._windIsSynth = true;
+    this._windStop = () => { try { src.stop(); lfo.stop(); } catch (e) {} this._windGain = null; this._windFilter = null; this._windIsSynth = false; };
   },
   stopWind() {
     if (this._windStop) { this._windStop(); this._windStop = null; }
@@ -479,9 +557,14 @@ const Ambience = {
     const area = typeof state !== 'undefined' ? state.area : 'lobby';
 
     // 风越来越紧 / the wind tightens
-    if (SoundFX._windGain) {
-      SoundFX._windGain.gain.setTargetAtTime(0.045 + lvl * 0.018, now, 2);
-      SoundFX._windFilter.frequency.setTargetAtTime(300 + lvl * 90, now, 2);
+    if (SoundFX._windGain && SoundFX._windFilter) {
+      if (SoundFX._windIsSynth) {
+        SoundFX._windGain.gain.setTargetAtTime(0.045 + lvl * 0.018, now, 2);
+        SoundFX._windFilter.frequency.setTargetAtTime(300 + lvl * 90, now, 2);
+      } else {
+        SoundFX._windGain.gain.setTargetAtTime(0.12 + lvl * 0.05, now, 2);
+        SoundFX._windFilter.frequency.setTargetAtTime(850 + lvl * 350, now, 2);
+      }
     }
     // 暗房里是灯管的嗡鸣 / the darkroom hum
     Ambience._setHum(area === 'darkroom');
@@ -512,11 +595,18 @@ const Ambience = {
   },
 
   _clockTick(t, peak) {
+    if (SoundFX._playSample('clockTick', {
+      when: t,
+      out: SoundFX.ambBus,
+      gain: Math.min(0.65, peak * 8),
+      rate: 0.96 + Math.random() * 0.08
+    })) return;
     SoundFX._hiss('bandpass', 3800, 6, t, peak, 0.001, 0.035, SoundFX.ambBus);
     SoundFX._tone('sine', 1900, 1900, t, peak * 0.4, 0.001, 0.05, SoundFX.ambBus);
   },
 
   _beat(t) {
+    if (SoundFX._playSample('heartbeat', { when: t, out: SoundFX.ambBus, gain: 0.65 })) return;
     for (const [d, p] of [[0, 0.22], [0.16, 0.13]]) { // 咚—咚 / lub-dub
       SoundFX._tone('sine', 62, 40, t + d, p, 0.008, 0.16, SoundFX.ambBus);
     }

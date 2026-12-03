@@ -1,0 +1,16 @@
+# 《显影》音频素材版权说明 / SFX License Credits
+
+本目录下的音效文件均来自 Mixkit (https://mixkit.co/free-sound-effects/)，
+遵循 Mixkit Sound Effects Free License（https://mixkit.co/license/#sfxFree）：
+免费用于商业与非商业项目，无需署名。
+
+文件清单：
+- sting.mp3       — Hard horror hit drum (Mixkit #565)
+- slam.mp3        — Slamming a door (Mixkit #194)
+- knock.mp3       — Knocking on a thick wooden door (Mixkit #197)
+- creak.mp3       — Wooden floorboard creak (Mixkit #337)
+- wind.mp3        — Scary graveyard wind (Mixkit #1157)
+- heartbeat.mp3   — Human single heart beat (Mixkit #490)
+- shutter.mp3     — Vintage camera shutter (Mixkit #1438)
+- ignite.mp3      — Fire match lighting (Mixkit #2590)
+- clock-tick.mp3  — Clock ticker single (Mixkit #1061)
