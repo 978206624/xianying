@@ -110,6 +110,8 @@ const Pickup = {
   async _run() {
     Pickup._busy = true;
     while (Pickup._queue.length) {
+      // 近景在点按后约 40ms 才打开，先等它出现再判断 / close-ups open ~40 ms after the tap
+      await fxWait(150);
       // 等叠层（近景、密码锁、阅读……）关掉，最多 20 秒 / wait for overlays, max 20 s
       for (let t = 0; anyOverlay() && t < 100; t++) await fxWait(200);
       await Pickup._one(Pickup._queue.shift());

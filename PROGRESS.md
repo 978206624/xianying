@@ -120,6 +120,18 @@ intro 1 · ending-bad 3 · ending-true 3 · 道具：note 2，其余 1 · 界面
 `IMAGE_API_URL=<接口>/v1/images/generations IMAGE_MODEL=gpt-image-2.5 IMAGE_API_KEY=<key> node tools/gen-art.mjs --only <id> --n 2`，
 然后 `SHARP_DIR=<装有 sharp 的目录> node tools/gen-art.mjs --pick <id>:<k>`。
 
+## 沉浸感 / Immersion — 完成 ✔
+
+- [x] 开场过场（`js/fx.js` Cutscene）：外景推近 → 暗房药水盘里照片显影、柜台后浮出新娘 → 关门黑闪 + 舞台一震 → 淡入大堂；约 9 秒，轻点跳过
+- [x] 主角露脸：开场 4 句独白配林晓月立绘与名牌（文字未改）
+- [x] 道具：点背包道具 = 直接使用（选中），同时背包上方弹出不挡操作的小卡（大图 + 名字 + 描述，4.2 秒收起）；手机上也能看到描述
+- [x] 拾取动画：道具在画面中央弹出「获得 · X」再飞进格子；排队播放，有浮层时等它关掉
+- [x] 近景：20 个物件各一张独立近景图（`assets/closeups/`），配原调查文字，点任意处返回；挂钟近景不画指针，由 CSS 按游戏时间画
+  - 抽屉、火柴的近景画着道具本身，只在拿到道具那一下显示
+  - 谜题浮层（镜子、密码锁、补脸……）打开时不弹近景
+  - 生成方式：`closeup()` 从场景正式图截局部作参考，走 `/images/edits`（需 `SHARP_DIR`）
+- [x] 纯演出：状态仍在原处同步更新；`node test/smoke.js` 通过（`fx.js` 已加入烟测加载列表）
+
 ## 运行 / Run
 
 ```bash
