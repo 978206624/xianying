@@ -12,7 +12,7 @@ const CLOCK_START = 11 * 60; // 分钟 / minutes since 0:00
 const SNAPSHOT_KEYS = [
   'area', 'clockMin', 'inventory', 'notes', 'photosHanged',
   'lampOpen', 'alcoveTaken', 'negativeDeveloped',
-  'mirrorRevealed', 'boxOpen', 'smallDrawerOpen',
+  'mirrorRevealed', 'mirrorSpoken', 'boxOpen', 'smallDrawerOpen',
   'matchesTaken', 'handkerchiefTaken', 'priceFlipped',
   'nameWritten'
 ];
@@ -36,6 +36,7 @@ const state = {
   alcoveTaken: false,        // 暗格物品已取
   negativeDeveloped: false,  // 底片已显影
   mirrorRevealed: false,     // 镜面已擦
+  mirrorSpoken: false,       // 镜中人已开口（反转 2）
   boxOpen: false,            // 木箱已开
   smallDrawerOpen: false,    // 小抽屉已开
   matchesTaken: false,       // 火柴已取
@@ -137,15 +138,17 @@ function snapshot() {
   state.snapshot = snap;
 }
 
-/** 从快照恢复 / restore（坏结局「回到烧照片之前」） */
+/** 从快照恢复 / restore（坏结局「回到 11:45」）；快照不清空，可反复回溯 */
 function restore() {
   if (!state.snapshot) return false;
   const s = state.snapshot;
+  const knownNotes = state.notes.slice(); // 线索是玩家的记忆，回溯不丢 / clues survive rollback
   state.solved = Object.assign({}, s.solved);
   state.attempts = { lampSeq: s.attempts.lampSeq.slice(), faceSeq: s.attempts.faceSeq.slice() };
   for (const k of SNAPSHOT_KEYS) state[k] = Array.isArray(s[k]) ? s[k].slice() : s[k];
+  for (const n of knownNotes) if (!state.notes.includes(n)) state.notes.push(n);
   state.selectedItem = null;
-  state.snapshot = null;
+  // 快照保留，可多次回溯 / keep the snapshot so rollback works every time
   // 全量刷新 UI / full UI refresh
   renderClock();
   renderInventory();

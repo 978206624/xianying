@@ -33,14 +33,27 @@ const ITEMS = {
   brush:         { name: '毛笔',       icon: II.brush,         desc: '一支狼毫，笔锋完好。' },
   brassKey:      { name: '黄铜钥匙',  icon: II.key,           desc: '小小的黄铜钥匙。' },
   genealogy:     { name: '族谱残页',  icon: II.genealogy,     desc: '名字被划掉了，旁边写着「冬月初七出嫁」。' },
-  photoFaceless: { name: '婚礼照',    icon: II.photoDone,    desc: '洗出来的婚礼照，新娘还没有脸。' },
-  photoDone:     { name: '婚礼照',    icon: II.photoDone,     desc: '显影完成的婚礼照，新娘有了脸。' }
+  photoFaceless: { name: '婚礼照',    icon: II.photoDone,    desc: '洗出来的婚礼照。那张脸褪掉了，新娘脸上一片空白。' },
+  // desc 随状态变化（回溯后也一致）/ desc follows state, so rollback stays consistent
+  photoDone:     { name: '婚礼照',    icon: II.photoDone,
+                   desc: () => state.nameWritten ? '新娘有了脸。背面写着「沈念慈」。'
+                                                 : '显影完成的婚礼照，新娘有了脸。背面还空着。' }
 };
+
+/** 取物品描述 / item description (string or fn) */
+function itemDesc(it) { return typeof it.desc === 'function' ? it.desc() : it.desc; }
 
 const Items = {
   /** 谜题模块注册的用法表：'itemId:hotspotId' → fn / use handlers by puzzle modules */
   _useMap: {},
   registerUse(itemId, hotspotId, fn) { Items._useMap[itemId + ':' + hotspotId] = fn; },
+
+  /** 背包内物品×物品组合（双向）/ item-on-item combos, either order */
+  _comboMap: {},
+  registerCombo(a, b, fn) {
+    Items._comboMap[a + '+' + b] = fn;
+    Items._comboMap[b + '+' + a] = fn;
+  },
 
   /** 拾取 / add to inventory */
   add(id, quiet) {
@@ -60,6 +73,12 @@ const Items = {
 
   /** 选中/取消 / toggle selection */
   select(id) {
+    // 已选中 A 再点 B：先试组合 / A selected, tap B: try a combo first
+    const prev = state.selectedItem;
+    if (prev && prev !== id) {
+      const combo = Items._comboMap[prev + '+' + id];
+      if (combo) { Items.deselect(); combo(); return; }
+    }
     state.selectedItem = state.selectedItem === id ? null : id;
     renderInventory();
     if (state.selectedItem) {
@@ -88,6 +107,7 @@ const Items = {
     if (fn) { fn(); return true; }
     // 通用失败反馈 / generic no-effect
     msg('对「' + ITEMS[id].name + '」来说，' + spotName + '这里用不上。');
+    Items.deselect(); // 下次点按回到普通调查 / next tap investigates normally
     return true;
   }
 };
@@ -103,7 +123,7 @@ function renderInventory() {
     b.type = 'button';
     b.className = 'inv-item' + (state.selectedItem === id ? ' selected' : '');
     b.title = it.name;
-    b.innerHTML = it.icon + '<span class="tip">' + it.name + '：' + it.desc + '</span>';
+    b.innerHTML = it.icon + '<span class="tip">' + it.name + '：' + itemDesc(it) + '</span>';
     b.onclick = () => Items.select(id);
     host.appendChild(b);
   }

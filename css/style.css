@@ -433,15 +433,74 @@ html, body {
 .face-zone.smudge { animation: shake .4s; border-color: var(--red-glow); }
 .photo-wrap.smudged img { filter: blur(2px) saturate(.7); transition: filter .4s; }
 
-/* 写名字 / write the name */
-#write-name {
-  font-size: 3rem;
-  letter-spacing: 1.5rem;
-  color: #b03030;
-  text-shadow: 0 0 18px rgba(176,48,48,.5);
-  margin: 1.5rem 0;
-  min-height: 4.5rem;
+/* 写名字：三选一 / write the name: pick one */
+#write-choices {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .7rem;
+  margin: 1.2rem 0 .4rem;
 }
+.name-choice {
+  min-height: 52px;
+  min-width: min(14rem, 70vw);
+  padding: .3rem 1rem .3rem 1.6rem; /* 右侧 letter-spacing 补偿 */
+  font-family: inherit;
+  font-size: 1.7rem;
+  letter-spacing: .6rem;
+  color: #b03030;
+  text-shadow: 0 0 12px rgba(176,48,48,.45);
+  background: rgba(20,14,12,.9);
+  border: 1px solid rgba(176,48,48,.45);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.name-choice:hover, .name-choice:active {
+  background: rgba(60,20,16,.9);
+  box-shadow: 0 0 16px rgba(176,48,48,.5);
+}
+
+/* 序幕聊天记录 / intro phone messages */
+#intro-chat {
+  display: flex;
+  flex-direction: column;
+  gap: .8rem;
+  min-height: 10rem;
+  text-align: left;
+}
+.chat-msg {
+  align-self: flex-start;
+  max-width: 92%;
+  padding: .5rem .85rem;
+  background: rgba(26,20,18,.95);
+  border: 1px solid rgba(201,162,75,.3);
+  border-radius: 4px 12px 12px 12px;
+  font-size: .92rem;
+  line-height: 1.7;
+  animation: chat-in .5s ease;
+}
+.chat-msg.ominous { color: #e0b4a4; border-color: rgba(192,48,48,.6); }
+.chat-from {
+  display: block;
+  font-size: .72rem;
+  letter-spacing: .08em;
+  color: var(--dim);
+}
+@keyframes chat-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* 线索本提示（折叠）/ notebook hint, collapsed */
+.note-hint {
+  margin-bottom: .8rem;
+  padding: .5rem .8rem;
+  border-left: 2px solid var(--red-glow);
+  background: rgba(60,20,16,.35);
+  font-size: .9rem;
+  line-height: 1.7;
+}
+.note-hint summary { cursor: pointer; color: var(--red-glow); min-height: 32px; }
 
 /* 结局文本 / ending text */
 #ending-text { white-space: pre-wrap; font-size: 1.15rem; }

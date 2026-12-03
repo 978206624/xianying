@@ -1,7 +1,7 @@
 /* ============================================================
  * notebook.js — 线索本 / clue notebook
- * 8 项线索（编号即 STORY_DESIGN 线索文档清单顺序）。
- * 8 clues, ordered as in STORY_DESIGN.
+ * 9 项线索（编号即 STORY_DESIGN 线索文档清单顺序）+ 折叠提示。
+ * 9 clues, ordered as in STORY_DESIGN, plus a collapsed hint.
  * ============================================================ */
 'use strict';
 
@@ -15,14 +15,40 @@ const CLUES = [
   { id: 'negative-back', n: 4, title: '底片背面',
     text: '「1937 年冬月，沈念慈出嫁前夜。」' },
   { id: 'diary-pages',   n: 5, title: '日记三页',
-    text: '沈念慈的日记。冬月初三：娘说初七我就出嫁了……冬月初五：师傅说，照片会把人的魂留住一半……冬月初六：下一个，是我的重孙女。' },
+    text: '沈念慈的日记。冬月初三：娘说初七我就出嫁了，嫁城东陆家……冬月初五：师傅说，照片会把人的魂留住一半……冬月初六：我把名字从族谱上划掉了。下一个，是我的外曾孙女。她会替我把名字写回去。' },
   { id: 'makeup-chart',  n: 6, title: '新娘妆容图',
-    text: '「眉如远山，眼含秋水，唇点朱砂。」' },
+    text: '「眉如远山，眼含秋水，唇点朱砂。」下面一行小字：「朱砂先落，远山后起，秋水最后——点了睛，人就醒了。」' },
   { id: 'genealogy-clue',n: 7, title: '族谱残页',
     text: '沈念慈的名字被划掉了，旁边写着「冬月初七出嫁」。' },
   { id: 'keeper-note',   n: 8, title: '馆主留言',
-    text: '「今晚别烧东西，挂回去。」' }
+    text: '周师傅的短信：「今晚别烧东西，挂回去。」' },
+  { id: 'frame-plate',   n: 9, title: '相框铭牌',
+    text: '大堂墙上的空相框，框底铜铭牌：「沈氏 · 民国二十六年冬」。' }
 ];
+
+/**
+ * 当前进度的轻提示（折叠显示，玩家主动展开才看）
+ * Gentle hint for the current step, collapsed by default.
+ */
+function currentHint() {
+  const s = state;
+  if (!s.lampOpen) {
+    return Notebook.has('price-verse')
+      ? '暗房里三盏红灯，灯下各有一个字。照口诀的先后点亮它们。'
+      : '柜台边的价目表，背面好像写着什么。（多点一次）';
+  }
+  if (!s.alcoveTaken) return '暗房墙角的暗格开了。';
+  if (!s.solved.lamp) return '底片要显影：在背包里选中底片，再点暗房的显影盘。';
+  if (!s.mirrorRevealed) {
+    return s.handkerchiefTaken
+      ? '大堂的试衣镜蒙着灰。在背包里选中手帕，再点镜子。'
+      : '大堂的试衣镜蒙着灰。柜台下的抽屉里，也许有能擦的东西。';
+  }
+  if (!s.boxOpen) return '团扇上的日子，就是木箱的四位密码。冬月是农历几月？';
+  if (!s.solved.face) return '把照片夹上暗房的照片架，照妆容图那行小字的先后给新娘补脸。朱砂、远山、秋水，各是哪里？';
+  if (!s.nameWritten) return '她说，要把名字写回去。（在背包里选毛笔，再点婚礼照。）写谁的名字——族谱和底片背面都有。';
+  return '馆主说：今晚别烧东西，挂回去。墙上那个空相框，在等这张照片。';
+}
 
 const Notebook = {
   /** 发现线索 / discover a clue */
@@ -49,15 +75,18 @@ function renderNotebook() {
   if (btn) {
     btn.textContent = '线索本' + (state.notes.length ? '·' + state.notes.length : '');
   }
+  const hint = state.started && !state.solved.farewell
+    ? '<details class="note-hint"><summary>卡住了？看一眼提示</summary>' + currentHint() + '</details>'
+    : '';
   if (!state.notes.length) {
-    host.innerHTML = '<p class="note-empty">（还没有线索。多看看，多点点。）</p>';
+    host.innerHTML = hint + '<p class="note-empty">（还没有线索。多看看，多点点。）</p>';
     return;
   }
   const got = state.notes
     .map(id => CLUES.find(c => c.id === id))
     .filter(Boolean)
     .sort((a, b) => a.n - b.n);
-  host.innerHTML = got.map(c =>
+  host.innerHTML = hint + got.map(c =>
     '<div class="note-entry"><b>' + c.n + '．' + c.title + '</b>' + c.text + '</div>'
   ).join('');
 }
