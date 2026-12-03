@@ -36,6 +36,7 @@ const Art = {
     if (ART_ALIGNED) root.classList.add('art-aligned');
     const all = Object.assign({}, OPTIONAL_ART);
     for (const id of Object.keys(ITEMS)) all['item-' + id] = 'assets/items/' + id + '.webp';
+    if (typeof CLOSEUPS !== 'undefined') for (const id of CLOSEUPS) all['closeup-' + id] = 'assets/closeups/' + id + '.webp';
     for (const [key, src] of Object.entries(all)) {
       const im = new Image();
       im.onload = () => {

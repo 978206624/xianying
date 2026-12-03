@@ -72,9 +72,14 @@ function advanceClock() {
 /* ---------- 消息条 / message bar ---------- */
 
 let _msgTimer = null;
+/** 最近一条消息与序号（近景借用这段文字）/ last message + counter, reused by close-ups */
+let _lastMsg = '';
+let _msgSeq = 0;
 
 /** 在底部消息条显示一段文字 */
 function msg(text, ms = 3200) {
+  _lastMsg = text;
+  _msgSeq += 1;
   const bar = document.getElementById('msgbar');
   if (!bar) return;
   bar.textContent = text;

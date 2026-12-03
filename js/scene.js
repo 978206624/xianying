@@ -142,11 +142,16 @@ const Scene = {
     Scene.pulse(id);
     // 1) 选中物品 → 尝试对热点使用
     if (state.selectedItem && Items.useItemOn(id)) return;
-    // 2) 谜题接管（T2–T5）
-    if (typeof Puzzles !== 'undefined' && Puzzles.tryHotspot(id)) return;
-    // 3) 默认：调查反馈
-    if (s.act) s.act();
-    if (s.text) msg(typeof s.text === 'function' ? s.text() : s.text);
+    const seq = _msgSeq;
+    const invBefore = state.inventory.length;
+    // 2) 谜题接管（T2–T5）；3) 否则默认调查反馈 / puzzle handler, else default text
+    const handled = typeof Puzzles !== 'undefined' && Puzzles.tryHotspot(id);
+    if (!handled) {
+      if (s.act) s.act();
+      if (s.text) msg(typeof s.text === 'function' ? s.text() : s.text);
+    }
+    // 4) 有近景图就弹近景（纯演出）/ show the close-up picture if there is one (visual only)
+    if (typeof Closeup !== 'undefined') Closeup.maybe(id, seq, invBefore);
   },
 
   /** 点中反馈：短暂显示名字与光圈 / tap feedback: flash label + ring */
