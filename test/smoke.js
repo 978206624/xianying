@@ -13,7 +13,7 @@ class FakeEl {
   constructor(tag, id) {
     this.tagName = tag; this.id = id || '';
     this.children = []; this.dataset = {};
-    this.style = {}; this.textContent = ''; this.innerHTML = '';
+    this.style = { setProperty(k, v) { this[k] = v; } }; this.textContent = ''; this.innerHTML = '';
     this._cls = new Set(); this._ls = {};
     this.onclick = null; this.src = '';
   }
@@ -76,10 +76,11 @@ function matchSel(el, sel) {
 const all = {}; // id → FakeEl
 const IDS = ['stage','area-name','clock','audio-toggle','notebook-btn','msgbar','inv-slots','inv-label',
   'intro-overlay','intro-text','intro-start','notebook-panel','notebook-list','notebook-close',
-  'monologue','monologue-text','monologue-img','monologue-next',
+  'monologue','monologue-text','monologue-img','monologue-next','monologue-name','monologue-box',
   'reading-overlay','reading-title','reading-text','reading-nav','reading-prev','reading-next','reading-page','reading-close',
   'mirror-overlay','mirror-close','code-overlay','code-display','keypad','code-close',
-  'photo-overlay','photo-close','write-overlay','write-name','write-confirm','write-cancel',
+  'photo-overlay','photo-close','write-overlay','write-cancel','name-lin','name-lu','name-shen',
+  'intro-chat','intro-chat-next',
   'confirm-overlay','confirm-text','confirm-yes','confirm-no',
   'ending-overlay','ending-text','ending-stats','ending-rollback','ending-restart',
   'scene-lobby','scene-darkroom'];
@@ -139,7 +140,7 @@ function findHotspot(id) {
 }
 
 /* ---------------- 装载游戏脚本 / load game scripts ---------------- */
-const files = ['state.js','scene.js','items.js','puzzles.js','notebook.js','audio.js','endings.js','main.js'];
+const files = ['state.js','scene.js','items.js','art.js','puzzles.js','notebook.js','audio.js','endings.js','main.js'];
 let code = files.map(f => fs.readFileSync(path.join(__dirname, '..', 'js', f), 'utf8')).join('\n;\n');
 // 独白桩：立即翻页 / stub monologue to resolve immediately
 code += '\n;monologue.show = () => Promise.resolve();\n';

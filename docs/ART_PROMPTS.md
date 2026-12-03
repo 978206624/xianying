@@ -1,0 +1,262 @@
+# 美术生图清单 / Art prompts
+
+> 由 `node tools/gen-art.mjs --doc` 从 `tools/art-manifest.mjs` 生成，请改清单而不是改本文件。
+
+## 规格
+
+- 舞台固定 **9:16 竖屏**。场景图按 1024×1536（2:3）生成，显示时居中裁掉左右各约 7.8%，所以重要物件都在中间 84% 宽度内。
+- **实测（2026-12，gpt-image-2.5）**：接口不严格按 size 出图。竖版场景实际返回 941×1672（9:16），舞台整图显示、不裁切，`js/scene.js` 热点按成图实测坐标；所以竖版场景提示词里会再强调 9:16。PNG 由 `--pick` 转 WebP。`--from <id>:<k>` 走 `/images/edits`，`size=auto` 保持原图比例（补脸前后两张照片靠它对齐）。
+- 立绘、道具、印章用**透明背景**；场景与底纹不透明。全部输出 WebP。
+- 画面里**不出现任何文字**：灯下的「生/死/归」、价目表、妆容图、铭牌等文字都由游戏用 CSS 叠加，避免生图写错字。
+- 提示词只描述画风特征，不写任何现有游戏名，保证原创。
+
+## 统一画风
+
+中式民俗恐怖、2D 手绘、干净墨线 + 柔和赛璐璐上色、炭灰/棕褐/旧宣纸低饱和色调配少量朱红、宣纸颗粒、民国 1930 年代、静而诡、不血腥。
+
+```
+Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+## 场景
+
+### 大堂  `lobby`
+
+- 输出：`assets/bg/lobby.webp`（1024x1536）
+- 构图（舞台坐标 x/y %，括号内为源图 x %；对应 `js/scene.js` 热点）：
+
+| 热点 | x | y | 物件 |
+|---|---|---|---|
+| window | 12（18） | 18 | a tall latticed wooden window on the upper left; outside is pure black void, no street, no lights |
+| makeup-chart | 32（35） | 20 | a hanging vertical paper scroll painting of a bride's makeup (eyebrows, eyes, lips), no writing |
+| wall-clock | 50（50） | 11 | an old round pendulum wall clock high on the back wall, centered |
+| family-photo | 68（65） | 19 | a large framed sepia family group photo whose faces are smeared and blurred, an empty gap in the middle of the group |
+| wall-frame | 88（82） | 25 | an empty dark wooden picture frame hanging on the right wall, small blank brass plate below it |
+| main-door | 10（16） | 48 | heavy closed double wooden entrance door on the left, iron ring handles, keyhole |
+| mirror | 30（33） | 46 | a tall standing dressing mirror with carved wooden frame, glass covered in grey dust |
+| phone | 72（69） | 49 | a modern smartphone lying face-up on the counter top, screen dark (the only modern object) |
+| price-table | 52（52） | 57 | a yellowed paper price list pinned to the left side of the counter, blank lines only |
+| counter | 70（67） | 56 | a long dark lacquered wooden shop counter across the right-middle of the room |
+| darkroom-door | 89（83） | 51 | a narrow door on the far right, slightly ajar, deep red light spilling out of the gap |
+| counter-drawer | 62（60） | 65 | a half-open drawer in the counter front |
+| small-drawer | 78（74） | 65 | a small closed drawer in the counter front with a tiny brass padlock |
+| altar | 30（33） | 82 | a low offering table in the lower left with two red candles |
+| incense | 38（40） | 79 | a bronze incense burner on the offering table, cold ash |
+| matches | 21（26） | 85 | a small old matchbox on the corner of the offering table |
+| wooden-box | 67（64） | 86 | a camphor-wood chest on the floor, brass clasp with a four-wheel combination lock |
+
+```
+The front lobby of an abandoned 1930s Chinese photo studio at night, lit by a single dim oil lamp and a faint red glow leaking from a half-open door on the right. Dusty, old, silent. Vertical portrait composition for a 9:16 mobile game screen, eye-level interior view, every object listed below must be clearly visible, separated from each other and easy to tap, keep all important objects inside the central 84% of the width (the left and right edges will be cropped), leave the top 7% and bottom 5% as calm dark areas with no important objects (UI overlays sit there). Object placement (x = % of image width from the left, y = % of image height from the top): a tall latticed wooden window on the upper left; outside is pure black void, no street, no lights at about x 18%, y 18%; a hanging vertical paper scroll painting of a bride's makeup (eyebrows, eyes, lips), no writing at about x 35%, y 20%; an old round pendulum wall clock high on the back wall, centered at about x 50%, y 11%; a large framed sepia family group photo whose faces are smeared and blurred, an empty gap in the middle of the group at about x 65%, y 19%; an empty dark wooden picture frame hanging on the right wall, small blank brass plate below it at about x 82%, y 25%; heavy closed double wooden entrance door on the left, iron ring handles, keyhole at about x 16%, y 48%; a tall standing dressing mirror with carved wooden frame, glass covered in grey dust at about x 33%, y 46%; a modern smartphone lying face-up on the counter top, screen dark (the only modern object) at about x 69%, y 49%; a yellowed paper price list pinned to the left side of the counter, blank lines only at about x 52%, y 57%; a long dark lacquered wooden shop counter across the right-middle of the room at about x 67%, y 56%; a narrow door on the far right, slightly ajar, deep red light spilling out of the gap at about x 83%, y 51%; a half-open drawer in the counter front at about x 60%, y 65%; a small closed drawer in the counter front with a tiny brass padlock at about x 74%, y 65%; a low offering table in the lower left with two red candles at about x 33%, y 82%; a bronze incense burner on the offering table, cold ash at about x 40%, y 79%; a small old matchbox on the corner of the offering table at about x 26%, y 85%; a camphor-wood chest on the floor, brass clasp with a four-wheel combination lock at about x 64%, y 86%. Tall vertical portrait-orientation image in 9:16 aspect ratio, much taller than wide, never landscape. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 暗房  `darkroom`
+
+- 输出：`assets/bg/darkroom.webp`（1024x1536）
+- 构图（舞台坐标 x/y %，括号内为源图 x %；对应 `js/scene.js` 热点）：
+
+| 热点 | x | y | 物件 |
+|---|---|---|---|
+| lamp-center | 50（50） | 14 | the middle of THREE identical red safelight lamps hanging in a row, a small blank wooden plaque under it |
+| lamp-left | 22（26） | 19 | the left of the three red safelight lamps, small blank wooden plaque under it |
+| lamp-right | 78（74） | 19 | the right of the three red safelight lamps, small blank wooden plaque under it |
+| formula-page | 13（19） | 37 | a torn page of old paper pinned to the left wall, blank |
+| (decor) | 50（50） | 31 | a string across the room with blank photo prints clipped on it (decoration only) |
+| alcove | 85（80） | 46 | one loose brick in the right wall with a visibly wider dark gap around it |
+| photo-stand | 30（33） | 59 | a small empty wooden easel / photo drying rack standing on the bench |
+| dev-tray | 62（60） | 67 | a shallow enamel developing tray full of still dark liquid on the workbench |
+| back-door | 11（17） | 87 | the door back to the lobby in the lower left corner, dim |
+
+```
+A cramped 1930s photographic darkroom drenched in deep red safelight, chemical trays, drying photos clipped on a string, damp stained walls, claustrophobic and eerie. Vertical portrait composition for a 9:16 mobile game screen, eye-level interior view, every object listed below must be clearly visible, separated from each other and easy to tap, keep all important objects inside the central 84% of the width (the left and right edges will be cropped), leave the top 7% and bottom 5% as calm dark areas with no important objects (UI overlays sit there). Object placement (x = % of image width from the left, y = % of image height from the top): the middle of THREE identical red safelight lamps hanging in a row, a small blank wooden plaque under it at about x 50%, y 14%; the left of the three red safelight lamps, small blank wooden plaque under it at about x 26%, y 19%; the right of the three red safelight lamps, small blank wooden plaque under it at about x 74%, y 19%; a torn page of old paper pinned to the left wall, blank at about x 19%, y 37%; a string across the room with blank photo prints clipped on it (decoration only) at about x 50%, y 31%; one loose brick in the right wall with a visibly wider dark gap around it at about x 80%, y 46%; a small empty wooden easel / photo drying rack standing on the bench at about x 33%, y 59%; a shallow enamel developing tray full of still dark liquid on the workbench at about x 60%, y 67%; the door back to the lobby in the lower left corner, dim at about x 17%, y 87%. Tall vertical portrait-orientation image in 9:16 aspect ratio, much taller than wide, never landscape. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 镜中婚礼（擦镜后揭示）  `mirror-wedding`
+
+- 输出：`assets/bg/mirror-wedding.webp`（1024x1536）
+
+```
+Seen through an oval antique mirror with a carved wooden frame: a 1937 Chinese wedding hall inside the reflection, red silk drapes, candles, blurred guests standing still. In the center a bride in a red wedding dress and phoenix crown, her face hidden behind a round silk fan held in front of it; the fan surface is plain and blank. Outside the mirror frame is darkness. Dreamlike, cold, beautiful and wrong. Tall vertical portrait-orientation image in 9:16 aspect ratio, much taller than wide, never landscape. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 无脸新娘照（补脸谜题）  `bride-photo`
+
+- 输出：`assets/bg/bride-photo.webp`（1024x1536）
+
+```
+An aged sepia studio wedding portrait photograph from 1937 with a white deckled border, slightly stained. A bride in a dark wedding dress and phoenix crown sits centered, upper body. Her face is a completely smooth blank oval of pale paper: no eyebrows, no eyes, no nose, no mouth. The blank face oval is centered horizontally at about 40% from the top of the image and fills about 30% of the image width. Unsettling. Tall vertical portrait-orientation image in 9:16 aspect ratio, much taller than wide, never landscape. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 补脸完成的新娘照  `bride-photo-done`
+
+- 输出：`assets/bg/bride-photo-done.webp`（1024x1536）
+
+```
+The same aged sepia 1937 studio wedding portrait with a white deckled border: a bride in a dark wedding dress and phoenix crown, upper body, centered. Now she has a gentle beautiful face with long-distant-mountain eyebrows, clear autumn-water eyes and small vermilion lips, the only red in the sepia photo. She looks straight at the viewer with a faint sad smile. Face centered horizontally at about 40% from the top. Tall vertical portrait-orientation image in 9:16 aspect ratio, much taller than wide, never landscape. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 开场：照相馆外景  `intro`
+
+- 输出：`assets/bg/intro.webp`（1024x1536）
+
+```
+Exterior of an old two-storey 1930s Chinese photo studio at the end of a narrow alley at night, wooden shopfront, a blank signboard, one red paper lantern, wet stone pavement, a flowerpot by the door. Seen from a distance, lonely and silent. Leave the lower half of the image fairly dark and simple (text will be overlaid there). Tall vertical portrait-orientation image in 9:16 aspect ratio, much taller than wide, never landscape. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 坏结局·替身  `ending-bad`
+
+- 输出：`assets/bg/ending-bad.webp`（1024x1536）
+
+```
+A young woman in a red 1930s Chinese wedding dress and veil stands in an open doorway, seen from behind; beyond the door is a ghostly 1937 wedding procession in the night with red lanterns and pale faceless figures waiting for her. Cold, fateful, quiet. Lower third dark for text. Tall vertical portrait-orientation image in 9:16 aspect ratio, much taller than wide, never landscape. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 真结局·记住  `ending-true`
+
+- 输出：`assets/bg/ending-true.webp`（1024x1536）
+
+```
+Dawn light pouring through the open front door of an old Chinese photo studio lobby; on the wall a framed sepia wedding portrait of a bride with a gentle face hangs straight in its frame, dust floating in warm golden light. Peaceful, bittersweet. Lower third calm for text. Tall vertical portrait-orientation image in 9:16 aspect ratio, much taller than wide, never landscape. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+## 立绘
+
+### 林晓月（主角，20 岁）  `lin`
+
+- 输出：`assets/characters/lin-xiaoyue.webp`（1024x1536，透明背景）
+
+```
+Lin Xiaoyue, a 20-year-old Chinese female university student of folklore in 2026, shoulder-length black hair, dark wool coat over a cream sweater, a vintage film camera on a strap around her neck, curious but frightened eyes. Semi-realistic anime-influenced character design with restrained proportions and a delicate face, half-body portrait from the waist up, facing slightly to the side, calm expression, isolated on a fully transparent background, no floor, no shadow box, no frame. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 沈念慈（1937 年的新娘）  `shen`
+
+- 输出：`assets/characters/shen-nianzi.webp`（1024x1536，透明背景）
+
+```
+Shen Nianci, a young Chinese bride from 1937, red embroidered wedding jacket and phoenix crown with dangling beads, pale skin, gentle sad eyes, faint smile, slightly translucent ghostly edges, a few red threads drifting around her. Her face resembles a 20-year-old modern girl (she is that girl's great-grandmother). Semi-realistic anime-influenced character design with restrained proportions and a delicate face, half-body portrait from the waist up, facing slightly to the side, calm expression, isolated on a fully transparent background, no floor, no shadow box, no frame. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 陈教授（尾声）  `prof`
+
+- 输出：`assets/characters/supporting.webp`（1024x1536，透明背景）
+
+```
+Professor Chen, a Chinese male university professor in his late fifties, grey hair, round wire glasses, tweed jacket, holding a thesis manuscript, kind but knowing, slightly unsettling smile. Semi-realistic anime-influenced character design with restrained proportions and a delicate face, half-body portrait from the waist up, facing slightly to the side, calm expression, isolated on a fully transparent background, no floor, no shadow box, no frame. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+## 道具
+
+### 手帕  `item-handkerchief`
+
+- 输出：`assets/items/handkerchief.webp`（1024x1024，透明背景）
+
+```
+a folded clean old white cotton handkerchief with a tiny red embroidered plum blossom in one corner. Single game inventory item icon, centered, three-quarter view, filling about 70% of the canvas, painted in the same hand-painted ink-and-wash style, soft rim light, isolated on a fully transparent background, no shadow, no frame, no text. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 火柴  `item-matches`
+
+- 输出：`assets/items/matches.webp`（1024x1024，透明背景）
+
+```
+a small old Chinese paper matchbox, slightly open, a few wooden matches with red heads. Single game inventory item icon, centered, three-quarter view, filling about 70% of the canvas, painted in the same hand-painted ink-and-wash style, soft rim light, isolated on a fully transparent background, no shadow, no frame, no text. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 底片·婚礼  `item-negative`
+
+- 输出：`assets/items/negative.webp`（1024x1024，透明背景）
+
+```
+a single old glass-plate photographic negative, dark amber, a ghostly inverted figure of a bride faintly visible. Single game inventory item icon, centered, three-quarter view, filling about 70% of the canvas, painted in the same hand-painted ink-and-wash style, soft rim light, isolated on a fully transparent background, no shadow, no frame, no text. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 字条  `item-note`
+
+- 输出：`assets/items/note.webp`（1024x1024，透明背景）
+
+```
+a small folded scrap of old yellowed paper, edges torn, faint brush strokes (illegible, not real characters). Single game inventory item icon, centered, three-quarter view, filling about 70% of the canvas, painted in the same hand-painted ink-and-wash style, soft rim light, isolated on a fully transparent background, no shadow, no frame, no text. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 日记  `item-diary`
+
+- 输出：`assets/items/diary.webp`（1024x1024，透明背景）
+
+```
+a thin thread-bound old Chinese diary with a faded red cloth cover. Single game inventory item icon, centered, three-quarter view, filling about 70% of the canvas, painted in the same hand-painted ink-and-wash style, soft rim light, isolated on a fully transparent background, no shadow, no frame, no text. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 胭脂  `item-rouge`
+
+- 输出：`assets/items/rouge.webp`（1024x1024，透明背景）
+
+```
+a small round antique porcelain rouge box, lid open, vivid vermilion rouge inside. Single game inventory item icon, centered, three-quarter view, filling about 70% of the canvas, painted in the same hand-painted ink-and-wash style, soft rim light, isolated on a fully transparent background, no shadow, no frame, no text. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 毛笔  `item-brush`
+
+- 输出：`assets/items/brush.webp`（1024x1024，透明背景）
+
+```
+a Chinese calligraphy brush with a bamboo handle and a black wolf-hair tip, a drop of red ink at the tip. Single game inventory item icon, centered, three-quarter view, filling about 70% of the canvas, painted in the same hand-painted ink-and-wash style, soft rim light, isolated on a fully transparent background, no shadow, no frame, no text. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 黄铜钥匙  `item-brassKey`
+
+- 输出：`assets/items/brassKey.webp`（1024x1024，透明背景）
+
+```
+a small ornate antique brass key with a round bow. Single game inventory item icon, centered, three-quarter view, filling about 70% of the canvas, painted in the same hand-painted ink-and-wash style, soft rim light, isolated on a fully transparent background, no shadow, no frame, no text. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 族谱残页  `item-genealogy`
+
+- 输出：`assets/items/genealogy.webp`（1024x1024，透明背景）
+
+```
+a torn page of an old family genealogy book, one line struck through with a red ink stroke, illegible brush marks. Single game inventory item icon, centered, three-quarter view, filling about 70% of the canvas, painted in the same hand-painted ink-and-wash style, soft rim light, isolated on a fully transparent background, no shadow, no frame, no text. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 婚礼照（无脸）  `item-photoFaceless`
+
+- 输出：`assets/items/photoFaceless.webp`（1024x1024，透明背景）
+
+```
+a small sepia wedding photograph with a white deckled border, the bride's face is a blank pale oval. Single game inventory item icon, centered, three-quarter view, filling about 70% of the canvas, painted in the same hand-painted ink-and-wash style, soft rim light, isolated on a fully transparent background, no shadow, no frame, no text. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 婚礼照（完成）  `item-photoDone`
+
+- 输出：`assets/items/photoDone.webp`（1024x1024，透明背景）
+
+```
+a small sepia wedding photograph with a white deckled border, the bride has a gentle face and small red lips. Single game inventory item icon, centered, three-quarter view, filling about 70% of the canvas, painted in the same hand-painted ink-and-wash style, soft rim light, isolated on a fully transparent background, no shadow, no frame, no text. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+## 界面
+
+### 宣纸底纹（对话框 / 线索本 / 阅读）  `ui-paper`
+
+- 输出：`assets/ui/paper.webp`（1024x1024）
+
+```
+Seamless tileable texture of aged Chinese rice paper, warm off-white with faint fibres, light foxing stains and very subtle water marks, evenly lit, flat, no objects, no text, no border. Texture only. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 暗色木纹（道具栏 / 顶栏）  `ui-wood`
+
+- 输出：`assets/ui/wood.webp`（1024x1024）
+
+```
+Seamless tileable texture of very dark old lacquered rosewood, deep brown-black with faint red undertone, fine grain, slight wear, evenly lit, flat, no objects, no text. Texture only. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 朱红印章底（按钮 / 选中标记）  `ui-seal`
+
+- 输出：`assets/ui/seal.webp`（1024x1024，透明背景）
+
+```
+A blank square Chinese vermilion seal stamp impression with rough uneven edges and ink texture, the inside is solid red with no characters, centered, isolated on a fully transparent background. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+

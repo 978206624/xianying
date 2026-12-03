@@ -10,6 +10,7 @@ const I = {
   window: '<svg viewBox="0 0 24 24"><rect class="stroke" x="6" y="4" width="12" height="14" rx="1" fill="none" stroke-width="1.4"/><line class="stroke" x1="12" y1="4" x2="12" y2="18" stroke-width="1"/><line class="stroke" x1="6" y1="11" x2="18" y2="11" stroke-width="1"/></svg>',
   clock: '<svg viewBox="0 0 24 24"><circle class="stroke" cx="12" cy="12" r="8.5" fill="none" stroke-width="1.4"/><path class="stroke" d="M12 12 L12 6 M12 12 L16 14" fill="none" stroke-width="1.4"/></svg>',
   counter: '<svg viewBox="0 0 24 24"><path class="stroke" d="M4 10h16v8H4z" fill="none" stroke-width="1.4"/><line class="stroke" x1="3" y1="10" x2="21" y2="10" stroke-width="2"/><rect class="fill" x="7" y="13" width="4" height="3"/></svg>',
+  phone: '<svg viewBox="0 0 24 24"><rect class="stroke" x="8" y="3" width="8" height="18" rx="1.5" fill="none" stroke-width="1.4"/><line class="stroke" x1="11" y1="18" x2="13" y2="18" stroke-width="1.4"/></svg>',
   photo: '<svg viewBox="0 0 24 24"><rect class="stroke" x="5" y="4" width="14" height="16" rx="1" fill="none" stroke-width="1.4"/><circle class="stroke" cx="12" cy="10" r="2.4" fill="none" stroke-width="1.2"/><path class="stroke" d="M8 16c1.5-2.4 6.5-2.4 8 0" fill="none" stroke-width="1.2"/></svg>',
   altar: '<svg viewBox="0 0 24 24"><path class="fill" d="M12 5l1.2 2.6 2.8.3-2 2 .6 2.8-2.6-1.5-2.6 1.5.6-2.8-2-2 2.8-.3z"/><path class="stroke" d="M9 14h6v2H9z M12 13v4" fill="none" stroke-width="1.2"/><line class="stroke" x1="6" y1="18.5" x2="18" y2="18.5" stroke-width="2"/></svg>',
   incense: '<svg viewBox="0 0 24 24"><path class="stroke" d="M6 14h12l-2 6H8z" fill="none" stroke-width="1.4"/><path class="stroke" d="M12 14V8" stroke-width="1.2"/><path class="stroke" d="M12 6c-1.5-1.5 1.5-2 0-3.5" fill="none" stroke-width="1"/></svg>',
@@ -32,57 +33,57 @@ const I = {
  */
 const SCENES = {
   lobby: [
-    { id: 'main-door',      label: '大门',     icon: I.door,     x: 7,  y: 60,
+    { id: 'main-door',      label: '大门',     icon: I.door,     x: 13, y: 53, w: 22, h: 34,
       text: '拉不开。门纹丝不动，锁孔里没有钥匙。' },
-    { id: 'window',         label: '窗户',     icon: I.window,   x: 20, y: 24,
+    { id: 'window',         label: '窗户',     icon: I.window,   x: 13, y: 22, w: 20, h: 26,
       text: '外面不是街道，是一片黑。街灯和行人全不见了。' },
-    { id: 'phone',          label: '手机',     icon: I.photo,    x: 30, y: 74,
+    { id: 'phone',          label: '手机',     icon: I.phone,    x: 69, y: 54, w: 10, h: 5,
       text: '没有信号。一格都没有。' },
-    { id: 'wall-clock',     label: '挂钟',     icon: I.clock,    x: 50, y: 16,
+    { id: 'wall-clock',     label: '挂钟',     icon: I.clock,    x: 48, y: 16, w: 14, h: 13,
       text: () => '停在 ' + clockText() + '。秒针在抖，像是想走，又不敢走。' },
-    { id: 'makeup-chart',   label: '妆容图',   icon: I.easel,    x: 62, y: 22,
+    { id: 'makeup-chart',   label: '妆容图',   icon: I.easel,    x: 33, y: 29, w: 13, h: 18,
       text: '墙上一幅「新娘妆容图」，字迹娟秀。' },
-    { id: 'family-photo',   label: '全家福',   icon: I.photo,    x: 78, y: 26,
-      text: '照片里的人脸模糊，像是被人用手指抹掉了。' },
-    { id: 'wall-frame',     label: '相框',     icon: I.frame,    x: 90, y: 44,
-      text: '墙上有个空相框，像在等一张照片。' },
-    { id: 'counter',        label: '柜台',     icon: I.counter,  x: 74, y: 52,
+    { id: 'family-photo',   label: '全家福',   icon: I.photo,    x: 60, y: 31, w: 34, h: 14,
+      text: '一张全家福，每个人的脸都模糊了，像被人用手指抹掉。正中间空着一个位置——像是少了一个人。' },
+    { id: 'wall-frame',     label: '相框',     icon: I.frame,    x: 88, y: 29, w: 14, h: 15,
+      text: '墙上有个空相框，像在等一张照片。' }, // 调查逻辑在 Puzzles.frameTap
+    { id: 'counter',        label: '柜台',     icon: I.counter,  x: 76, y: 59, w: 18, h: 6,
       text: '老式木柜台，台面擦得很亮。' },
-    { id: 'price-table',    label: '价目表',   icon: I.scroll,   x: 63, y: 44,
+    { id: 'price-table',    label: '价目表',   icon: I.scroll,   x: 52, y: 59, w: 10, h: 8,
       text: '一张发黄的价目表钉在柜台侧。' },
-    { id: 'counter-drawer', label: '抽屉',     icon: I.drawer,   x: 66, y: 60,
+    { id: 'counter-drawer', label: '抽屉',     icon: I.drawer,   x: 58, y: 67, w: 19, h: 5,
       text: '柜台下的抽屉半开着。' },
-    { id: 'small-drawer',   label: '小抽屉',   icon: I.drawer,   x: 76, y: 60,
+    { id: 'small-drawer',   label: '小抽屉',   icon: I.drawer,   x: 77, y: 67, w: 14, h: 5,
       text: '一个小抽屉，锁着。' },
-    { id: 'mirror',         label: '试衣镜',   icon: I.mirror,   x: 36, y: 50,
+    { id: 'mirror',         label: '试衣镜',   icon: I.mirror,   x: 33, y: 55, w: 18, h: 32,
       text: '镜面蒙着一层灰，照不清人。' },
-    { id: 'altar',          label: '供桌',     icon: I.altar,    x: 44, y: 82,
+    { id: 'altar',          label: '供桌',     icon: I.altar,    x: 24, y: 87, w: 30, h: 6,
       text: '供桌上一应俱全，香炉、烛台、砚墨。' },
-    { id: 'incense',        label: '香炉',     icon: I.incense,  x: 54, y: 86,
+    { id: 'incense',        label: '香炉',     icon: I.incense,  x: 29, y: 80, w: 14, h: 7,
       text: '铜香炉，炉灰冷了很久。' },
-    { id: 'matches',        label: '火柴',     icon: I.matchbox, x: 36, y: 88,
+    { id: 'matches',        label: '火柴',     icon: I.matchbox, x: 14, y: 83, w: 9, h: 5,
       text: '供桌角上有一盒火柴。' },
-    { id: 'wooden-box',     label: '木箱',     icon: I.box,      x: 60, y: 80,
+    { id: 'wooden-box',     label: '木箱',     icon: I.box,      x: 72, y: 82, w: 32, h: 12,
       text: '一口樟木箱，铜扣上挂着四位数的密码锁。' },
-    { id: 'darkroom-door',  label: '暗房门',   icon: I.darkroom, x: 88, y: 70,
+    { id: 'darkroom-door',  label: '暗房门',   icon: I.darkroom, x: 92, y: 53, w: 14, h: 30,
       text: '虚掩着，里面透出红光。', act: () => Scene.go('darkroom') }
   ],
   darkroom: [
-    { id: 'lamp-left',     label: '灯·生',    icon: I.lamp,  x: 26, y: 42, cls: 'lamp',
+    { id: 'lamp-left',     label: '灯·生',    icon: I.lamp,  x: 23, y: 21, w: 16, h: 11, cls: 'lamp', glyph: '生',
       text: '红灯下刻着一个字：生。' },
-    { id: 'lamp-center',   label: '灯·死',    icon: I.lamp,  x: 50, y: 34, cls: 'lamp',
+    { id: 'lamp-center',   label: '灯·死',    icon: I.lamp,  x: 50, y: 16, w: 16, h: 12, cls: 'lamp', glyph: '死',
       text: '红灯下刻着一个字：死。' },
-    { id: 'lamp-right',    label: '灯·归',    icon: I.lamp,  x: 74, y: 42, cls: 'lamp',
+    { id: 'lamp-right',    label: '灯·归',    icon: I.lamp,  x: 78, y: 21, w: 16, h: 11, cls: 'lamp', glyph: '归',
       text: '红灯下刻着一个字：归。' },
-    { id: 'formula-page',  label: '残页',      icon: I.scroll, x: 12, y: 30,
+    { id: 'formula-page',  label: '残页',      icon: I.scroll, x: 11, y: 39, w: 13, h: 12,
       text: '墙上贴着一页残破的口诀。' },
-    { id: 'photo-stand',   label: '照片架',   icon: I.easel,  x: 38, y: 62,
-      text: '木架上是那张洗出来的婚礼照。' },
-    { id: 'dev-tray',      label: '显影盘',   icon: I.tray,   x: 58, y: 64,
+    { id: 'photo-stand',   label: '照片架',   icon: I.easel,  x: 34, y: 60, w: 22, h: 16,
+      text: '一个空木架，夹照片晾干用的。' },
+    { id: 'dev-tray',      label: '显影盘',   icon: I.tray,   x: 63, y: 69, w: 30, h: 8,
       text: '盘里的药水很静，映着头顶的红。' },
-    { id: 'alcove',        label: '暗格',     icon: I.niche,  x: 84, y: 56,
+    { id: 'alcove',        label: '暗格',     icon: I.niche,  x: 85, y: 49, w: 14, h: 9,
       text: '墙上有块砖的缝比别处宽。' },
-    { id: 'back-door',     label: '回大堂',   icon: I.door,    x: 8,  y: 84,
+    { id: 'back-door',     label: '回大堂',   icon: I.door,    x: 8, y: 74, w: 14, h: 26,
       text: '回到大堂去。', act: () => Scene.go('lobby') }
   ]
 };
@@ -101,7 +102,13 @@ const Scene = {
         b.dataset.area = area;
         b.style.left = s.x + '%';
         b.style.top = s.y + '%';
-        b.innerHTML = s.icon + '<span class="hs-label">' + s.label + '</span>';
+        // 点击区大小（新美术对齐模式下生效）/ tap-zone size, used in art-aligned mode
+        b.style.setProperty('--w', (s.w || 12) + '%');
+        b.style.setProperty('--h', (s.h || 8) + '%');
+        // 灯下刻字由页面叠加，不靠生图写字 / glyphs are overlaid, not painted
+        const glyph = s.glyph ? '<span class="hs-glyph">' + s.glyph + '</span>' : '';
+        b.innerHTML = s.icon + '<span class="hs-spark"></span>' + glyph +
+          '<span class="hs-label">' + s.label + '</span>';
         b.setAttribute('aria-label', s.label);
         host.appendChild(b);
       }
@@ -132,6 +139,7 @@ const Scene = {
   activate(id) {
     const s = Scene.find(id);
     if (!s) return;
+    Scene.pulse(id);
     // 1) 选中物品 → 尝试对热点使用
     if (state.selectedItem && Items.useItemOn(id)) return;
     // 2) 谜题接管（T2–T5）
@@ -139,6 +147,17 @@ const Scene = {
     // 3) 默认：调查反馈
     if (s.act) s.act();
     if (s.text) msg(typeof s.text === 'function' ? s.text() : s.text);
+  },
+
+  /** 点中反馈：短暂显示名字与光圈 / tap feedback: flash label + ring */
+  pulse(id) {
+    const el = Scene.el(id);
+    if (!el) return;
+    el.classList.remove('tapped');
+    void el.offsetWidth; // 重启动画 / restart animation
+    el.classList.add('tapped');
+    clearTimeout(el._tapTimer);
+    el._tapTimer = setTimeout(() => el.classList.remove('tapped'), 1400);
   },
 
   /** 区域切换（淡入淡出）*/

@@ -25,19 +25,19 @@
     </section>
 
     <div id="area-name">大堂</div>
+
+    <!-- ============ HUD（叠在舞台顶部）/ HUD over the stage top ============ -->
+    <header id="hud">
+      <div id="clock" title="挂钟 · 午夜 12 点前离开">11:00</div>
+      <div id="hud-actions">
+        <button id="audio-toggle" type="button" title="音效开关（默认静音）">🔇</button>
+        <button id="notebook-btn" type="button" title="线索本">线索本</button>
+      </div>
+    </header>
+
+    <!-- ============ 消息条（舞台底部）/ Message bar ============ -->
+    <div id="msgbar" role="status" aria-live="polite"></div>
   </div>
-
-  <!-- ============ HUD ============ -->
-  <header id="hud">
-    <div id="clock" title="挂钟 · 午夜 12 点前离开">🕘 11:00</div>
-    <div id="hud-actions">
-      <button id="audio-toggle" type="button" title="音效开关（默认静音）">🔇</button>
-      <button id="notebook-btn" type="button" title="线索本">线索本</button>
-    </div>
-  </header>
-
-  <!-- ============ 消息条 / Message bar ============ -->
-  <div id="msgbar" role="status" aria-live="polite"></div>
 
   <!-- ============ 背包 / Inventory ============ -->
   <footer id="inventory">
@@ -49,8 +49,12 @@
 <!-- ============ 开场叠层 / Intro overlay（打字机） ============ -->
 <div id="intro-overlay" class="overlay show">
   <div class="overlay-inner">
-    <h1 class="game-title">显 影</h1>
-    <p id="intro-text"></p>
+    <h1 class="game-title">显影<span class="title-seal">时光<br>照相</span></h1>
+    <!-- 序幕 1：手机聊天记录 / phone messages -->
+    <div id="intro-chat" aria-live="polite"></div>
+    <button id="intro-chat-next" class="overlay-btn hidden" type="button">放下手机</button>
+    <!-- 序幕 2：打字机独白 / typewriter monologue -->
+    <p id="intro-text" class="hidden"></p>
     <button id="intro-start" class="overlay-btn hidden" type="button">进入照相馆</button>
   </div>
 </div>
@@ -66,10 +70,13 @@
 
 <!-- ============ 对话/独白叠层 / Monologue overlay ============ -->
 <div id="monologue" class="overlay">
-  <div class="overlay-inner">
+  <div class="overlay-inner dialog">
     <img id="monologue-img" class="portrait hidden" alt="">
-    <p id="monologue-text"></p>
-    <button id="monologue-next" class="overlay-btn" type="button">……</button>
+    <div id="monologue-box">
+      <span id="monologue-name" class="hidden"></span>
+      <p id="monologue-text"></p>
+      <button id="monologue-next" type="button" aria-label="继续">▾</button>
+    </div>
   </div>
 </div>
 
@@ -117,11 +124,11 @@
     <h2 class="small-title">婚礼照 · 新娘还没有脸</h2>
     <div class="photo-wrap">
       <img class="full-img" src="assets/bg/bride-photo.webp" alt="婚礼照">
-      <button class="face-zone" data-zone="brow" style="left:50%;top:34%"><span>眉</span></button>
-      <button class="face-zone" data-zone="eye"  style="left:50%;top:46%"><span>眼</span></button>
-      <button class="face-zone" data-zone="lip"  style="left:50%;top:62%"><span>唇</span></button>
+      <button class="face-zone" data-zone="brow" style="left:50%;top:31.5%"><span>眉</span></button>
+      <button class="face-zone" data-zone="eye"  style="left:50%;top:37%"><span>眼</span></button>
+      <button class="face-zone" data-zone="lip"  style="left:50%;top:44.5%"><span>唇</span></button>
     </div>
-    <p class="dim">选中胭脂与毛笔后……「眉如远山，眼含秋水，唇点朱砂。」</p>
+    <p class="dim">蘸上胭脂，一笔一笔补。先后，妆容图上写着（线索本里能再看）。</p>
     <button id="photo-close" class="overlay-btn" type="button">先放下</button>
   </div>
 </div>
@@ -129,13 +136,15 @@
 <!-- ============ 写名字叠层 / Write the name ============ -->
 <div id="write-overlay" class="overlay">
   <div class="overlay-inner">
-    <h2 class="small-title">在照片背面写下她的名字</h2>
-    <p id="write-name">沈 念 慈</p>
-    <p class="dim">笔锋落定，朱墨未干。</p>
-    <div>
-      <button id="write-confirm" class="overlay-btn" type="button">写好了</button>
-      <button id="write-cancel" class="overlay-btn" type="button">再描一遍</button>
+    <h2 class="small-title">在照片背面，写下一个名字</h2>
+    <p class="dim">笔尖悬着，墨要落了。写下去，就擦不掉了。</p>
+    <!-- 三选一：林晓月（写自己 → 坏结局）/ 陆沈氏（婚后称呼 → 重试）/ 沈念慈（正解） -->
+    <div id="write-choices">
+      <button id="name-lin"  class="name-choice" type="button">林晓月</button>
+      <button id="name-lu"   class="name-choice" type="button">陆沈氏</button>
+      <button id="name-shen" class="name-choice" type="button">沈念慈</button>
     </div>
+    <button id="write-cancel" class="overlay-btn" type="button">先不写</button>
   </div>
 </div>
 
@@ -166,6 +175,7 @@
 <script src="js/state.js"></script>
 <script src="js/scene.js"></script>
 <script src="js/items.js"></script>
+<script src="js/art.js"></script>
 <script src="js/puzzles.js"></script>
 <script src="js/notebook.js"></script>
 <script src="js/audio.js"></script>

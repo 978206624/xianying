@@ -12,7 +12,7 @@ const CLOCK_START = 11 * 60; // 分钟 / minutes since 0:00
 const SNAPSHOT_KEYS = [
   'area', 'clockMin', 'inventory', 'notes', 'photosHanged',
   'lampOpen', 'alcoveTaken', 'negativeDeveloped',
-  'mirrorRevealed', 'boxOpen', 'smallDrawerOpen',
+  'mirrorRevealed', 'mirrorSpoken', 'boxOpen', 'smallDrawerOpen',
   'matchesTaken', 'handkerchiefTaken', 'priceFlipped',
   'nameWritten'
 ];
@@ -36,6 +36,7 @@ const state = {
   alcoveTaken: false,        // 暗格物品已取
   negativeDeveloped: false,  // 底片已显影
   mirrorRevealed: false,     // 镜面已擦
+  mirrorSpoken: false,       // 镜中人已开口（反转 2）
   boxOpen: false,            // 木箱已开
   smallDrawerOpen: false,    // 小抽屉已开
   matchesTaken: false,       // 火柴已取
@@ -57,7 +58,7 @@ function clockText() {
 function renderClock() {
   const el = document.getElementById('clock');
   if (!el) return;
-  el.textContent = '🕘 ' + clockText();
+  el.textContent = clockText();
   el.classList.toggle('urgent', state.clockMin >= 11 * 60 + 45);
 }
 
@@ -86,6 +87,13 @@ function msg(text, ms = 3200) {
  * lines: 字符串数组，或 { text, img } 对象（img 为立绘路径）。
  * Strings, or { text, img } for a portrait. */
 
+/** 立绘 → 说话人名牌 / portrait → speaker name tag */
+const SPEAKERS = {
+  'assets/characters/lin-xiaoyue.webp': '林晓月',
+  'assets/characters/shen-nianzi.webp': '沈念慈',
+  'assets/characters/supporting.webp': '陈教授'
+};
+
 const monologue = {
   show(lines) {
     if (typeof lines === 'string') lines = [lines];
@@ -94,17 +102,18 @@ const monologue = {
       const p = document.getElementById('monologue-text');
       const img = document.getElementById('monologue-img');
       const btn = document.getElementById('monologue-next');
+      const nameEl = document.getElementById('monologue-name');
+      const box = document.getElementById('monologue-box');
       let i = 0;
+      let shownAt = Date.now();
       const render = (idx) => {
-        const line = lines[idx];
-        if (typeof line === 'object' && line) {
-          p.textContent = line.text;
-          if (line.img) { img.src = line.img; img.classList.remove('hidden'); }
-          else img.classList.add('hidden');
-        } else {
-          p.textContent = line;
-          img.classList.add('hidden');
-        }
+        const line = (typeof lines[idx] === 'object' && lines[idx]) ? lines[idx] : { text: lines[idx] };
+        p.textContent = line.text;
+        if (line.img) { img.src = line.img; img.classList.remove('hidden'); }
+        else img.classList.add('hidden');
+        const who = line.name || (line.img && SPEAKERS[line.img]) || '';
+        if (nameEl) { nameEl.textContent = who; nameEl.classList.toggle('hidden', !who); }
+        if (box) box.classList.toggle('narration', !who); // 旁白/内心：无名牌
       };
       render(0);
       ov.classList.add('show');
@@ -112,12 +121,20 @@ const monologue = {
         ov.classList.remove('show');
         img.classList.add('hidden');
         btn.onclick = null;
+        ov.onclick = null;
         resolve();
       };
       btn.onclick = () => {
         i += 1;
+        shownAt = Date.now();
         if (i >= lines.length) finish();
         else render(i);
+      };
+      // 点对话框任意处翻页；刚弹出时忽略同一次点按的 click / tap anywhere, but
+      // ignore the click that belongs to the tap which opened the dialog
+      ov.onclick = (e) => {
+        if (e.target === btn || Date.now() - shownAt < 350) return;
+        btn.onclick();
       };
     });
   }
@@ -137,15 +154,17 @@ function snapshot() {
   state.snapshot = snap;
 }
 
-/** 从快照恢复 / restore（坏结局「回到烧照片之前」） */
+/** 从快照恢复 / restore（坏结局「回到 11:45」）；快照不清空，可反复回溯 */
 function restore() {
   if (!state.snapshot) return false;
   const s = state.snapshot;
+  const knownNotes = state.notes.slice(); // 线索是玩家的记忆，回溯不丢 / clues survive rollback
   state.solved = Object.assign({}, s.solved);
   state.attempts = { lampSeq: s.attempts.lampSeq.slice(), faceSeq: s.attempts.faceSeq.slice() };
   for (const k of SNAPSHOT_KEYS) state[k] = Array.isArray(s[k]) ? s[k].slice() : s[k];
+  for (const n of knownNotes) if (!state.notes.includes(n)) state.notes.push(n);
   state.selectedItem = null;
-  state.snapshot = null;
+  // 快照保留，可多次回溯 / keep the snapshot so rollback works every time
   // 全量刷新 UI / full UI refresh
   renderClock();
   renderInventory();
