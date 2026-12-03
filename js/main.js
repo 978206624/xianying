@@ -46,7 +46,7 @@ function showChat() {
     d.appendChild(document.createTextNode(m.text));
     host.appendChild(d);
     i += 1;
-    if (i >= INTRO_CHAT.length) next.classList.remove('hidden');
+    if (i >= INTRO_CHAT.length) { next.classList.remove('hidden'); revealBtn(next); }
     else if (!noSchedule) _introTimer = setTimeout(() => addOne(), 1400);
   };
   _introTimer = setTimeout(() => addOne(), 500);
@@ -55,6 +55,11 @@ function showChat() {
     clearTimeout(_introTimer);
     while (i < INTRO_CHAT.length) addOne(true);
   };
+}
+
+/** 小屏上按钮可能在屏幕外：出现时滚过去 / on short screens, scroll a newly shown button into view */
+function revealBtn(b) {
+  if (b && b.scrollIntoView) setTimeout(() => b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 50);
 }
 
 /** 打字机 / typewriter */
@@ -75,6 +80,7 @@ function typeIntro() {
       clearInterval(_introTimer);
       _introPhase = 'done';
       btn.classList.remove('hidden');
+      revealBtn(btn);
     }
   }, 60);
   typeIntro.skip = () => {
@@ -82,6 +88,7 @@ function typeIntro() {
     p.innerHTML = INTRO_TEXT.replace(/\n/g, '<br>');
     _introPhase = 'done';
     btn.classList.remove('hidden');
+    revealBtn(btn);
   };
 }
 

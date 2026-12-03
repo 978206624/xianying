@@ -434,7 +434,7 @@ html.art-wood #inventory {
   --gap: 7px;
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: calc((100% - 5 * var(--gap)) / 6);
+  grid-auto-columns: max(44px, calc((100% - 5 * var(--gap)) / 6));
   gap: var(--gap);
   flex: 1;
   min-width: 0;
@@ -1449,7 +1449,7 @@ html.egg-print-on .egg-print { opacity: .5; }
 #closeup.hands-on .closeup-caption, #closeup.hands-on .closeup-hint { opacity: 0 !important; }
 /* 拖不动时的退路 / a way out for anyone who can't drag */
 #closeup-skip {
-  display: none; margin: .7rem auto 0; padding: .35rem 1rem; min-height: 36px;
+  display: none; margin: .7rem auto 0; padding: .35rem 1rem; min-height: 44px;
   font: inherit; font-size: .8rem; letter-spacing: .2em; color: var(--gold);
   background: rgba(0,0,0,.4); border: 1px solid var(--gold-dim); border-radius: 3px; cursor: pointer;
 }
@@ -1495,6 +1495,35 @@ html.has-wheels .wheel-tip, html.has-wheels #code-pull { display: block; margin-
 }
 .wheel-strip span.cur { color: #1d1006; }
 .wheel-tip { margin-top: .5rem; }
+
+/* ============================================================
+   小屏与横屏 / short screens & landscape phones
+   ============================================================ */
+/* 矮屏（如 iPhone SE）：开场压缩一点，按钮不用往下滑 / short screens: tighten the intro */
+@media (max-height: 700px) {
+  #intro-overlay { padding-top: max(3vh, .8rem); }
+  #intro-overlay .game-title { font-size: 2.2rem; margin-bottom: .7rem; }
+  #intro-chat { gap: .5rem; min-height: 0; }
+  .chat-msg { padding-top: .45rem; padding-bottom: .5rem; line-height: 1.6; }
+  #intro-text { min-height: 0; line-height: 1.85; font-size: .92rem; }
+  #intro-overlay .overlay-btn { margin-top: .9rem; }
+}
+/* 横屏手机：请竖过来（竖屏 9:16 舞台在横屏里只剩一条）/ landscape phones: ask to rotate */
+#rotate-hint { display: none; }
+@media (orientation: landscape) and (max-height: 500px) {
+  #rotate-hint {
+    display: flex; position: fixed; inset: 0; z-index: 200;
+    flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
+    background: radial-gradient(ellipse at 50% 45%, #1e0e0a, #040202 75%);
+    color: var(--ink); font-family: var(--font-brush); letter-spacing: .3em; text-align: center;
+  }
+  #rotate-hint .phone {
+    width: 34px; height: 58px; border: 2px solid var(--gold); border-radius: 6px;
+    animation: rotate-phone 2.4s ease-in-out infinite;
+  }
+  #rotate-hint small { font-family: var(--font-serif); letter-spacing: .1em; color: var(--dim); }
+}
+@keyframes rotate-phone { 0%, 30% { transform: rotate(90deg); } 60%, 100% { transform: rotate(0); } }
 
 /* 动效减弱 / reduced motion */
 @media (prefers-reduced-motion: reduce) {
