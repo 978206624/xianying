@@ -122,7 +122,7 @@ const Interact = {
         await tween(p, 1, 260, apply);
         if (st.part === 'brick') { // 砖掉下去 / the brick drops
           part.classList.add('cu-fall');
-          SoundFX.shutter();
+          setTimeout(() => SoundFX.thud(), 300);
           await fxWait(450);
         }
         part.remove();
@@ -186,7 +186,7 @@ const Interact = {
         cleanup();
         key.classList.add('cu-key-in');           // 插进去：转正、缩一点 / slides in
         place(st.target[0], st.target[1]);
-        SoundFX.shutter();
+        SoundFX.tick();
         setTimeout(resolve, 350);
       };
       const down = (e) => { e.preventDefault(); dragging = true; key.setPointerCapture && key.setPointerCapture(e.pointerId); e.stopPropagation(); };
@@ -230,7 +230,7 @@ const Interact = {
         finished = true;
         cleanup();
         await tween(p, 1, 200, apply);
-        SoundFX.shutter();                          // 锁「咔」开了 / the padlock clicks open
+        SoundFX.latch();                            // 锁「咔」开了 / the padlock clicks open
         frame.classList.remove('jolt'); void frame.offsetWidth; frame.classList.add('jolt');
         await fxWait(380);
         if (key) { key.classList.add('cu-key-gone'); await fxWait(300); key.remove(); }
@@ -328,7 +328,7 @@ const Wheels = {
   _step(i, d) {
     Wheels.vals[i] = (Wheels.vals[i] + d + 10) % 10;
     Wheels.render();
-    if (SoundFX.tick) SoundFX.tick(); else SoundFX.candle();
+    SoundFX.tick();
   },
 
   _wire(w, i) {

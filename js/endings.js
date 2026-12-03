@@ -39,7 +39,7 @@ const Endings = {
     restart.onclick = () => location.reload();
 
     ov.classList.add('show');
-    if (isBad) SoundFX.shutter();
+    if (typeof Ambience !== 'undefined') Ambience.end(isBad ? 'bad' : 'true'); // 结局的声音 / ending sounds
   },
 
   elapsedText() {
@@ -56,6 +56,7 @@ document.getElementById('ending-rollback').addEventListener('pointerup', () => {
   document.getElementById('ending-overlay').classList.remove('show');
   if (restore()) {
     SoundFX.whoosh();
+    if (typeof Ambience !== 'undefined') setTimeout(Ambience.start, 600); // 回溯后环境声回来 / ambience returns after rollback
     msg(Endings._last === 'self'
       ? '回到了写名字之前。她要的，是她自己的名字。'
       : '回到了烧照片之前。这一次——别烧了。', 5200);

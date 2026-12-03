@@ -4,7 +4,7 @@
 
 ### ▶ Play now: **https://978206624.github.io/xianying/**
 
-Phone, portrait, sound on (🔇 at the top right). Desktop works too. About 15–20 minutes. The game text is Chinese; an
+Phone, portrait, **headphones on** (sound is on by default; 🔊 at the top right turns it off). Desktop works too. About 15–20 minutes. The game text is Chinese; an
 English walkthrough is [below](#english-walkthrough).
 
 <p>
@@ -45,6 +45,9 @@ The spooky design *is* the interface. Every scare is attached to a real piece of
   something, the room art changes to match.
 - **Fear rises with the clock.** Each solved puzzle moves the clock 15 minutes. The lobby gets darker and the lamps
   stutter more often. At 11:30 the lights die twice.
+- **Sound instead of a soundtrack.** No music, only the room: wind, a stuck clock that ticks and catches, distant
+  creaks, the darkroom's lamp hum. It gets denser toward midnight and a heartbeat comes in at 11:45. A second before
+  each scare, the whole room goes silent. Every action has its own sound, all synthesized live with no audio files.
 - **Nine one-time scares.** A face surfaces between the window bars; a figure flits behind the mirror's dust; the dead
   phone screen reflects a bride standing behind you; after you restore her face she is suddenly *in* the family photo;
   the clock hands spin backwards; idle too long and someone knocks on the front door.
@@ -108,7 +111,7 @@ js/endings.js         endings and epilogue
 js/fx.js              cut-scene, item peek, pickup fly-in, close-ups, opening animation, scene patches
 js/interact.js        hands-on opening: lock wheels, lid, key, drawer, brick
 js/eggs.js            rising tension and the nine scares
-js/audio.js           synthesized WebAudio SFX (muted by default)
+js/audio.js           synthesized SFX + ambience that escalates toward midnight (on by default)
 js/art.js             optional-art probing
 assets/               scenes, portraits, close-ups, items, UI textures, scene patches, font
 tools/                art manifest + generator (dev only), hook scripts
@@ -127,7 +130,8 @@ STORY_DESIGN.md       story, dialogue and puzzle answers (single source of truth
   any image; all lettering is HTML/CSS.
 - **Font:** [Ma Shan Zheng](https://fonts.google.com/specimen/Ma+Shan+Zheng) by Ma Shan Zheng, SIL Open Font License
   1.1. A subset with only the title glyphs is bundled at `assets/fonts/` together with its licence.
-- **Sound:** synthesized in the browser with WebAudio. No recorded or third-party audio.
+- **Sound:** every sound is synthesized live in the browser with WebAudio. There are no audio files and no
+  recorded or third-party audio.
 
 ## License
 
@@ -140,7 +144,7 @@ STORY_DESIGN.md       story, dialogue and puzzle answers (single source of truth
 2026 年 12 月的一个周五深夜，民俗学学生**林晓月**独自走进即将拆除的「时光照相馆」。底片显影的那一刻，她被困在
 1937 年与 2026 年之间。午夜 12 点前，她要完成沈念慈等了九十年的仪式：**把名字写回去，把照片挂回去**。
 
-- 手机竖屏优先，电脑也能玩；约 15–20 分钟；音效默认关闭，右上角开关。
+- 手机竖屏优先，电脑也能玩；约 15–20 分钟；建议戴耳机，声音默认开启，右上角可关。
 - 四道连环谜题：暗房红灯 / 镜中藏数 / 补脸 / 送她走；双结局，坏结局可以回溯，不用重开。
 - 亲手打开：拨密码转轮、推开箱盖、插钥匙转锁拉抽屉、抽出松砖。
 - 20 张物件近景、开场过场、9 个恐怖彩蛋；越接近午夜，大堂越暗。

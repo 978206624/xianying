@@ -103,6 +103,7 @@ async function startGame() {
   const cut = typeof Cutscene !== 'undefined' ? Cutscene.play() : Promise.resolve();
   document.getElementById('intro-overlay').classList.remove('show');
   await cut;
+  if (typeof Ambience !== 'undefined') Ambience.start(); // 跳过过场时也要有环境声 / also when the cut-scene was skipped
   if (typeof Scene !== 'undefined' && Scene.go) Scene.go('lobby', true); // 显示「大 堂」/ area name
   // 馆主留言条：开场即获得的线索 / keeper's note found at start
   setTimeout(() => {
@@ -148,6 +149,7 @@ function showTitle() {
   const go = () => {
     if (started) return;
     started = true;
+    SoundFX.unlock(); // 这一下点击就是浏览器要求的用户操作 / this tap unlocks audio
     ts.classList.add('leaving');
     setTimeout(() => { ts.classList.remove('show', 'leaving'); showChat(); }, 900);
   };

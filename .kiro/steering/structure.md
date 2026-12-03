@@ -11,7 +11,7 @@ xianying/  (时光照相馆)
 │   ├── items.js          # 物品表与背包逻辑（拾取、选中、useItemOn(hotspotId)）
 │   ├── puzzles.js        # 四道谜题（暗房红灯 / 镜中藏数 / 补脸 / 送她走·双结局）
 │   ├── notebook.js       # 线索本：8 项线索的发现与渲染
-│   ├── audio.js          # WebAudio 合成风声/烛火/快门，默认静音
+│   ├── audio.js          # 合成音效 + 随挂钟升级的环境声（Ambience），默认开启
 │   ├── endings.js        # 坏结局·替身（可回溯）、真结局·记住 + 尾声彩蛋、重开
 │   ├── main.js           # 封面、打字机开场、启动装配
 │   ├── art.js            # 可选美术探测（图到位才启用对应演出）

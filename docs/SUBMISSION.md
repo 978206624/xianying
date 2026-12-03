@@ -43,6 +43,8 @@ negative in the darkroom, and the door shuts behind her. Before midnight she has
   - You open things with your hands: spin the lock wheels, push the chest lid, drag a key into a padlock and swipe to
     turn it, pull out a loose brick. The room art then changes to match.
   - The lobby darkens and the lamps stutter more as the clock nears midnight.
+  - No soundtrack, only the room. Wind, a stuck clock, creaks and the darkroom hum grow denser toward midnight, a
+    heartbeat comes in at 11:45, and the room goes silent a second before each scare. All of it is synthesized live.
   - Nine one-time scares: a face at the window, a figure behind the mirror's dust, a bride reflected in your dead phone,
     the clock spinning backwards, someone knocking at the door.
   - The bride is veiled until the moment you paint her face back.
@@ -93,7 +95,7 @@ for art direction, where you only know what you want after you see it.
 
 ### What's next
 
-An English text mode (the game is Chinese-only today), a real soundtrack, and a second floor. The upstairs window on
+An English text mode (the game is Chinese-only today) and a second floor. The upstairs window on
 the title screen already has someone in it.
 
 ---
@@ -103,7 +105,7 @@ the title screen already has someone in it.
 - Game text is Chinese. A full English walkthrough is in the README under "English walkthrough".
 - Fastest path: lamps 死 → 生 → 归; chest code **1107**; paint lips → brows → eyes; write **沈念慈**, then hang the
   photo in the empty frame. Don't burn it unless you want the bad ending (it can be rolled back).
-- Sound is off by default (🔇 at the top right).
+- Sound is on by default; headphones recommended (🔊 at the top right turns it off).
 
 ---
 
