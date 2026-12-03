@@ -1367,7 +1367,8 @@ html.egg-print-on .egg-print { opacity: .5; }
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
   opacity: 0;
 }
-#closeup.opening .closeup-caption, #closeup.opening .closeup-hint { opacity: 0; transition: opacity .5s ease .3s; }
+#closeup.opening .closeup-caption, #closeup.opening .closeup-hint { opacity: 0; transition: none; }
+#closeup.opening.opened .closeup-caption, #closeup.opening.opened .closeup-hint { transition: opacity .5s ease .3s; }
 /* 打开：新图带一点暖光从里面亮起、镜头往里探 / the open picture fades in with warm light, camera leans in */
 #closeup.opening.opened #closeup-img2 { animation: open-reveal .9s ease-out forwards; }
 #closeup.opening.opened .closeup-frame::after { animation: open-glow 1.1s ease-out forwards; }

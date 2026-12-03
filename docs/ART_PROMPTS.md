@@ -464,3 +464,79 @@ Edit this exact character portrait. Keep the same person, same face shape, hairs
 Edit this exact character portrait. Keep the same person, same face shape, hairstyle, clothing, accessories, pose, framing, art style and fully transparent background; change only what is described next. Her expression is now exhausted and relieved: a faint tired smile, eyes glistening with tears, shoulders relaxed, soft warm dawn light on her face. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
 ```
 
+## 开启
+
+### 木箱·打开（日记、胭脂、毛笔、钥匙）  `closeup-wooden-box-open`
+
+- 输出：`assets/closeups/wooden-box-open.webp`（1024x1024）
+
+```
+Edit this exact image. Keep the same framing, camera angle, perspective, size, materials, colours, lighting and art style; change only what is described next. The chest lid is now lifted wide open and leaning back, the brass combination lock hangs unlatched from the clasp. Inside, on faded red silk lining, lie a thin thread-bound diary with a faded red cloth cover, a small round porcelain rouge box with vermilion rouge, a calligraphy brush with a bamboo handle, and a small ornate brass key. Warm candle light falls into the open chest. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 木箱·打开后（空）  `closeup-wooden-box-empty`
+
+- 输出：`assets/closeups/wooden-box-empty.webp`（1024x1024）
+
+```
+Edit this exact image. Keep the same framing, camera angle, perspective, size, materials, colours, lighting and art style; change only what is described next. The open chest is now empty: remove the diary, the rouge box, the brush and the key, leaving only the faded red silk lining. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 小抽屉·打开（族谱残页）  `closeup-small-drawer-open`
+
+- 输出：`assets/closeups/small-drawer-open.webp`（1024x1024）
+
+```
+Edit this exact image. Keep the same framing, camera angle, perspective, size, materials, colours, lighting and art style; change only what is described next. The small drawer is now pulled half open and the tiny brass padlock hangs open from its hasp. Inside the drawer lies a torn, yellowed page of an old family genealogy book covered in illegible brush marks, one line struck through with red ink. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 小抽屉·打开后（空）  `closeup-small-drawer-empty`
+
+- 输出：`assets/closeups/small-drawer-empty.webp`（1024x1024）
+
+```
+Edit this exact image. Keep the same framing, camera angle, perspective, size, materials, colours, lighting and art style; change only what is described next. The open drawer is now empty: remove the genealogy page, leaving only the bare dusty wooden bottom of the drawer. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 暗格·打开（底片、字条）  `closeup-alcove-open`
+
+- 输出：`assets/closeups/alcove-open.webp`（1024x1024）
+
+```
+Edit this exact image. Keep the same framing, camera angle, perspective, size, materials, colours, lighting and art style; change only what is described next. The loose brick has now been pulled out and lies on the ledge below, revealing a dark square niche in the wall. Inside the niche rest a single old amber glass-plate photographic negative and a small folded scrap of yellowed paper, lit by the red safelight. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 暗格·打开后（空）  `closeup-alcove-empty`
+
+- 输出：`assets/closeups/alcove-empty.webp`（1024x1024）
+
+```
+Edit this exact image. Keep the same framing, camera angle, perspective, size, materials, colours, lighting and art style; change only what is described next. The niche is now empty: remove the negative and the folded paper, leaving only the dark hollow and crumbling mortar. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+## 场景补丁
+
+### 大堂·木箱开着  `patch-wooden-box`
+
+- 输出：`assets/patches/wooden-box.webp`（1024x1024）
+
+```
+Edit this exact image. Keep the same framing, camera angle, perspective, size, materials, colours, lighting and art style; change only what is described next. The camphor-wood chest on the floor is now open: its lid is lifted up and leaning back, the brass combination lock hangs unlatched, the chest is empty. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 大堂·小抽屉开着  `patch-small-drawer`
+
+- 输出：`assets/patches/small-drawer.webp`（1024x1024）
+
+```
+Edit this exact image. Keep the same framing, camera angle, perspective, size, materials, colours, lighting and art style; change only what is described next. The small drawer with the tiny brass padlock (the right-hand drawer) is now pulled half open and empty, its padlock hanging open. Everything else stays exactly the same. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 暗房·砖已抽出  `patch-alcove`
+
+- 输出：`assets/patches/alcove.webp`（1024x1024）
+
+```
+Edit this exact image. Keep the same framing, camera angle, perspective, size, materials, colours, lighting and art style; change only what is described next. The loose brick in the wall is now pulled out completely, revealing an empty dark square niche in the wall. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
