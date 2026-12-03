@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Story and puzzle guardrail",
+      "description": "Reminds the agent of the project's hard rule whenever it is about to finish a turn: UI and art work must not change story text or puzzle logic.",
+      "trigger": "Stop",
+      "action": {
+        "type": "agent",
+        "prompt": "Before ending this turn: confirm you did not change any story text, dialogue or puzzle answer from STORY_DESIGN.md, and that game state still changes synchronously where it did before (test/driver.js depends on it). If you added new on-screen text, list it for the user."
+      }
+    }
+  ]
+}
