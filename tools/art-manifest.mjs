@@ -265,6 +265,49 @@ ART.push(
     'Her expression is now exhausted and relieved: a faint tired smile, eyes glistening with tears, shoulders relaxed, soft warm dawn light on her face.')
 );
 
+/* ------------------------------ 开启 / opening ------------------------------
+ * 近景「打开后」：以对应近景为底改图，构图不变。*-empty 以 *-open 为底（先出 open、挑好再出 empty）。
+ * 场景补丁：从场景图截一块，改成打开后的样子，游戏里按原位置叠回场景（js/fx.js PATCHES）。
+ * Opened close-ups are edits of the closed ones; *-empty is an edit of *-open.
+ * Scene patches are edited crops laid back over the scene at the same spot. */
+const KEEP =
+  'Edit this exact image. Keep the same framing, camera angle, perspective, size, materials, colours, lighting and art style; ' +
+  'change only what is described next.';
+const opened = (id, base, title, change) => ({
+  id: 'closeup-' + id, out: 'assets/closeups/' + id + '.webp', base, size: 'square', transparent: false, group: '开启',
+  title, prompt: KEEP + ' ' + change
+});
+ART.push(
+  opened('wooden-box-open', 'assets/closeups/wooden-box.webp', '木箱·打开（日记、胭脂、毛笔、钥匙）',
+    'The chest lid is now lifted wide open and leaning back, the brass combination lock hangs unlatched from the clasp. ' +
+    'Inside, on faded red silk lining, lie a thin thread-bound diary with a faded red cloth cover, a small round porcelain rouge box with vermilion rouge, ' +
+    'a calligraphy brush with a bamboo handle, and a small ornate brass key. Warm candle light falls into the open chest.'),
+  opened('wooden-box-empty', 'assets/closeups/wooden-box-open.webp', '木箱·打开后（空）',
+    'The open chest is now empty: remove the diary, the rouge box, the brush and the key, leaving only the faded red silk lining.'),
+  opened('small-drawer-open', 'assets/closeups/small-drawer.webp', '小抽屉·打开（族谱残页）',
+    'The small drawer is now pulled half open and the tiny brass padlock hangs open from its hasp. ' +
+    'Inside the drawer lies a torn, yellowed page of an old family genealogy book covered in illegible brush marks, one line struck through with red ink.'),
+  opened('small-drawer-empty', 'assets/closeups/small-drawer-open.webp', '小抽屉·打开后（空）',
+    'The open drawer is now empty: remove the genealogy page, leaving only the bare dusty wooden bottom of the drawer.'),
+  opened('alcove-open', 'assets/closeups/alcove.webp', '暗格·打开（底片、字条）',
+    'The loose brick has now been pulled out and lies on the ledge below, revealing a dark square niche in the wall. ' +
+    'Inside the niche rest a single old amber glass-plate photographic negative and a small folded scrap of yellowed paper, lit by the red safelight.'),
+  opened('alcove-empty', 'assets/closeups/alcove-open.webp', '暗格·打开后（空）',
+    'The niche is now empty: remove the negative and the folded paper, leaving only the dark hollow and crumbling mortar.')
+);
+const patch = (id, scene, cx, cy, w, ratio, title, change) => ({
+  id: 'patch-' + id, out: 'assets/patches/' + id + '.webp', size: 'square', transparent: false, group: '场景补丁',
+  title, crop: [scene, cx, cy, w, ratio], patch: true, prompt: KEEP + ' ' + change
+});
+ART.push(
+  patch('wooden-box', 'lobby', 72, 80, 40, 1.125, '大堂·木箱开着',
+    'The camphor-wood chest on the floor is now open: its lid is lifted up and leaning back, the brass combination lock hangs unlatched, the chest is empty.'),
+  patch('small-drawer', 'lobby', 77, 67, 20, 1.4, '大堂·小抽屉开着',
+    'The small drawer with the tiny brass padlock (the right-hand drawer) is now pulled half open and empty, its padlock hanging open. Everything else stays exactly the same.'),
+  patch('alcove', 'darkroom', 85, 49, 22, 1.24, '暗房·砖已抽出',
+    'The loose brick in the wall is now pulled out completely, revealing an empty dark square niche in the wall.')
+);
+
 /** 接口尺寸 / API sizes */
 export const SIZES = { portrait: '1024x1536', square: '1024x1024' };
 

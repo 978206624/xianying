@@ -99,6 +99,64 @@ const SoundFX = {
     osc.start(); osc.stop(ctx.currentTime + 0.09);
   },
 
+  /** 转轮一格的咔嗒 / one click of a lock wheel */
+  tick() {
+    if (this.muted) return;
+    const ctx = this._ctx();
+    if (!ctx) return;
+    const t = ctx.currentTime;
+    const src = this._noise(ctx, 0.03);
+    const f = ctx.createBiquadFilter();
+    f.type = 'highpass'; f.frequency.value = 2500;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.25, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.03);
+    src.connect(f).connect(g).connect(ctx.destination);
+    src.start(t);
+  },
+
+  /** 木头吱呀（开箱、拉抽屉）/ wooden creak */
+  creak() {
+    if (this.muted) return;
+    const ctx = this._ctx();
+    if (!ctx) return;
+    const t = ctx.currentTime;
+    const o = ctx.createOscillator();
+    o.type = 'sawtooth';
+    o.frequency.setValueAtTime(180, t);
+    o.frequency.linearRampToValueAtTime(260, t + 0.35);
+    o.frequency.linearRampToValueAtTime(150, t + 0.8);
+    const lfo = ctx.createOscillator(); // 一顿一顿的摩擦 / stick-slip judder
+    const lg = ctx.createGain();
+    lfo.frequency.value = 23; lg.gain.value = 40;
+    lfo.connect(lg).connect(o.frequency);
+    const f = ctx.createBiquadFilter();
+    f.type = 'bandpass'; f.frequency.value = 700; f.Q.value = 4;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.12, t + 0.08);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.85);
+    o.connect(f).connect(g).connect(ctx.destination);
+    o.start(t); lfo.start(t); o.stop(t + 0.9); lfo.stop(t + 0.9);
+  },
+
+  /** 砖块摩擦（抽砖）/ brick scraping out of the wall */
+  scrape() {
+    if (this.muted) return;
+    const ctx = this._ctx();
+    if (!ctx) return;
+    const t = ctx.currentTime;
+    const src = this._noise(ctx, 0.7);
+    const f = ctx.createBiquadFilter();
+    f.type = 'bandpass'; f.frequency.setValueAtTime(1400, t); f.frequency.linearRampToValueAtTime(500, t + 0.6);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.2, t + 0.05);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.65);
+    src.connect(f).connect(g).connect(ctx.destination);
+    src.start(t);
+  },
+
   /** 敲门：三下闷响 / three muffled knocks on wood */
   knock() {
     if (this.muted) return;

@@ -221,6 +221,7 @@ const Puzzles = {
       Notebook.found('note-clue');
       SoundFX.candle();
       msg('暗格里有一张底片，和一张字条：「我的脸丢了，帮我找回来。」');
+      if (typeof OpenFx !== 'undefined') OpenFx.play('alcove', _lastMsg); // 抽砖演出 / pull the brick
       const el = Scene.el('alcove');
       el.querySelector('.hs-label').textContent = '空暗格';
     } else {
@@ -359,6 +360,7 @@ const Puzzles = {
     advanceClock(); // 11:30
     msg('木箱开了：一本日记、一盒胭脂、一支毛笔，还有一把小小的黄铜钥匙。挂钟「咔」地一响——' +
         clockText() + '。', 5200);
+    if (typeof OpenFx !== 'undefined') OpenFx.play('wooden-box', _lastMsg); // 开箱演出 / opening animation
   },
 
   smallDrawerTap() {
@@ -379,6 +381,8 @@ const Puzzles = {
     Puzzles.read({ title: TXT.genealogyTitle, text: TXT.genealogyText }, () => {
       msg('她自己划掉的名字。没有名字的人，该怎么回家？');
     });
+    // 开抽屉演出叠在阅读页上面，关掉后看到族谱 / plays above the reading page
+    if (typeof OpenFx !== 'undefined') OpenFx.play('small-drawer', '黄铜钥匙转了半圈，小抽屉开了。里面压着一页族谱。', true);
   },
 
   /* ============================================================

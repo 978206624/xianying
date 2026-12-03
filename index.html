@@ -129,7 +129,8 @@
 <div id="closeup" class="overlay">
   <div class="overlay-inner closeup-inner">
     <div class="closeup-frame">
-      <img id="closeup-img" alt="">
+      <img id="closeup-img" alt="" draggable="false">
+      <img id="closeup-img2" alt="" draggable="false">
       <div id="closeup-hands" class="hidden"><i class="h"></i><i class="m"></i></div>
       <div id="closeup-egg"></div>
     </div>
@@ -138,6 +139,8 @@
       <p id="closeup-text"></p>
     </div>
     <div class="closeup-hint">轻点任意处返回</div>
+    <div id="closeup-hint-gesture" aria-live="polite"></div>
+    <button id="closeup-skip" type="button">直接打开</button>
   </div>
 </div>
 
@@ -190,6 +193,10 @@
   <div class="overlay-inner">
     <h2 class="small-title">木箱 · 四位密码锁</h2>
     <div id="code-display">— — — —</div>
+    <!-- 黄铜转轮（js/interact.js），上下拖或点数字拨动 / brass wheels -->
+    <div id="code-wheels" aria-label="密码转轮"></div>
+    <p class="wheel-tip dim">上下拨动转轮</p>
+    <button id="code-pull" class="overlay-btn" type="button">拉开锁扣</button>
     <div id="keypad">
       <button class="key" data-k="1">1</button><button class="key" data-k="2">2</button><button class="key" data-k="3">3</button>
       <button class="key" data-k="4">4</button><button class="key" data-k="5">5</button><button class="key" data-k="6">6</button>
@@ -260,6 +267,7 @@
 <script src="js/art.js"></script>
 <script src="js/fx.js"></script>
 <script src="js/eggs.js"></script>
+<script src="js/interact.js"></script>
 <script src="js/puzzles.js"></script>
 <script src="js/notebook.js"></script>
 <script src="js/audio.js"></script>
