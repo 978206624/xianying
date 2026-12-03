@@ -17,8 +17,20 @@ const hasItem = (id) => state.inventory.includes(id);
 const FACE = {
   lin:  'assets/characters/lin-xiaoyue.webp',
   shen: 'assets/characters/shen-nianzi.webp',
-  prof: 'assets/characters/supporting.webp'
+  prof: 'assets/characters/supporting.webp',
+  // 差分：图不存在时退回原立绘（见 face()）/ variants; fall back to the base portrait if missing
+  linShock:   'assets/characters/lin-shocked.webp',
+  linResolve: 'assets/characters/lin-resolved.webp',
+  linRelief:  'assets/characters/lin-relieved.webp',
+  shenVeil:   'assets/characters/shen-veiled.webp',   // 补脸前：盖头遮脸 / veiled until her face is restored
+  shenPeace:  'assets/characters/shen-peace.webp'
 };
+/** 取立绘；差分图没加载成功就用原图 / portrait path, falling back to the base image */
+function face(key) {
+  const base = { linShock: 'lin', linResolve: 'lin', linRelief: 'lin', shenVeil: 'shen', shenPeace: 'shen' }[key];
+  if (base && typeof Art !== 'undefined' && typeof Image !== 'undefined' && !Art.has('face-' + key)) return FACE[base];
+  return FACE[key];
+}
 
 /* ---------- 剧情文本（STORY_DESIGN 原文） ---------- */
 
@@ -314,8 +326,8 @@ const Puzzles = {
     state.mirrorSpoken = true;
     await monologue.show([
       { text: '镜子里的新娘，慢慢转过头来看我。' },
-      { text: TXT.mirrorSpeech, img: FACE.shen },
-      { text: TXT.mirrorAfter, img: FACE.lin }
+      { text: TXT.mirrorSpeech, img: face('shenVeil') },  // 还没有脸 / no face yet
+      { text: TXT.mirrorAfter, img: face('linShock') }
     ]);
     msg('团扇上写着「冬月初七」。柜台边那口木箱，锁是四位数的。');
   },
@@ -447,7 +459,7 @@ const Puzzles = {
     await monologue.show(
       [{ text: TXT.faceAppear }]
         .concat(TXT.shenSpeech.map(t => ({ text: t, img: FACE.shen })))
-        .concat([{ text: TXT.twist3, img: FACE.lin }])
+        .concat([{ text: TXT.twist3, img: face('linResolve') }])
     );
     Items.add('photoDone', true);
     state.solved.face = true;
@@ -562,12 +574,12 @@ const Puzzles = {
     renderClock();
     SoundFX.candle();
     await monologue.show([
-      { text: TXT.hangThanks, img: FACE.shen },
-      { text: TXT.hangDawn, img: FACE.lin }
+      { text: TXT.hangThanks, img: face('shenPeace') },
+      { text: TXT.hangDawn, img: face('linRelief') }
     ]);
     await monologue.show([
       { text: TXT.epilogueProf, img: FACE.prof },
-      { text: TXT.epilogueLast, img: FACE.lin }
+      { text: TXT.epilogueLast, img: face('linRelief') }
     ]);
     Endings.show('true');
   },

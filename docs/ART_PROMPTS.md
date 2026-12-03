@@ -422,3 +422,45 @@ A shallow white enamel developing tray with rusty edges, full of perfectly still
 One loose brick in a damp darkroom wall, slightly pulled out, a visibly wider dark gap around it hinting at a hidden niche. A detailed close-up illustration of this object, as the player leans in to examine it: the object fills most of the frame, sharp and richly detailed, same materials, colours and lighting as the reference image, shallow depth of field, dark vignette around the edges. Use the reference image only for the object design and mood; repaint it as a new close-up, do not just enlarge it. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
 ```
 
+## 立绘差分
+
+### 沈念慈·无脸（补脸前）  `shen-veiled`
+
+- 输出：`assets/characters/shen-veiled.webp`（1024x1536，透明背景）
+
+```
+Edit this exact character portrait. Keep the same person, same face shape, hairstyle, clothing, accessories, pose, framing, art style and fully transparent background; change only what is described next. A sheer red silk bridal veil now hangs from the phoenix crown down past her chin and completely hides her face; behind the veil there are no visible facial features at all, only a pale blank oval. Eerie and still. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 沈念慈·释然（被记住后）  `shen-peace`
+
+- 输出：`assets/characters/shen-peace.webp`（1024x1536，透明背景）
+
+```
+Edit this exact character portrait. Keep the same person, same face shape, hairstyle, clothing, accessories, pose, framing, art style and fully transparent background; change only what is described next. Her expression is now peaceful and released: eyes softly lowered, a gentle relieved smile, a single tear on her cheek, her translucent ghostly edges glowing faintly warm. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 林晓月·震惊（身世被说破）  `lin-shocked`
+
+- 输出：`assets/characters/lin-shocked.webp`（1024x1536，透明背景）
+
+```
+Edit this exact character portrait. Keep the same person, same face shape, hairstyle, clothing, accessories, pose, framing, art style and fully transparent background; change only what is described next. Her expression is now shocked: eyes wide open, pupils small, lips parted, shoulders pulled back as if recoiling, one hand gripping the camera strap. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 林晓月·坚定（决定帮她）  `lin-resolved`
+
+- 输出：`assets/characters/lin-resolved.webp`（1024x1536，透明背景）
+
+```
+Edit this exact character portrait. Keep the same person, same face shape, hairstyle, clothing, accessories, pose, framing, art style and fully transparent background; change only what is described next. Her expression is now determined and resolved: jaw set, brows slightly lowered, steady eyes looking straight ahead, no fear. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 林晓月·释然（天亮）  `lin-relieved`
+
+- 输出：`assets/characters/lin-relieved.webp`（1024x1536，透明背景）
+
+```
+Edit this exact character portrait. Keep the same person, same face shape, hairstyle, clothing, accessories, pose, framing, art style and fully transparent background; change only what is described next. Her expression is now exhausted and relieved: a faint tired smile, eyes glistening with tears, shoulders relaxed, soft warm dawn light on her face. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+

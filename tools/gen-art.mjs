@@ -87,7 +87,7 @@ async function generate(a, n) {
   }
   // 近景：从场景正式图截取物件局部作参考，走 /images/edits
   // close-ups: crop the object out of the final scene art and use it as the edit reference
-  if (a.crop && !from) body.size = 'auto';
+  if ((a.crop || a.base) && !from) body.size = 'auto';
   if (flag('dry')) { console.log(a.id, from ? '(edit from ' + from + ')' : a.crop ? '(crop ' + a.crop.join(',') + ')' : '', JSON.stringify(body, null, 2)); return; }
   if (!KEY) throw new Error('IMAGE_API_KEY 未设置 / not set');
   let res;
@@ -97,6 +97,11 @@ async function generate(a, n) {
     refImg = fs.readFileSync(path.join(CAND, fid, (fk || '1') + '.webp'));
   } else if (a.crop) {
     refImg = await cropRef(a);
+  } else if (a.base) {
+    // 立绘差分：以正式立绘为底，转 PNG 保留透明 / portrait variant: edit the final portrait (PNG keeps alpha)
+    const sharp = await loadSharp();
+    const raw = fs.readFileSync(path.join(ROOT, a.base));
+    refImg = sharp ? await sharp(raw).png().toBuffer() : raw;
   }
   if (refImg) {
     const img = refImg;

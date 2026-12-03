@@ -16,6 +16,9 @@
 'use strict';
 
 const SHEN_IMG = 'assets/characters/shen-nianzi.webp';
+const SHEN_VEIL = 'assets/characters/shen-veiled.webp';
+/** 补脸前她没有脸：用盖头版（没有就退回原图）/ before the face puzzle she has no face */
+const shenNow = () => (!state.solved.face && Art.has('face-shenVeil')) ? SHEN_VEIL : SHEN_IMG;
 
 const Eggs = {
   done: {},
@@ -30,7 +33,7 @@ const Eggs = {
     if (dr) {
       const p = document.createElement('div');
       p.className = 'egg-print';
-      p.innerHTML = '<img src="' + SHEN_IMG + '" alt="">';
+      p.innerHTML = '<img src="' + SHEN_VEIL + '" alt="" onerror="this.src=\'' + SHEN_IMG + '\'">';
       dr.appendChild(p);
     }
     const st = document.getElementById('stage');
@@ -94,7 +97,7 @@ const Eggs = {
     host.innerHTML = '';
     const m = state.clockMin;
     const add = (cls, html) => { host.className = cls; host.innerHTML = html || ''; };
-    const shen = '<img src="' + SHEN_IMG + '" alt="">';
+    const shen = '<img src="' + shenNow() + '" alt="">';
 
     if (id === 'window' && m >= 675 && !Eggs.done.window) {
       Eggs.done.window = true;

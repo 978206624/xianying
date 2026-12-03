@@ -96,7 +96,12 @@ function msg(text, ms = 3200) {
 const SPEAKERS = {
   'assets/characters/lin-xiaoyue.webp': '林晓月',
   'assets/characters/shen-nianzi.webp': '沈念慈',
-  'assets/characters/supporting.webp': '陈教授'
+  'assets/characters/supporting.webp': '陈教授',
+  'assets/characters/lin-shocked.webp': '林晓月',
+  'assets/characters/lin-resolved.webp': '林晓月',
+  'assets/characters/lin-relieved.webp': '林晓月',
+  'assets/characters/shen-veiled.webp': '沈念慈',
+  'assets/characters/shen-peace.webp': '沈念慈'
 };
 
 const monologue = {

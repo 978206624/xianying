@@ -22,7 +22,13 @@ const OPTIONAL_ART = {
   intro: 'assets/bg/intro.webp',
   'ending-bad': 'assets/bg/ending-bad.webp',
   'ending-true': 'assets/bg/ending-true.webp',
-  'photo-done': 'assets/bg/bride-photo-done.webp'
+  'photo-done': 'assets/bg/bride-photo-done.webp',
+  // 立绘差分 / portrait variants
+  'face-linShock': 'assets/characters/lin-shocked.webp',
+  'face-linResolve': 'assets/characters/lin-resolved.webp',
+  'face-linRelief': 'assets/characters/lin-relieved.webp',
+  'face-shenVeil': 'assets/characters/shen-veiled.webp',
+  'face-shenPeace': 'assets/characters/shen-peace.webp'
 };
 
 const Art = {
