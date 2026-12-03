@@ -135,7 +135,23 @@ function boot() {
   document.getElementById('audio-toggle').onclick = () => SoundFX.toggle();
 
   wireIntroSkip();
-  showChat();
+  showTitle();
+}
+
+/** 封面：轻点后淡出，再开始聊天记录 / title screen: tap to fade out, then the phone messages */
+function showTitle() {
+  const ts = document.getElementById('title-screen');
+  if (!ts) { showChat(); return; }
+  let started = false;
+  const go = () => {
+    if (started) return;
+    started = true;
+    ts.classList.add('leaving');
+    setTimeout(() => { ts.classList.remove('show', 'leaving'); showChat(); }, 900);
+  };
+  ts.addEventListener('click', go);
+  ts.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  ts.focus && ts.focus();
 }
 
 document.addEventListener('DOMContentLoaded', boot);
