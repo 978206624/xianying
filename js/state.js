@@ -121,9 +121,13 @@ const monologue = {
       const render = (idx) => {
         const line = (typeof lines[idx] === 'object' && lines[idx]) ? lines[idx] : { text: lines[idx] };
         p.textContent = line.text;
-        if (line.img) { img.src = line.img; img.classList.remove('hidden'); }
-        if (!sighed && line.img && line.img.indexOf('shen-') >= 0 && typeof SoundFX !== 'undefined') { sighed = true; SoundFX.sigh(); }
-        else img.classList.add('hidden');
+        if (line.img) {
+          img.src = line.img;
+          img.classList.remove('hidden');
+          if (!sighed && line.img.indexOf('shen-') >= 0 && typeof SoundFX !== 'undefined') { sighed = true; SoundFX.sigh(); }
+        } else {
+          img.classList.add('hidden');
+        }
         const who = line.name || (line.img && SPEAKERS[line.img]) || '';
         if (nameEl) { nameEl.textContent = who; nameEl.classList.toggle('hidden', !who); }
         if (box) box.classList.toggle('narration', !who); // 旁白/内心：无名牌
