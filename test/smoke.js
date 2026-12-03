@@ -140,7 +140,7 @@ function findHotspot(id) {
 }
 
 /* ---------------- 装载游戏脚本 / load game scripts ---------------- */
-const files = ['state.js','scene.js','items.js','art.js','puzzles.js','notebook.js','audio.js','endings.js','main.js'];
+const files = ['state.js','scene.js','items.js','art.js','fx.js','puzzles.js','notebook.js','audio.js','endings.js','main.js'];
 let code = files.map(f => fs.readFileSync(path.join(__dirname, '..', 'js', f), 'utf8')).join('\n;\n');
 // 独白桩：立即翻页 / stub monologue to resolve immediately
 code += '\n;monologue.show = () => Promise.resolve();\n';

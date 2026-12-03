@@ -95,19 +95,25 @@ function wireIntroSkip() {
 }
 
 /** 进入游戏 / enter the studio */
-function startGame() {
-  document.getElementById('intro-overlay').classList.remove('show');
+async function startGame() {
   state.started = true;
   state.startTime = Date.now();
   renderClock();
+  // 过场：外景推近 → 暗房显影 → 关门（fx.js，可点击跳过）/ cutscene, tap to skip
+  const cut = typeof Cutscene !== 'undefined' ? Cutscene.play() : Promise.resolve();
+  document.getElementById('intro-overlay').classList.remove('show');
+  await cut;
+  if (typeof Scene !== 'undefined' && Scene.go) Scene.go('lobby', true); // 显示「大 堂」/ area name
   // 馆主留言条：开场即获得的线索 / keeper's note found at start
   setTimeout(() => {
     Notebook.found('keeper-note');
+    // 开场就让玩家看到林晓月 / introduce Lin's face from the first line
+    const LIN = 'assets/characters/lin-xiaoyue.webp';
     monologue.show([
-      '我在柜台上找到一张旧底片，拿进暗房冲了。',
-      '照片上显出来的，是这间大堂。挂钟指着十一点，柜台后面站着一个穿嫁衣的女人。',
-      '就在那一刻，大堂的门在我身后合上了。',
-      '挂钟停在十一点，秒针在抖。手机没信号。窗外……外面不是街道。',
+      { text: '我在柜台上找到一张旧底片，拿进暗房冲了。', img: LIN },
+      { text: '照片上显出来的，是这间大堂。挂钟指着十一点，柜台后面站着一个穿嫁衣的女人。', img: LIN },
+      { text: '就在那一刻，大堂的门在我身后合上了。', img: LIN },
+      { text: '挂钟停在十一点，秒针在抖。手机没信号。窗外……外面不是街道。', img: LIN },
       '（点画面里的地方调查。最下面是背包；线索本在背包上方右侧，卡住时里面有提示。）'
     ]);
   }, 600);

@@ -59,6 +59,45 @@
   </div>
 </div>
 
+<!-- ============ 开场过场 / Intro cutscene（fx.js）============ -->
+<div id="cutscene" aria-hidden="true">
+  <div class="cs-layer cs-exterior"></div>
+  <div class="cs-layer cs-develop">
+    <div class="cs-tray">
+      <div class="cs-print">
+        <img class="cs-print-img" src="assets/bg/lobby.webp" alt="">
+        <img class="cs-ghost" src="assets/characters/shen-nianzi.webp" alt="">
+      </div>
+    </div>
+  </div>
+  <div class="cs-flash"></div>
+  <div class="cs-skip">轻点跳过</div>
+</div>
+
+<!-- ============ 道具小卡 / Item peek（fx.js，不挡操作）============ -->
+<div id="item-peek" aria-live="polite">
+  <div id="item-peek-art"></div>
+  <div class="item-peek-text">
+    <span id="item-peek-name"></span>
+    <p id="item-peek-desc"></p>
+  </div>
+</div>
+
+<!-- ============ 近景 / Close-up（fx.js）============ -->
+<div id="closeup" class="overlay">
+  <div class="overlay-inner closeup-inner">
+    <div class="closeup-frame">
+      <img id="closeup-img" alt="">
+      <div id="closeup-hands" class="hidden"><i class="h"></i><i class="m"></i></div>
+    </div>
+    <div class="closeup-caption">
+      <span id="closeup-name"></span>
+      <p id="closeup-text"></p>
+    </div>
+    <div class="closeup-hint">轻点任意处返回</div>
+  </div>
+</div>
+
 <!-- ============ 线索本面板 / Notebook panel ============ -->
 <div id="notebook-panel" class="overlay">
   <div class="overlay-inner panel">
@@ -176,6 +215,7 @@
 <script src="js/scene.js"></script>
 <script src="js/items.js"></script>
 <script src="js/art.js"></script>
+<script src="js/fx.js"></script>
 <script src="js/puzzles.js"></script>
 <script src="js/notebook.js"></script>
 <script src="js/audio.js"></script>

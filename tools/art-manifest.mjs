@@ -200,6 +200,42 @@ export const ART = [
   }
 ];
 
+/* ------------------------------ 近景 / close-ups ------------------------------
+ * 每个可调查物件一张独立近景图（js/fx.js CLOSEUPS）。
+ * 生成时从场景原图截取该物件局部作为参考（crop: [场景, 中心 x%, 中心 y%, 宽 %, 宽高比]），
+ * 走 /images/edits 重画成近景，保证画风、光线与场景一致。
+ * One standalone close-up per object; the scene crop is only a reference for edits. */
+const CLOSE =
+  'A detailed close-up illustration of this object, as the player leans in to examine it: the object fills most of the frame, ' +
+  'sharp and richly detailed, same materials, colours and lighting as the reference image, shallow depth of field, dark vignette around the edges. ' +
+  'Use the reference image only for the object design and mood; repaint it as a new close-up, do not just enlarge it.';
+const closeup = (id, title, scene, cx, cy, w, ratio, desc) => ({
+  id: 'closeup-' + id, out: 'assets/closeups/' + id + '.webp', size: 'square', transparent: false, group: '近景',
+  title, crop: [scene, cx, cy, w, ratio], prompt: desc + '. ' + CLOSE
+});
+ART.push(
+  closeup('main-door',      '大门',   'lobby', 13, 53, 26, 3 / 4, 'Heavy closed double wooden entrance doors of an old Chinese shop, iron ring knockers, a dark empty keyhole, chipped red lacquer, shut tight'),
+  closeup('window',         '窗户',   'lobby', 13, 22, 24, 3 / 4, 'A tall latticed wooden window; behind the lattice there is only a flat pitch-black void, no street, no lights, no sky'),
+  closeup('phone',          '手机',   'lobby', 69, 54, 16, 1,     'A modern black smartphone lying on an old lacquered wooden counter, the screen dark and dead with a faint reflection, the only modern object'),
+  closeup('wall-clock',     '挂钟',   'lobby', 48, 16, 20, 3 / 4, 'An old round pendulum wall clock with a dark wooden case and brass pendulum; the clock face has only plain tick marks and NO hands at all, no numerals; the face is centred in the upper half of the image'),
+  closeup('makeup-chart',   '妆容图', 'lobby', 33, 29, 18, 3 / 4, 'A hanging vertical paper scroll painting of a 1930s Chinese bride\'s face showing her eyebrows, eyes and red lips, with a phoenix crown; no writing anywhere on the scroll'),
+  closeup('family-photo',   '全家福', 'lobby', 60, 31, 38, 1,     'A large framed sepia family group photograph; every face is smeared and blurred as if wiped by a finger, and there is an empty gap in the middle of the group where one person is missing'),
+  closeup('wall-frame',     '相框',   'lobby', 88, 29, 20, 3 / 4, 'An empty dark carved wooden picture frame hanging on a stained wall, nothing inside but the bare wall, a small blank brass plate below it'),
+  closeup('counter',        '柜台',   'lobby', 72, 58, 36, 1,     'The top of an old dark lacquered wooden shop counter painted with faded red flowers, polished smooth, a small brass oil lamp burning at one end'),
+  closeup('price-table',    '价目表', 'lobby', 52, 59, 16, 3 / 4, 'A yellowed paper price list pinned to the side of a wooden counter, ruled lines that are empty and blank, no writing, curled corners'),
+  closeup('counter-drawer', '抽屉',   'lobby', 58, 67, 24, 1,     'A half-open wooden drawer under a shop counter; inside lies a neatly folded clean white cotton handkerchief with a tiny red embroidered plum blossom'),
+  closeup('small-drawer',   '小抽屉', 'lobby', 77, 67, 18, 1,     'A small closed wooden drawer in a counter front, locked with a tiny old brass padlock'),
+  closeup('mirror',         '试衣镜', 'lobby', 33, 55, 30, 9 / 16, 'A tall standing dressing mirror with a carved wooden frame; the glass is covered in a thick layer of grey dust so nothing can be seen in it except a faint dark shape'),
+  closeup('altar',          '供桌',   'lobby', 24, 84, 34, 1,     'A low Chinese offering table with two unlit red candles, a bronze incense burner, an inkstone and an ink stick'),
+  closeup('incense',        '香炉',   'lobby', 29, 80, 18, 1,     'A bronze three-legged incense burner filled with cold grey ash and a few burnt-out incense stubs'),
+  closeup('matches',        '火柴',   'lobby', 14, 83, 14, 1,     'An old small paper matchbox lying on the corner of a wooden offering table, a few red-tipped wooden matches'),
+  closeup('wooden-box',     '木箱',   'lobby', 72, 82, 36, 1,     'A camphor-wood chest with carved flowers and a brass clasp holding a four-wheel combination lock; the lock wheels are plain and blank, no digits'),
+  closeup('formula-page',   '残页',   'darkroom', 11, 39, 18, 3 / 4, 'A torn, stained page of old paper pinned to a damp darkroom wall under red light, covered in faded illegible brush marks, not real characters'),
+  closeup('photo-stand',    '照片架', 'darkroom', 34, 60, 30, 1,     'A small empty wooden easel and photo drying rack standing on a darkroom workbench under deep red safelight'),
+  closeup('dev-tray',       '显影盘', 'darkroom', 63, 69, 34, 1,     'A shallow white enamel developing tray with rusty edges, full of perfectly still dark liquid that mirrors the red safelights above'),
+  closeup('alcove',         '暗格',   'darkroom', 85, 49, 20, 1,     'One loose brick in a damp darkroom wall, slightly pulled out, a visibly wider dark gap around it hinting at a hidden niche')
+);
+
 /** 接口尺寸 / API sizes */
 export const SIZES = { portrait: '1024x1536', square: '1024x1024' };
 

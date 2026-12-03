@@ -260,3 +260,165 @@ Seamless tileable texture of very dark old lacquered rosewood, deep brown-black 
 A blank square Chinese vermilion seal stamp impression with rough uneven edges and ink texture, the inside is solid red with no characters, centered, isolated on a fully transparent background. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
 ```
 
+## 近景
+
+### 大门  `closeup-main-door`
+
+- 输出：`assets/closeups/main-door.webp`（1024x1024）
+
+```
+Heavy closed double wooden entrance doors of an old Chinese shop, iron ring knockers, a dark empty keyhole, chipped red lacquer, shut tight. A detailed close-up illustration of this object, as the player leans in to examine it: the object fills most of the frame, sharp and richly detailed, same materials, colours and lighting as the reference image, shallow depth of field, dark vignette around the edges. Use the reference image only for the object design and mood; repaint it as a new close-up, do not just enlarge it. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 窗户  `closeup-window`
+
+- 输出：`assets/closeups/window.webp`（1024x1024）
+
+```
+A tall latticed wooden window; behind the lattice there is only a flat pitch-black void, no street, no lights, no sky. A detailed close-up illustration of this object, as the player leans in to examine it: the object fills most of the frame, sharp and richly detailed, same materials, colours and lighting as the reference image, shallow depth of field, dark vignette around the edges. Use the reference image only for the object design and mood; repaint it as a new close-up, do not just enlarge it. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 手机  `closeup-phone`
+
+- 输出：`assets/closeups/phone.webp`（1024x1024）
+
+```
+A modern black smartphone lying on an old lacquered wooden counter, the screen dark and dead with a faint reflection, the only modern object. A detailed close-up illustration of this object, as the player leans in to examine it: the object fills most of the frame, sharp and richly detailed, same materials, colours and lighting as the reference image, shallow depth of field, dark vignette around the edges. Use the reference image only for the object design and mood; repaint it as a new close-up, do not just enlarge it. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 挂钟  `closeup-wall-clock`
+
+- 输出：`assets/closeups/wall-clock.webp`（1024x1024）
+
+```
+An old round pendulum wall clock with a dark wooden case and brass pendulum; the clock face has only plain tick marks and NO hands at all, no numerals; the face is centred in the upper half of the image. A detailed close-up illustration of this object, as the player leans in to examine it: the object fills most of the frame, sharp and richly detailed, same materials, colours and lighting as the reference image, shallow depth of field, dark vignette around the edges. Use the reference image only for the object design and mood; repaint it as a new close-up, do not just enlarge it. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 妆容图  `closeup-makeup-chart`
+
+- 输出：`assets/closeups/makeup-chart.webp`（1024x1024）
+
+```
+A hanging vertical paper scroll painting of a 1930s Chinese bride's face showing her eyebrows, eyes and red lips, with a phoenix crown; no writing anywhere on the scroll. A detailed close-up illustration of this object, as the player leans in to examine it: the object fills most of the frame, sharp and richly detailed, same materials, colours and lighting as the reference image, shallow depth of field, dark vignette around the edges. Use the reference image only for the object design and mood; repaint it as a new close-up, do not just enlarge it. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 全家福  `closeup-family-photo`
+
+- 输出：`assets/closeups/family-photo.webp`（1024x1024）
+
+```
+A large framed sepia family group photograph; every face is smeared and blurred as if wiped by a finger, and there is an empty gap in the middle of the group where one person is missing. A detailed close-up illustration of this object, as the player leans in to examine it: the object fills most of the frame, sharp and richly detailed, same materials, colours and lighting as the reference image, shallow depth of field, dark vignette around the edges. Use the reference image only for the object design and mood; repaint it as a new close-up, do not just enlarge it. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 相框  `closeup-wall-frame`
+
+- 输出：`assets/closeups/wall-frame.webp`（1024x1024）
+
+```
+An empty dark carved wooden picture frame hanging on a stained wall, nothing inside but the bare wall, a small blank brass plate below it. A detailed close-up illustration of this object, as the player leans in to examine it: the object fills most of the frame, sharp and richly detailed, same materials, colours and lighting as the reference image, shallow depth of field, dark vignette around the edges. Use the reference image only for the object design and mood; repaint it as a new close-up, do not just enlarge it. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 柜台  `closeup-counter`
+
+- 输出：`assets/closeups/counter.webp`（1024x1024）
+
+```
+The top of an old dark lacquered wooden shop counter painted with faded red flowers, polished smooth, a small brass oil lamp burning at one end. A detailed close-up illustration of this object, as the player leans in to examine it: the object fills most of the frame, sharp and richly detailed, same materials, colours and lighting as the reference image, shallow depth of field, dark vignette around the edges. Use the reference image only for the object design and mood; repaint it as a new close-up, do not just enlarge it. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 价目表  `closeup-price-table`
+
+- 输出：`assets/closeups/price-table.webp`（1024x1024）
+
+```
+A yellowed paper price list pinned to the side of a wooden counter, ruled lines that are empty and blank, no writing, curled corners. A detailed close-up illustration of this object, as the player leans in to examine it: the object fills most of the frame, sharp and richly detailed, same materials, colours and lighting as the reference image, shallow depth of field, dark vignette around the edges. Use the reference image only for the object design and mood; repaint it as a new close-up, do not just enlarge it. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 抽屉  `closeup-counter-drawer`
+
+- 输出：`assets/closeups/counter-drawer.webp`（1024x1024）
+
+```
+A half-open wooden drawer under a shop counter; inside lies a neatly folded clean white cotton handkerchief with a tiny red embroidered plum blossom. A detailed close-up illustration of this object, as the player leans in to examine it: the object fills most of the frame, sharp and richly detailed, same materials, colours and lighting as the reference image, shallow depth of field, dark vignette around the edges. Use the reference image only for the object design and mood; repaint it as a new close-up, do not just enlarge it. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 小抽屉  `closeup-small-drawer`
+
+- 输出：`assets/closeups/small-drawer.webp`（1024x1024）
+
+```
+A small closed wooden drawer in a counter front, locked with a tiny old brass padlock. A detailed close-up illustration of this object, as the player leans in to examine it: the object fills most of the frame, sharp and richly detailed, same materials, colours and lighting as the reference image, shallow depth of field, dark vignette around the edges. Use the reference image only for the object design and mood; repaint it as a new close-up, do not just enlarge it. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 试衣镜  `closeup-mirror`
+
+- 输出：`assets/closeups/mirror.webp`（1024x1024）
+
+```
+A tall standing dressing mirror with a carved wooden frame; the glass is covered in a thick layer of grey dust so nothing can be seen in it except a faint dark shape. A detailed close-up illustration of this object, as the player leans in to examine it: the object fills most of the frame, sharp and richly detailed, same materials, colours and lighting as the reference image, shallow depth of field, dark vignette around the edges. Use the reference image only for the object design and mood; repaint it as a new close-up, do not just enlarge it. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 供桌  `closeup-altar`
+
+- 输出：`assets/closeups/altar.webp`（1024x1024）
+
+```
+A low Chinese offering table with two unlit red candles, a bronze incense burner, an inkstone and an ink stick. A detailed close-up illustration of this object, as the player leans in to examine it: the object fills most of the frame, sharp and richly detailed, same materials, colours and lighting as the reference image, shallow depth of field, dark vignette around the edges. Use the reference image only for the object design and mood; repaint it as a new close-up, do not just enlarge it. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 香炉  `closeup-incense`
+
+- 输出：`assets/closeups/incense.webp`（1024x1024）
+
+```
+A bronze three-legged incense burner filled with cold grey ash and a few burnt-out incense stubs. A detailed close-up illustration of this object, as the player leans in to examine it: the object fills most of the frame, sharp and richly detailed, same materials, colours and lighting as the reference image, shallow depth of field, dark vignette around the edges. Use the reference image only for the object design and mood; repaint it as a new close-up, do not just enlarge it. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 火柴  `closeup-matches`
+
+- 输出：`assets/closeups/matches.webp`（1024x1024）
+
+```
+An old small paper matchbox lying on the corner of a wooden offering table, a few red-tipped wooden matches. A detailed close-up illustration of this object, as the player leans in to examine it: the object fills most of the frame, sharp and richly detailed, same materials, colours and lighting as the reference image, shallow depth of field, dark vignette around the edges. Use the reference image only for the object design and mood; repaint it as a new close-up, do not just enlarge it. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 木箱  `closeup-wooden-box`
+
+- 输出：`assets/closeups/wooden-box.webp`（1024x1024）
+
+```
+A camphor-wood chest with carved flowers and a brass clasp holding a four-wheel combination lock; the lock wheels are plain and blank, no digits. A detailed close-up illustration of this object, as the player leans in to examine it: the object fills most of the frame, sharp and richly detailed, same materials, colours and lighting as the reference image, shallow depth of field, dark vignette around the edges. Use the reference image only for the object design and mood; repaint it as a new close-up, do not just enlarge it. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 残页  `closeup-formula-page`
+
+- 输出：`assets/closeups/formula-page.webp`（1024x1024）
+
+```
+A torn, stained page of old paper pinned to a damp darkroom wall under red light, covered in faded illegible brush marks, not real characters. A detailed close-up illustration of this object, as the player leans in to examine it: the object fills most of the frame, sharp and richly detailed, same materials, colours and lighting as the reference image, shallow depth of field, dark vignette around the edges. Use the reference image only for the object design and mood; repaint it as a new close-up, do not just enlarge it. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 照片架  `closeup-photo-stand`
+
+- 输出：`assets/closeups/photo-stand.webp`（1024x1024）
+
+```
+A small empty wooden easel and photo drying rack standing on a darkroom workbench under deep red safelight. A detailed close-up illustration of this object, as the player leans in to examine it: the object fills most of the frame, sharp and richly detailed, same materials, colours and lighting as the reference image, shallow depth of field, dark vignette around the edges. Use the reference image only for the object design and mood; repaint it as a new close-up, do not just enlarge it. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 显影盘  `closeup-dev-tray`
+
+- 输出：`assets/closeups/dev-tray.webp`（1024x1024）
+
+```
+A shallow white enamel developing tray with rusty edges, full of perfectly still dark liquid that mirrors the red safelights above. A detailed close-up illustration of this object, as the player leans in to examine it: the object fills most of the frame, sharp and richly detailed, same materials, colours and lighting as the reference image, shallow depth of field, dark vignette around the edges. Use the reference image only for the object design and mood; repaint it as a new close-up, do not just enlarge it. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+
+### 暗格  `closeup-alcove`
+
+- 输出：`assets/closeups/alcove.webp`（1024x1024）
+
+```
+One loose brick in a damp darkroom wall, slightly pulled out, a visibly wider dark gap around it hinting at a hidden niche. A detailed close-up illustration of this object, as the player leans in to examine it: the object fills most of the frame, sharp and richly detailed, same materials, colours and lighting as the reference image, shallow depth of field, dark vignette around the edges. Use the reference image only for the object design and mood; repaint it as a new close-up, do not just enlarge it. Chinese folk-horror adventure game art, hand-painted 2D illustration, clean ink linework with soft cel shading, muted desaturated palette of charcoal, sepia and aged rice-paper tones with sparse vermilion red accents, subtle rice-paper grain texture, 1930s Republic of China era, quiet eerie atmosphere, unsettling but no gore, cinematic low-key lighting, highly detailed, original artwork. Absolutely no text, no letters, no Chinese characters, no numbers, no watermark, no signature, no UI elements.
+```
+

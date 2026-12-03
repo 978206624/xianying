@@ -61,6 +61,7 @@ const Items = {
     state.inventory.push(id);
     renderInventory();
     if (!quiet) msg('获得了「' + ITEMS[id].name + '」。');
+    if (typeof Pickup !== 'undefined') Pickup.show(id); // 拾取动画 / pickup fly-in
   },
 
   /** 从背包移除（消耗）/ remove */
@@ -128,7 +129,8 @@ function renderInventory() {
       ? '<img class="inv-art" src="assets/items/' + id + '.webp" alt="">'
       : it.icon;
     b.innerHTML = icon + '<span class="tip">' + it.name + '：' + itemDesc(it) + '</span>';
-    b.onclick = () => Items.select(id);
+    // 先看道具卡，再使用 / inspect first, then use
+    b.onclick = () => (typeof ItemCard !== 'undefined' ? ItemCard.tap(id) : Items.select(id));
     host.appendChild(b);
   }
 }

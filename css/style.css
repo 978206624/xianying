@@ -913,6 +913,195 @@ html.art-ending-true #ending-overlay[data-type="true"] {
   #monologue-text, #intro-text { font-size: .94rem; }
   .name-choice { font-size: 1.35rem; min-height: 8.5rem; }
 }
+/* ============================================================
+   开场过场 / intro cutscene（fx.js）
+   外景推近 → 黑 → 暗房显影 → 新娘浮现 → 关门 → 淡出
+   ============================================================ */
+#cutscene {
+  position: fixed; inset: 0; z-index: 60;
+  background: #000;
+  display: none;
+  overflow: hidden;
+  cursor: pointer;
+}
+#cutscene.show { display: block; }
+.cs-layer { position: absolute; inset: 0; opacity: 0; transition: opacity .7s ease; }
+/* 外景：开场图慢慢推近门口 / exterior: slow push-in toward the door */
+.cs-exterior {
+  background: url('../assets/bg/intro.webp') 50% 45% / cover no-repeat;
+  transform: scale(1);
+  transform-origin: 50% 52%;
+}
+#cutscene.phase-exterior .cs-exterior { opacity: 1; transform: scale(1.45); transition: opacity .6s ease, transform 3.2s cubic-bezier(.4,0,.6,1); }
+/* 暗房显影：红光、药水盘、照片从一片白里慢慢浮出来 / developing tray under red light */
+.cs-develop {
+  display: flex; align-items: center; justify-content: center;
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(200,30,20,.35), transparent 60%),
+    linear-gradient(180deg, rgba(20,2,2,.55), rgba(8,0,0,.92)),
+    url('../assets/bg/darkroom.webp') center / cover;
+}
+#cutscene.phase-develop .cs-develop,
+#cutscene.phase-slam .cs-develop { opacity: 1; }
+.cs-tray {
+  width: min(78vw, 22rem);
+  padding: 1.1rem;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #d9d2c4, #a9a091);
+  box-shadow: inset 0 0 0 3px #7a7266, inset 0 6px 18px rgba(0,0,0,.55), 0 14px 40px rgba(0,0,0,.8);
+  transform: perspective(700px) rotateX(28deg);
+}
+.cs-print {
+  position: relative;
+  aspect-ratio: 941 / 1300;
+  overflow: hidden;
+  background: #efe7d6;
+  box-shadow: 0 0 0 6px #efe7d6;
+}
+/* 药水面：一层暗红液体，轻轻晃 / the liquid layer */
+.cs-print::after {
+  content: ""; position: absolute; inset: -10%;
+  background: radial-gradient(ellipse at 30% 30%, rgba(255,255,255,.12), transparent 40%),
+              linear-gradient(180deg, rgba(120,10,10,.28), rgba(60,0,0,.38));
+  animation: cs-ripple 3.2s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes cs-ripple { from { transform: translate(-2%, -1%) rotate(-1deg); } to { transform: translate(2%, 1%) rotate(1deg); } }
+.cs-print-img {
+  width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%;
+  filter: sepia(1) brightness(2.6) contrast(.15);
+  opacity: 0;
+  transition: filter 3.4s ease-in, opacity 1.4s ease;
+}
+#cutscene.phase-develop .cs-print-img,
+#cutscene.phase-slam .cs-print-img { opacity: 1; filter: sepia(.85) brightness(.95) contrast(1.15); }
+/* 柜台后浮出的新娘 / the bride behind the counter */
+/* 站在柜台后：下半身渐隐，像被柜台挡住 / stands behind the counter, lower body fades out */
+.cs-ghost {
+  position: absolute; left: 55%; top: 31%; height: 27%;
+  opacity: 0;
+  filter: sepia(1) brightness(.92) contrast(1.05) blur(.4px);
+  -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 92%);
+  mask-image: linear-gradient(180deg, #000 62%, transparent 92%);
+  transition: opacity 1.8s ease;
+}
+#cutscene.phase-ghost .cs-ghost,
+#cutscene.phase-slam .cs-ghost { opacity: .62; }
+/* 关门：一下黑闪 / door slam: a hard black flash */
+.cs-flash { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+#cutscene.phase-slam .cs-flash { animation: cs-slam .65s ease-out forwards; }
+@keyframes cs-slam { 0% { opacity: 0; } 12% { opacity: 1; } 55% { opacity: 1; } 100% { opacity: .85; } }
+#cutscene.phase-out { opacity: 0; transition: opacity .6s ease; }
+#cutscene.phase-black .cs-layer { opacity: 0; }
+.cs-skip {
+  position: absolute; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom));
+  font-size: .75rem; letter-spacing: .2em; color: rgba(234,223,202,.45);
+}
+/* 关门时舞台一震 / the stage shakes when the door slams */
+#stage.shake { animation: shake .45s; }
+
+/* ============================================================
+   道具小卡 / item peek（fx.js）——不挡点按，几秒后自动收起
+   ============================================================ */
+#item-peek {
+  position: fixed; z-index: 40; left: 50%;
+  bottom: calc(var(--inv-h) + 6.8rem + env(safe-area-inset-bottom)); /* 在消息条上方 / above the message bar */
+  width: min(calc(var(--stage-w) - 1.6rem), 22rem);
+  display: flex; align-items: center; gap: .8rem;
+  padding: .55rem .9rem .55rem .6rem;
+  color: var(--paper-ink, #2b1d14);
+  background: var(--paper, #e8dcc3);
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px rgba(80,55,35,.35), 0 8px 22px rgba(0,0,0,.65);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 16px);
+  transition: opacity .3s ease, transform .3s ease;
+}
+html.art-paper #item-peek { background: url('../assets/ui/paper.webp') center / 420px, var(--paper, #e8dcc3); }
+#item-peek.show { opacity: 1; transform: translate(-50%, 0); }
+#item-peek-art { flex: none; width: 4.6rem; height: 4.6rem; display: flex; align-items: center; justify-content: center; }
+#item-peek-art img, #item-peek-art .item-card-svg { max-width: 100%; max-height: 100%; filter: drop-shadow(0 4px 6px rgba(0,0,0,.45)); }
+#item-peek-art .item-card-svg svg { width: 3.6rem; height: 3.6rem; }
+/* 入场：道具像从背包里翻上来 / the item flips up out of the bag */
+#item-peek.show #item-peek-art { animation: item-enter .5s cubic-bezier(.2,.9,.3,1.2); }
+@keyframes item-enter { from { opacity: 0; transform: perspective(500px) translateY(24px) rotateX(70deg) scale(.6); } to { opacity: 1; transform: none; } }
+#item-peek-name { font-family: var(--font-brush); color: var(--cinnabar); letter-spacing: .2em; }
+#item-peek-desc { font-size: .9rem; line-height: 1.65; }
+
+/* ============================================================
+   拾取动画 / pickup fly-in（fx.js）
+   ============================================================ */
+.pickup-fx {
+  position: fixed; left: 50%; top: 42%; z-index: 70;
+  width: 9.5rem;
+  display: flex; flex-direction: column; align-items: center; gap: .5rem;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: pickup-in .45s cubic-bezier(.2,.9,.3,1.25);
+}
+.pickup-fx img, .pickup-fx .item-card-svg { width: 8rem; height: 8rem; object-fit: contain; filter: drop-shadow(0 0 18px rgba(255,210,150,.55)) drop-shadow(0 8px 12px rgba(0,0,0,.7)); }
+.pickup-fx .item-card-svg svg { width: 100%; height: 100%; }
+.pickup-name {
+  font-family: var(--font-brush); letter-spacing: .25em; font-size: 1rem; color: #f6e8d0;
+  padding: .2rem .9rem; border-radius: 2px;
+  background: linear-gradient(160deg, var(--cinnabar-hi), var(--cinnabar) 50%, var(--cinnabar-deep));
+  box-shadow: 0 4px 12px rgba(0,0,0,.6);
+  white-space: nowrap;
+}
+.pickup-fx.fly { transition: transform .6s cubic-bezier(.55,0,.75,.4), opacity .6s ease; opacity: .9; }
+.pickup-fx.fly .pickup-name { opacity: 0; transition: opacity .2s; }
+.pickup-fx.fade { opacity: 0; transition: opacity .4s; }
+@keyframes pickup-in { from { opacity: 0; transform: translate(-50%, -50%) scale(.4); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+.inv-item.landed { animation: slot-land .45s ease-out; }
+@keyframes slot-land { 0% { transform: scale(1); } 40% { transform: scale(1.18); box-shadow: 0 0 0 2px var(--gold), 0 0 16px rgba(255,200,120,.7); } 100% { transform: scale(1); } }
+
+/* ============================================================
+   近景 / close-up（fx.js）
+   ============================================================ */
+#closeup { z-index: 52; cursor: pointer; }
+.closeup-inner { max-width: min(30rem, calc(var(--stage-w) - 1rem)); }
+.closeup-frame {
+  position: relative;
+  margin: 0 auto;
+  width: fit-content;
+  max-width: 100%;
+  box-shadow: 0 0 0 1px rgba(194,160,103,.45), 0 0 0 5px #1c120d, 0 0 0 6px rgba(194,160,103,.3), 0 18px 50px rgba(0,0,0,.85);
+}
+#closeup-img { display: block; max-width: 100%; max-height: 58vh; }
+#closeup-img.enter { animation: closeup-in .5s ease-out; }
+@keyframes closeup-in { from { opacity: 0; transform: scale(.94); filter: blur(4px) brightness(.6); } to { opacity: 1; transform: none; filter: none; } }
+/* 挂钟指针（近景图本身不画指针）/ clock hands drawn over the hand-less close-up */
+/* 表盘中心与指针长度按近景图实测（% 相对整张图）/ measured on assets/closeups/wall-clock.webp */
+#closeup-hands { position: absolute; inset: 0; pointer-events: none; --cx: 50.8%; --cy: 28.3%; }
+#closeup-hands i {
+  position: absolute; left: var(--cx); bottom: calc(100% - var(--cy));
+  transform-origin: 50% 100%;
+  background: linear-gradient(180deg, #2a1c12, #0e0906);
+  border-radius: 3px 3px 1px 1px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.55);
+}
+#closeup-hands .h { width: 1.6%; height: 9.6%; margin-left: -.8%; transform: rotate(var(--hour, 0deg)); }
+#closeup-hands .m { width: 1%; height: 15.4%; margin-left: -.5%; transform: rotate(var(--min, 0deg)); }
+/* 秒针在抖 / the trembling second hand */
+#closeup-hands::after {
+  content: ""; position: absolute; left: var(--cx); bottom: calc(100% - var(--cy));
+  width: .45%; height: 17%; margin-left: -.22%; transform-origin: 50% 100%;
+  background: var(--cinnabar); animation: hand-tremble .9s steps(2) infinite;
+}
+@keyframes hand-tremble { 0% { transform: rotate(-2deg); } 100% { transform: rotate(3deg); } }
+.closeup-caption {
+  margin: 1rem auto 0; padding: .7rem 1rem .8rem;
+  text-align: left; line-height: 1.85;
+  color: var(--paper-ink, #2b1d14);
+  background: var(--paper, #e8dcc3);
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgba(80,55,35,.35), 0 6px 18px rgba(0,0,0,.6);
+}
+html.art-paper .closeup-caption { background: url('../assets/ui/paper.webp') center / 420px, var(--paper, #e8dcc3); }
+#closeup-name { display: inline-block; font-family: var(--font-brush); color: var(--cinnabar); letter-spacing: .25em; margin-bottom: .2rem; }
+.closeup-hint { margin-top: .7rem; font-size: .72rem; letter-spacing: .2em; color: var(--dim); }
+
 /* 动效减弱 / reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }

@@ -85,12 +85,21 @@ async function generate(a, n) {
     body.prompt = 'Edit this exact image. Keep the composition, framing, border, aspect ratio, clothing, headdress and background identical; ' +
       'change only what is described next. ' + body.prompt.replace(TALL, '');
   }
-  if (flag('dry')) { console.log(a.id, from ? '(edit from ' + from + ')' : '', JSON.stringify(body, null, 2)); return; }
+  // 近景：从场景正式图截取物件局部作参考，走 /images/edits
+  // close-ups: crop the object out of the final scene art and use it as the edit reference
+  if (a.crop && !from) body.size = 'auto';
+  if (flag('dry')) { console.log(a.id, from ? '(edit from ' + from + ')' : a.crop ? '(crop ' + a.crop.join(',') + ')' : '', JSON.stringify(body, null, 2)); return; }
   if (!KEY) throw new Error('IMAGE_API_KEY 未设置 / not set');
   let res;
+  let refImg = null;
   if (from) {
     const [fid, fk] = from.split(':');
-    const img = fs.readFileSync(path.join(CAND, fid, (fk || '1') + '.webp'));
+    refImg = fs.readFileSync(path.join(CAND, fid, (fk || '1') + '.webp'));
+  } else if (a.crop) {
+    refImg = await cropRef(a);
+  }
+  if (refImg) {
+    const img = refImg;
     const type = isWebp(img) ? 'image/webp' : 'image/png';
     const fd = new FormData();
     for (const [k, v] of Object.entries(body)) fd.append(k, String(v));
@@ -133,6 +142,22 @@ async function loadSharp() {
   return null;
 }
 const isWebp = (buf) => buf.slice(0, 4).toString() === 'RIFF' && buf.slice(8, 12).toString() === 'WEBP';
+
+/** 近景参考图：按 crop 从场景图截取并放大到长边 1024 / close-up reference crop, long side 1024 */
+async function cropRef(a) {
+  const sharp = await loadSharp();
+  if (!sharp) throw new Error(a.id + ': 近景需要 sharp（设 SHARP_DIR）/ close-ups need sharp');
+  const [scene, cx, cy, w, ratio] = a.crop;
+  const src = ART.find(x => x.id === scene);
+  const file = path.join(ROOT, src.out);
+  const meta = await sharp(file).metadata();
+  const cw = Math.round(meta.width * w / 100);
+  const ch = Math.round(cw / ratio);
+  const left = Math.max(0, Math.min(meta.width - cw, Math.round(meta.width * cx / 100 - cw / 2)));
+  const top = Math.max(0, Math.min(meta.height - ch, Math.round(meta.height * cy / 100 - ch / 2)));
+  return sharp(file).extract({ left, top, width: Math.min(cw, meta.width), height: Math.min(ch, meta.height) })
+    .resize({ width: 1024, height: 1024, fit: 'inside' }).png().toBuffer();
+}
 
 async function pick(spec) {
   const [id, k] = spec.split(':');
