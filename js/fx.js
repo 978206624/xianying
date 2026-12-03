@@ -100,6 +100,7 @@ const ItemCard = {
 const Pickup = {
   _queue: [],
   _busy: false,
+  hold: false, // 开启演出播放时先别飞 / hold while an opening plays
 
   show(id) {
     if (!fxOn()) return;
@@ -113,7 +114,7 @@ const Pickup = {
       // 近景在点按后约 40ms 才打开，先等它出现再判断 / close-ups open ~40 ms after the tap
       await fxWait(150);
       // 等叠层（近景、密码锁、阅读……）关掉，最多 20 秒 / wait for overlays, max 20 s
-      for (let t = 0; anyOverlay() && t < 100; t++) await fxWait(200);
+      for (let t = 0; (anyOverlay() || Pickup.hold) && t < 150; t++) await fxWait(200);
       await Pickup._one(Pickup._queue.shift());
     }
     Pickup._busy = false;
@@ -169,6 +170,14 @@ const CLOSEUPS = [
  * close-ups that show a pickable item: only on the tap that picks it up */
 const CLOSEUP_WITH_PICKUP = { 'counter-drawer': true, matches: true };
 
+/** 打开过的东西换成「打开后」的近景 / opened containers show their opened close-up */
+function closeupSrc(id) {
+  const alt = (id === 'wooden-box' && state.boxOpen) ? 'wooden-box-empty'
+    : (id === 'small-drawer' && state.smallDrawerOpen) ? 'small-drawer-empty'
+    : (id === 'alcove' && state.alcoveTaken) ? 'alcove-empty' : null;
+  return (alt && Art.has('closeup-' + alt)) ? alt : id;
+}
+
 const Closeup = {
   /**
    * 热点处理完后调用 / called after a hotspot was handled.
@@ -177,6 +186,7 @@ const Closeup = {
    */
   maybe(id, seq, invBefore) {
     if (!fxOn() || !Art.has('closeup-' + id)) return;
+    if (OpenFx.active) return; // 正在播开启演出 / an opening is playing
     if (CLOSEUP_WITH_PICKUP[id] && !(state.inventory.length > invBefore)) return;
     // 谜题可能刚打开了自己的叠层（镜子、密码锁、补脸……），稍等再判断
     // a puzzle may have just opened its own overlay; check after it settles
@@ -192,7 +202,7 @@ const Closeup = {
     const ov = document.getElementById('closeup');
     const img = document.getElementById('closeup-img');
     const s = Scene.find(id);
-    img.src = 'assets/closeups/' + id + '.webp';
+    img.src = 'assets/closeups/' + closeupSrc(id) + '.webp';
     img.alt = s ? s.label : '';
     document.getElementById('closeup-name').textContent = s ? s.label : '';
     document.getElementById('closeup-text').textContent = text;
@@ -217,5 +227,131 @@ const Closeup = {
   close() {
     const ov = document.getElementById('closeup');
     if (ov) ov.classList.remove('show');
+  }
+};
+
+/* ============================================================
+ * 开启演出 / opening animations
+ * 关着的近景 → 锁「咔」一声、画面一震 → 淡入打开后的近景（里面的东西）→ 文字；
+ * 关掉后，道具再飞进背包。小抽屉的演出叠在族谱阅读页上面，关掉后看到阅读页。
+ * closed close-up → click + jolt → opened close-up with its contents → caption;
+ * pickups fly in after it closes. The small drawer plays above the genealogy page.
+ * ============================================================ */
+const OPENINGS = {
+  'wooden-box':   { from: 'wooden-box',   to: 'wooden-box-open',   sound: 'creak' },
+  'small-drawer': { from: 'small-drawer', to: 'small-drawer-open', sound: 'creak' },
+  'alcove':       { from: 'alcove',       to: 'alcove-open',       sound: 'scrape' }
+};
+
+const OpenFx = {
+  active: false,
+
+  /** text: 说明文字；over: 叠在已打开的叠层上（不等它关）/ caption; play above an open overlay */
+  play(id, text, over) {
+    const o = OPENINGS[id];
+    if (!fxOn() || !o || !Art.has('closeup-' + o.to)) return false;
+    OpenFx.active = true;
+    Pickup.hold = true;
+    const start = () => OpenFx._run(id, o, text);
+    if (over) start();
+    else {
+      // 等密码锁之类的叠层先关掉 / let the code lock overlay close first
+      let n = 0;
+      const wait = () => (document.querySelector('.overlay.show:not(#closeup)') && n++ < 40) ? setTimeout(wait, 60) : start();
+      setTimeout(wait, 60);
+    }
+    return true;
+  },
+
+  _run(id, o, text) {
+    const ov = document.getElementById('closeup');
+    const img = document.getElementById('closeup-img');
+    const img2 = document.getElementById('closeup-img2');
+    const frame = ov.querySelector('.closeup-frame');
+    const cap = ov.querySelector('.closeup-caption');
+    const s = Scene.find(id);
+    document.getElementById('closeup-name').textContent = s ? s.label : '';
+    document.getElementById('closeup-text').textContent = text || '';
+    const hands = document.getElementById('closeup-hands');
+    if (hands) hands.classList.add('hidden');
+    const egg = document.getElementById('closeup-egg');
+    if (egg) { egg.className = ''; egg.innerHTML = ''; }
+    img.src = 'assets/closeups/' + o.from + '.webp';
+    img2.src = 'assets/closeups/' + o.to + '.webp';
+    ov.classList.add('opening', 'show');
+    ov.classList.remove('opened');
+    const bar = document.getElementById('msgbar');
+    if (bar) bar.classList.remove('show');
+    let done = false;
+    const timers = [];
+    const finish = () => { // 跳到最终画面 / jump to the end state
+      timers.forEach(clearTimeout);
+      ov.classList.add('opened');
+      done = true;
+    };
+    timers.push(setTimeout(() => { // 锁响、画面一震 / the lock clicks, the frame jolts
+      SoundFX.shutter();
+      frame.classList.remove('jolt'); void frame.offsetWidth; frame.classList.add('jolt');
+    }, 500));
+    timers.push(setTimeout(() => { // 打开 / it opens
+      if (SoundFX[o.sound]) SoundFX[o.sound]();
+      ov.classList.add('opened');
+    }, 1000));
+    timers.push(setTimeout(() => { done = true; }, 1900));
+    ov.onclick = () => {
+      if (!done) { finish(); return; }
+      ov.classList.remove('show', 'opening', 'opened');
+      ov.onclick = null;
+      OpenFx.active = false;
+      Pickup.hold = false;
+      ScenePatch.sync();
+    };
+  }
+};
+
+/* ============================================================
+ * 场景补丁 / scene patches
+ * 打开后，大堂、暗房图上对应位置换成打开的样子（截图改出来的一小块，边缘羽化叠回原位）。
+ * After opening, a feathered patch of the "open" look is laid over the scene at the same spot.
+ * 坐标：crop 中心 x/y、宽（% 图宽）、宽高比，与 tools/art-manifest.mjs 的 patch() 一致。
+ * ============================================================ */
+const SCENE_PX = { w: 941, h: 1672 }; // 大堂、暗房图尺寸 / scene art size
+const PATCHES = [
+  { id: 'wooden-box',   area: 'lobby',    cx: 72, cy: 80, w: 40, ratio: 1.125, on: () => state.boxOpen },
+  { id: 'small-drawer', area: 'lobby',    cx: 77, cy: 67, w: 20, ratio: 1.4,   on: () => state.smallDrawerOpen },
+  { id: 'alcove',       area: 'darkroom', cx: 85, cy: 49, w: 22, ratio: 1.24,  on: () => state.alcoveTaken }
+];
+
+const ScenePatch = {
+  init() {
+    if (!fxOn()) return;
+    for (const p of PATCHES) {
+      if (!Art.has('patch-' + p.id)) continue;
+      const host = document.getElementById('scene-' + p.area);
+      if (!host || host.querySelector('.scene-patch[data-patch="' + p.id + '"]')) continue;
+      // 与 gen-art.mjs cropRef 同样的取整与夹边 / same rounding/clamping as cropRef
+      const cw = Math.round(SCENE_PX.w * p.w / 100), ch = Math.round(cw / p.ratio);
+      const left = Math.max(0, Math.min(SCENE_PX.w - cw, Math.round(SCENE_PX.w * p.cx / 100 - cw / 2)));
+      const top = Math.max(0, Math.min(SCENE_PX.h - ch, Math.round(SCENE_PX.h * p.cy / 100 - ch / 2)));
+      const el = document.createElement('div');
+      el.className = 'scene-patch';
+      el.dataset.patch = p.id;
+      el.style.left = (100 * left / SCENE_PX.w) + '%';
+      el.style.top = (100 * top / SCENE_PX.h) + '%';
+      el.style.width = (100 * cw / SCENE_PX.w) + '%';
+      el.style.height = (100 * ch / SCENE_PX.h) + '%';
+      el.style.backgroundImage = "url('assets/patches/" + p.id + ".webp')";
+      host.querySelector('.scene-bg').after(el);
+    }
+    ScenePatch.sync();
+    if (!ScenePatch._timer) ScenePatch._timer = setInterval(ScenePatch.sync, 500); // 回溯后也跟着变 / follows rollback too
+  },
+  sync() {
+    if (!fxOn()) return;
+    for (const p of PATCHES) {
+      const el = document.querySelector('.scene-patch[data-patch="' + p.id + '"]');
+      // 开启演出播放中先不换，关掉近景时再换 / switch after the opening close-up closes
+      if (el) el.classList.toggle('on', !!p.on() && !OpenFx.active);
+    }
   }
 };

@@ -43,12 +43,16 @@ const Art = {
     const all = Object.assign({}, OPTIONAL_ART);
     for (const id of Object.keys(ITEMS)) all['item-' + id] = 'assets/items/' + id + '.webp';
     if (typeof CLOSEUPS !== 'undefined') for (const id of CLOSEUPS) all['closeup-' + id] = 'assets/closeups/' + id + '.webp';
+    for (const id of ['wooden-box-open', 'wooden-box-empty', 'small-drawer-open', 'small-drawer-empty', 'alcove-open', 'alcove-empty'])
+      all['closeup-' + id] = 'assets/closeups/' + id + '.webp';
+    if (typeof PATCHES !== 'undefined') for (const p of PATCHES) all['patch-' + p.id] = 'assets/patches/' + p.id + '.webp';
     for (const [key, src] of Object.entries(all)) {
       const im = new Image();
       im.onload = () => {
         Art.ok[key] = true;
         root.classList.add('art-' + key);
         if (key.startsWith('item-')) renderInventory();
+        if (key.startsWith('patch-') && typeof ScenePatch !== 'undefined') ScenePatch.init();
       };
       im.src = src;
     }
