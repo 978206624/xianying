@@ -1394,6 +1394,108 @@ html.egg-print-on .egg-print { opacity: .5; }
 }
 .scene-patch.on { opacity: 1; }
 
+/* ============================================================
+   亲手打开 / hands-on opening（js/interact.js）
+   ============================================================ */
+/* 交互时的层次：下面是打开后的图，中间是挖了洞的关着的图，上面是部件 */
+#closeup.hands-on #closeup-img2 { opacity: 1; animation: none; }
+#closeup.hands-on .closeup-frame { touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+#closeup-img, #closeup-img2, .cu-key { -webkit-user-drag: none; user-select: none; }
+#closeup.hands-on #closeup-img { position: relative; z-index: 1; }
+.cu-part {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: center / 100% 100% no-repeat;
+  filter: drop-shadow(0 10px 14px rgba(0,0,0,.7));
+  will-change: transform;
+}
+.cu-part-lid { transform-origin: 50% 0; }
+.cu-part-drawer { transform-origin: 50% 100%; }
+.cu-part-brick { transform-origin: 46% 60%; }
+.cu-part.cu-fall { transition: transform .45s cubic-bezier(.5,0,.9,.4), opacity .45s; transform: translate(-6%, 70%) scale(1.25) rotate(-24deg) !important; opacity: 0 !important; }
+/* 钥匙：叶片朝上插进锁孔，横划时绕轴转（压扁模拟转动）/ the key; "turning" squashes it */
+.cu-key {
+  position: absolute; z-index: 3; width: 26%;
+  transform: translate(-50%, -50%) rotate(-38deg);
+  filter: drop-shadow(0 6px 8px rgba(0,0,0,.7)) drop-shadow(0 0 10px rgba(255,210,140,.35));
+  touch-action: none; cursor: grab;
+  animation: key-bob 1.6s ease-in-out infinite;
+}
+@keyframes key-bob { 0%, 100% { margin-top: 0; } 50% { margin-top: -6px; } }
+.cu-key.cu-key-back { transition: left .3s ease, top .3s ease; }
+.cu-key.cu-key-in {
+  --turn: 0;
+  animation: none;
+  transition: left .25s ease, top .25s ease, width .25s ease;
+  width: 18%;
+  transform: translate(-50%, -50%) rotate(142deg) scaleX(calc(1 - var(--turn) * .78));
+}
+.cu-key.cu-key-gone { opacity: 0; transition: opacity .3s; }
+/* 手势提示：文字 + 会动的箭头 / gesture hint with an animated arrow */
+#closeup-hint-gesture {
+  position: absolute; left: 50%; top: 9%; z-index: 4;
+  transform: translate(-50%, -50%);
+  padding: .45rem 1rem; border-radius: 999px;
+  font-family: var(--font-brush); letter-spacing: .2em; color: #f6e8d0;
+  background: rgba(10,6,4,.72); box-shadow: 0 0 0 1px rgba(194,160,103,.45);
+  pointer-events: none; opacity: 0; transition: opacity .3s; white-space: nowrap;
+}
+#closeup-hint-gesture.show { opacity: 1; }
+#closeup-hint-gesture::after { display: inline-block; margin-left: .5rem; animation: hint-move 1.1s ease-in-out infinite; }
+#closeup-hint-gesture[data-dir="up"]::after { content: "↑"; --mx: 0; --my: -6px; }
+#closeup-hint-gesture[data-dir="down"]::after { content: "↓"; --mx: 0; --my: 6px; }
+#closeup-hint-gesture[data-dir="turn"]::after { content: "→"; --mx: 6px; --my: 0; }
+#closeup-hint-gesture[data-dir="key"]::after { content: "↑"; --mx: 0; --my: -6px; }
+@keyframes hint-move { 0%, 100% { transform: none; } 50% { transform: translate(var(--mx), var(--my)); } }
+#closeup.hands-on .closeup-caption, #closeup.hands-on .closeup-hint { opacity: 0 !important; }
+/* 拖不动时的退路 / a way out for anyone who can't drag */
+#closeup-skip {
+  display: none; margin: .7rem auto 0; padding: .35rem 1rem; min-height: 36px;
+  font: inherit; font-size: .8rem; letter-spacing: .2em; color: var(--gold);
+  background: rgba(0,0,0,.4); border: 1px solid var(--gold-dim); border-radius: 3px; cursor: pointer;
+}
+#closeup.hands-on #closeup-skip.show { display: block; }
+.closeup-inner { position: relative; }
+
+/* 密码转轮 / lock wheels */
+html.has-wheels #keypad, html.has-wheels #code-display { display: none; }
+#code-wheels, .wheel-tip, #code-pull { display: none; }
+html.has-wheels #code-wheels { display: flex; }
+html.has-wheels .wheel-tip, html.has-wheels #code-pull { display: block; margin-left: auto; margin-right: auto; }
+#code-wheels {
+  justify-content: center; gap: .5rem;
+  margin: .6rem auto 0; padding: .9rem 1.1rem;
+  width: fit-content;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #a7864c, #6e5328 45%, #4a3619);
+  box-shadow: inset 0 0 0 2px #c7a86a, inset 0 4px 10px rgba(0,0,0,.55), 0 10px 26px rgba(0,0,0,.7);
+}
+#code-wheels.wrong { animation: shake .4s; }
+.wheel {
+  position: relative; width: 3.6rem; height: 7.2rem; overflow: hidden;
+  border-radius: 5px; touch-action: none; cursor: ns-resize; user-select: none;
+  background: linear-gradient(180deg, #2a1d10, #d7b878 30%, #f3dfaa 50%, #d7b878 70%, #2a1d10);
+  box-shadow: inset 0 0 0 1px rgba(40,25,10,.8), inset 0 0 12px rgba(0,0,0,.6);
+}
+/* 中间一格的取景窗 / the reading window */
+.wheel::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 33.3%; height: 33.4%;
+  border-top: 2px solid rgba(60,35,10,.7); border-bottom: 2px solid rgba(60,35,10,.7);
+  box-shadow: 0 0 0 999px rgba(20,12,6,.32); pointer-events: none;
+}
+.wheel-strip {
+  --off: 0;
+  position: absolute; left: 0; right: 0; top: -2.4rem; /* 一格 = 2.4rem，露出上中下三格 / one cell = 2.4rem */
+  display: flex; flex-direction: column;
+  transform: translateY(calc(var(--off) * 2.4rem));
+}
+.wheel-strip span {
+  height: 2.4rem; display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-serif); font-size: 1.7rem; font-weight: bold;
+  color: #3a2410; text-shadow: 0 1px 0 rgba(255,240,200,.6);
+}
+.wheel-strip span.cur { color: #1d1006; }
+.wheel-tip { margin-top: .5rem; }
+
 /* 动效减弱 / reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }

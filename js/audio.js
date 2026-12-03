@@ -99,6 +99,22 @@ const SoundFX = {
     osc.start(); osc.stop(ctx.currentTime + 0.09);
   },
 
+  /** 转轮一格的咔嗒 / one click of a lock wheel */
+  tick() {
+    if (this.muted) return;
+    const ctx = this._ctx();
+    if (!ctx) return;
+    const t = ctx.currentTime;
+    const src = this._noise(ctx, 0.03);
+    const f = ctx.createBiquadFilter();
+    f.type = 'highpass'; f.frequency.value = 2500;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.25, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.03);
+    src.connect(f).connect(g).connect(ctx.destination);
+    src.start(t);
+  },
+
   /** 木头吱呀（开箱、拉抽屉）/ wooden creak */
   creak() {
     if (this.muted) return;

@@ -283,23 +283,22 @@ const OpenFx = {
     const bar = document.getElementById('msgbar');
     if (bar) bar.classList.remove('show');
     let done = false;
-    const timers = [];
-    const finish = () => { // 跳到最终画面 / jump to the end state
-      timers.forEach(clearTimeout);
-      ov.classList.add('opened');
-      done = true;
-    };
-    timers.push(setTimeout(() => { // 锁响、画面一震 / the lock clicks, the frame jolts
-      SoundFX.shutter();
-      frame.classList.remove('jolt'); void frame.offsetWidth; frame.classList.add('jolt');
-    }, 500));
-    timers.push(setTimeout(() => { // 打开 / it opens
+    const reveal = () => { // 打开后：暖光、文字 / opened: warm glow, caption
       if (SoundFX[o.sound]) SoundFX[o.sound]();
       ov.classList.add('opened');
-    }, 1000));
-    timers.push(setTimeout(() => { done = true; }, 1900));
-    ov.onclick = () => {
-      if (!done) { finish(); return; }
+      setTimeout(() => { done = true; }, 700);
+    };
+    if (typeof Interact !== 'undefined' && OPEN_STEPS[id]) {
+      // 亲手打开（js/interact.js）；完成前点画面不会关 / hands-on; taps don't close it until done
+      frame.classList.remove('jolt'); void frame.offsetWidth; frame.classList.add('jolt');
+      SoundFX.shutter();
+      Interact.run(id, o).then(reveal);
+    } else {
+      setTimeout(() => { SoundFX.shutter(); frame.classList.remove('jolt'); void frame.offsetWidth; frame.classList.add('jolt'); }, 500);
+      setTimeout(reveal, 1000);
+    }
+    ov.onclick = (e) => {
+      if (!done) return; // 交互进行中 / still opening
       ov.classList.remove('show', 'opening', 'opened');
       ov.onclick = null;
       OpenFx.active = false;
