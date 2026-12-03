@@ -99,6 +99,63 @@ const SoundFX = {
     osc.start(); osc.stop(ctx.currentTime + 0.09);
   },
 
+  /** 敲门：三下闷响 / three muffled knocks on wood */
+  knock() {
+    if (this.muted) return;
+    const ctx = this._ctx();
+    if (!ctx) return;
+    [0, 0.42, 0.84].forEach((t) => {
+      const at = ctx.currentTime + t;
+      const osc = ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(140, at);
+      osc.frequency.exponentialRampToValueAtTime(60, at + 0.12);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, at);
+      g.gain.exponentialRampToValueAtTime(0.55, at + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, at + 0.22);
+      const src = this._noise(ctx, 0.08);
+      const f = ctx.createBiquadFilter();
+      f.type = 'bandpass'; f.frequency.value = 900;
+      const ng = ctx.createGain();
+      ng.gain.setValueAtTime(0.18, at);
+      ng.gain.exponentialRampToValueAtTime(0.0001, at + 0.06);
+      osc.connect(g).connect(ctx.destination);
+      src.connect(f).connect(ng).connect(ctx.destination);
+      osc.start(at); osc.stop(at + 0.25); src.start(at);
+    });
+  },
+
+  /** 惊吓音：低频一沉 + 刺耳的高音 / scare sting: low thud + dissonant high tone */
+  sting() {
+    if (this.muted) return;
+    const ctx = this._ctx();
+    if (!ctx) return;
+    const t = ctx.currentTime;
+    const low = ctx.createOscillator();
+    low.type = 'sawtooth';
+    low.frequency.setValueAtTime(70, t);
+    low.frequency.exponentialRampToValueAtTime(38, t + 1.2);
+    const lg = ctx.createGain();
+    lg.gain.setValueAtTime(0.0001, t);
+    lg.gain.exponentialRampToValueAtTime(0.35, t + 0.03);
+    lg.gain.exponentialRampToValueAtTime(0.0001, t + 1.4);
+    const lf = ctx.createBiquadFilter();
+    lf.type = 'lowpass'; lf.frequency.value = 400;
+    low.connect(lf).connect(lg).connect(ctx.destination);
+    for (const fr of [1870, 1990]) { // 两个相近的高音互相打架 / two clashing high tones
+      const o = ctx.createOscillator();
+      o.type = 'triangle'; o.frequency.value = fr;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.06, t + 0.05);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 1.1);
+      o.connect(g).connect(ctx.destination);
+      o.start(t); o.stop(t + 1.2);
+    }
+    low.start(t); low.stop(t + 1.5);
+  },
+
   /** 区域切换低鸣 / area-switch whoosh */
   whoosh() {
     if (this.muted) return;

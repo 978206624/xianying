@@ -124,6 +124,7 @@ function boot() {
   Scene.init();
   Puzzles.init();
   Art.probe();
+  if (typeof Eggs !== 'undefined') Eggs.init();
   renderClock();
   renderInventory();
   renderNotebook();

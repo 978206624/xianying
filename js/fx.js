@@ -206,6 +206,7 @@ const Closeup = {
         hands.style.setProperty('--min', (m * 6) + 'deg');
       }
     }
+    if (typeof Eggs !== 'undefined') Eggs.decorate(id); // 恐怖彩蛋 / horror eggs
     const bar = document.getElementById('msgbar');
     if (bar) bar.classList.remove('show'); // 文字已在近景里 / text is shown in the close-up
     img.classList.remove('enter'); void img.offsetWidth; img.classList.add('enter');

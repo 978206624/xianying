@@ -236,6 +236,35 @@ ART.push(
   closeup('alcove',         '暗格',   'darkroom', 85, 49, 20, 1,     'One loose brick in a damp darkroom wall, slightly pulled out, a visibly wider dark gap around it hinting at a hidden niche')
 );
 
+/* ------------------------------ 立绘差分 / portrait variants ------------------------------
+ * 以选定立绘为底（base）走 /images/edits，只改表情或遮脸，保证是同一个人。
+ * Edited from the chosen portrait so face, hair and clothes stay identical. */
+const VARIANT =
+  'Edit this exact character portrait. Keep the same person, same face shape, hairstyle, clothing, accessories, pose, framing, ' +
+  'art style and fully transparent background; change only what is described next.';
+const variant = (id, out, base, title, change) => ({
+  id, out, base, size: 'portrait', transparent: true, group: '立绘差分', title, prompt: VARIANT + ' ' + change
+});
+ART.push(
+  variant('shen-veiled', 'assets/characters/shen-veiled.webp', 'assets/characters/shen-nianzi.webp',
+    '沈念慈·无脸（补脸前）',
+    'A sheer red silk bridal veil now hangs from the phoenix crown down past her chin and completely hides her face; ' +
+    'behind the veil there are no visible facial features at all, only a pale blank oval. Eerie and still.'),
+  variant('shen-peace', 'assets/characters/shen-peace.webp', 'assets/characters/shen-nianzi.webp',
+    '沈念慈·释然（被记住后）',
+    'Her expression is now peaceful and released: eyes softly lowered, a gentle relieved smile, a single tear on her cheek, ' +
+    'her translucent ghostly edges glowing faintly warm.'),
+  variant('lin-shocked', 'assets/characters/lin-shocked.webp', 'assets/characters/lin-xiaoyue.webp',
+    '林晓月·震惊（身世被说破）',
+    'Her expression is now shocked: eyes wide open, pupils small, lips parted, shoulders pulled back as if recoiling, one hand gripping the camera strap.'),
+  variant('lin-resolved', 'assets/characters/lin-resolved.webp', 'assets/characters/lin-xiaoyue.webp',
+    '林晓月·坚定（决定帮她）',
+    'Her expression is now determined and resolved: jaw set, brows slightly lowered, steady eyes looking straight ahead, no fear.'),
+  variant('lin-relieved', 'assets/characters/lin-relieved.webp', 'assets/characters/lin-xiaoyue.webp',
+    '林晓月·释然（天亮）',
+    'Her expression is now exhausted and relieved: a faint tired smile, eyes glistening with tears, shoulders relaxed, soft warm dawn light on her face.')
+);
+
 /** 接口尺寸 / API sizes */
 export const SIZES = { portrait: '1024x1536', square: '1024x1024' };
 
