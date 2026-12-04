@@ -44,7 +44,8 @@ negative in the darkroom, and the door shuts behind her. Before midnight she has
     turn it, pull out a loose brick. The room art then changes to match.
   - The lobby darkens and the lamps stutter more as the clock nears midnight.
   - No soundtrack, only the room. Wind, a stuck clock, creaks and the darkroom hum grow denser toward midnight, a
-    heartbeat comes in at 11:45, and the room goes silent a second before each scare. All of it is synthesized live.
+    heartbeat comes in at 11:45, and the room goes silent a second before each scare. Key horror and physical cues use
+    royalty-free samples with live WebAudio synthesis and automatic fallback.
   - Nine one-time scares: a face at the window, a figure behind the mirror's dust, a bride reflected in your dead phone,
     the clock spinning backwards, someone knocking at the door.
   - The bride is veiled until the moment you paint her face back.
@@ -57,7 +58,7 @@ Built entirely in **Kiro**, mostly **Kiro Web in Vibe mode**:
 - **Spec-driven start**: `.kiro/specs/xianying/` (requirements → design → tasks T1–T6) built the playable skeleton and
   four puzzles. The spec fixed a key rule: game state changes synchronously and presentation comes after. That rule let
   six later PRs of animation work land without breaking the headless playthrough test.
-- **Steering**: originality rules (no existing game names in prompts, no third-party assets, no text painted into
+- **Steering**: originality rules (no existing game names in prompts, no third-party visual assets, no text painted into
   images), a static/offline tech constraint, and module boundaries.
 - **Agent hooks** (`.kiro/hooks/`): a smoke test after every code save, prompt-doc regeneration after manifest edits,
   a pre-commit secret scan that blocks any commit containing an API key, and a stop-hook guarding story and puzzle text.
