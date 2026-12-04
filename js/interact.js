@@ -22,11 +22,11 @@ const PARTS = {
 
 /** 每个容器的步骤 / steps per container */
 const OPEN_STEPS = {
-  'wooden-box':   [{ type: 'drag', part: 'lid', dir: 'up', dist: 0.30, hint: '向上推，掀开箱盖', sound: 'creak' }],
-  'small-drawer': [{ type: 'key', target: [53, 74], hint: '把钥匙拖到锁上' },
-                   { type: 'turn', hint: '向右划，转动钥匙' },
-                   { type: 'drag', part: 'drawer', dir: 'down', dist: 0.24, hint: '往下拉，拉开抽屉', sound: 'creak' }],
-  'alcove':       [{ type: 'drag', part: 'brick', dir: 'down', dist: 0.26, hint: '按住砖，往外抽', sound: 'scrape' }]
+  'wooden-box':   [{ type: 'drag', part: 'lid', dir: 'up', dist: 0.30, hint: T('向上推，掀开箱盖'), sound: 'creak' }],
+  'small-drawer': [{ type: 'key', target: [53, 74], hint: T('把钥匙拖到锁上') },
+                   { type: 'turn', hint: T('向右划，转动钥匙') },
+                   { type: 'drag', part: 'drawer', dir: 'down', dist: 0.24, hint: T('往下拉，拉开抽屉'), sound: 'creak' }],
+  'alcove':       [{ type: 'drag', part: 'brick', dir: 'down', dist: 0.26, hint: T('按住砖，往外抽'), sound: 'scrape' }]
 };
 
 const clamp01 = (v) => Math.max(0, Math.min(1, v));
@@ -170,7 +170,7 @@ const Interact = {
       const key = document.createElement('img');
       key.className = 'cu-key';
       key.src = Art.has('item-brassKey') ? 'assets/items/brassKey.webp' : '';
-      key.alt = '黄铜钥匙';
+      key.alt = T('黄铜钥匙');
       key.draggable = false;
       frame.appendChild(key);
       Interact._keyEl = key;
@@ -321,7 +321,7 @@ const Wheels = {
       const strip = w.querySelector('.wheel-strip');
       strip.style.setProperty('--off', '0');
       strip.innerHTML = [-2, -1, 0, 1, 2].map(d => '<span' + (d === 0 ? ' class="cur"' : '') + '>' + ((v + d + 10) % 10) + '</span>').join('');
-      w.setAttribute('aria-label', '第 ' + (i + 1) + ' 位：' + v);
+      w.setAttribute('aria-label', T('第 {0} 位：{1}', i + 1, v));
     });
   },
 

@@ -19,7 +19,8 @@
 const SFX_FILES = {};
 
 const SoundFX = {
-  muted: false,  // 默认开启 / on by default
+  // 默认开启；设置里关过就记住 / on by default, remembers the setting
+  muted: (() => { try { return localStorage.getItem('xy-sound') === 'off'; } catch (e) { return false; } })(),
   ctx: null,
   _windStop: null,
   _windIsSynth: false,
@@ -145,13 +146,22 @@ const SoundFX = {
     return ctx ? ctx.currentTime : null;
   },
 
+  /** 设置界面用：开/关并记住 / used by settings: set and remember */
+  setMuted(m) {
+    if (m === this.muted) return;
+    this.muted = m;
+    try { localStorage.setItem('xy-sound', m ? 'off' : 'on'); } catch (e) {}
+    if (m) { Ambience.stop(); this.stopWind(); if (this.ctx) this.ctx.suspend(); }
+    else { const c = this._ctx(); if (c) c.resume(); if (typeof state !== 'undefined' && state.started) Ambience.start(); this.ding(); }
+  },
+
   /** 开关 / toggle */
   toggle() {
     this.muted = !this.muted;
     this._syncButton();
     if (this.muted) { Ambience.stop(); this.stopWind(); }
     else { this._ctx(); if (typeof state !== 'undefined' && state.started) Ambience.start(); }
-    msg(this.muted ? '音效已关闭。' : '音效已开启。');
+    msg(this.muted ? T('音效已关闭。') : T('音效已开启。'));
   },
 
   /* ============================================================

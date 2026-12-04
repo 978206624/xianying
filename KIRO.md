@@ -109,4 +109,6 @@ than by hand:
 ## 9. What we'd do differently
 
 - Add the hooks on day one instead of codifying them at the end.
-- Ask for an English text mode earlier. The UI is Chinese-only, and that is the biggest barrier for non-Chinese players.
+- Plan for two languages from the start. The English mode came last: every on-screen string was wrapped in `T('中文')`
+  (a tokenizer did the wrapping), 300 strings were translated, and the smoke test now runs twice, once per language,
+  failing if any message in the English run still contains Chinese.

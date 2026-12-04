@@ -4,8 +4,9 @@
 
 ### ▶ Play now: **https://978206624.github.io/xianying/**
 
-Phone, portrait, **headphones on** (sound is on by default; 🔊 at the top right turns it off). Desktop works too. About 15–20 minutes. The game text is Chinese; an
-English walkthrough is [below](#english-walkthrough).
+Phone, portrait, **headphones on**. Desktop works too. About 15–20 minutes. **Fully playable in English and Chinese**:
+the language follows your browser, and ⚙ at the top right switches language or turns sound off. Walkthrough
+[below](#english-walkthrough).
 
 <p>
 <img src="docs/screenshots/01-title.jpg" width="160" alt="Title screen">
@@ -51,6 +52,9 @@ The spooky design *is* the interface. Every scare is attached to a real piece of
 - **Nine one-time scares.** A face surfaces between the window bars; a figure flits behind the mirror's dust; the dead
   phone screen reflects a bride standing behind you; after you restore her face she is suddenly *in* the family photo;
   the clock hands spin backwards; idle too long and someone knocks on the front door.
+- **Bilingual without losing the culture.** Every line is in English, but the in-world characters stay: the lamps
+  read 死 / 生 / 归 with *Death / Life / Return* beneath, the fan shows 冬月初七 with its meaning, and the three
+  names you can write are shown in hanzi with pinyin.
 - **The bride has no face until you give her one.** Every glimpse of Shen before the face puzzle is veiled. The first
   time you see her face is the moment you paint it back.
 
@@ -102,6 +106,7 @@ Playwright via MCP, and an image pipeline Kiro wrote for itself.
 ```
 index.html            single entry point
 css/style.css         all styles
+js/i18n.js            English/Chinese: T('中文') lookup, static-page translation, glosses
 js/state.js           state, message bar, dialogue, snapshot/rollback
 js/scene.js           lobby and darkroom hotspots
 js/items.js           items and inventory

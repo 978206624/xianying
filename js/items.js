@@ -24,20 +24,20 @@ const II = {
  * 来源按 STORY_DESIGN；骨架阶段先全部定义，出现时机由谜题控制。
  */
 const ITEMS = {
-  handkerchief: { name: '手帕',       icon: II.handkerchief, desc: '一块干净的旧手帕。' },
-  matches:      { name: '火柴',       icon: II.matches,      desc: '供桌上的一盒火柴。' },
-  negative:      { name: '底片·婚礼', icon: II.negative,      desc: '一张婚礼底片，还不知道显出来的是什么。' },
-  note:          { name: '字条',       icon: II.note,          desc: '「我的脸丢了，帮我找回来。」' },
-  diary:         { name: '日记',       icon: II.diary,         desc: '沈念慈的日记，写满三页。' },
-  rouge:         { name: '胭脂',       icon: II.rouge,         desc: '一盒旧胭脂，颜色还很鲜。' },
-  brush:         { name: '毛笔',       icon: II.brush,         desc: '一支狼毫，笔锋完好。' },
-  brassKey:      { name: '黄铜钥匙',  icon: II.key,           desc: '小小的黄铜钥匙。' },
-  genealogy:     { name: '族谱残页',  icon: II.genealogy,     desc: '名字被划掉了，旁边写着「冬月初七出嫁」。' },
-  photoFaceless: { name: '婚礼照',    icon: II.photoDone,    desc: '洗出来的婚礼照。那张脸褪掉了，新娘脸上一片空白。' },
+  handkerchief: { name: T('手帕'),       icon: II.handkerchief, desc: T('一块干净的旧手帕。') },
+  matches:      { name: T('火柴'),       icon: II.matches,      desc: T('供桌上的一盒火柴。') },
+  negative:      { name: T('底片·婚礼'), icon: II.negative,      desc: T('一张婚礼底片，还不知道显出来的是什么。') },
+  note:          { name: T('字条'),       icon: II.note,          desc: T('「我的脸丢了，帮我找回来。」') },
+  diary:         { name: T('日记'),       icon: II.diary,         desc: T('沈念慈的日记，写满三页。') },
+  rouge:         { name: T('胭脂'),       icon: II.rouge,         desc: T('一盒旧胭脂，颜色还很鲜。') },
+  brush:         { name: T('毛笔'),       icon: II.brush,         desc: T('一支狼毫，笔锋完好。') },
+  brassKey:      { name: T('黄铜钥匙'),  icon: II.key,           desc: T('小小的黄铜钥匙。') },
+  genealogy:     { name: T('族谱残页'),  icon: II.genealogy,     desc: T('名字被划掉了，旁边写着「冬月初七出嫁」。') },
+  photoFaceless: { name: T('婚礼照'),    icon: II.photoDone,    desc: T('洗出来的婚礼照。那张脸褪掉了，新娘脸上一片空白。') },
   // desc 随状态变化（回溯后也一致）/ desc follows state, so rollback stays consistent
-  photoDone:     { name: '婚礼照',    icon: II.photoDone,
-                   desc: () => state.nameWritten ? '新娘有了脸。背面写着「沈念慈」。'
-                                                 : '显影完成的婚礼照，新娘有了脸。背面还空着。' }
+  photoDone:     { name: T('婚礼照'),    icon: II.photoDone,
+                   desc: () => state.nameWritten ? T('新娘有了脸。背面写着「沈念慈」。')
+                                                 : T('显影完成的婚礼照，新娘有了脸。背面还空着。') }
 };
 
 /** 取物品描述 / item description (string or fn) */
@@ -60,7 +60,7 @@ const Items = {
     if (!ITEMS[id] || state.inventory.includes(id)) return;
     state.inventory.push(id);
     renderInventory();
-    if (!quiet) msg('获得了「' + ITEMS[id].name + '」。');
+    if (!quiet) msg(T('获得了「{0}」。', ITEMS[id].name));
     if (typeof Pickup !== 'undefined') Pickup.show(id); // 拾取动画 / pickup fly-in
   },
 
@@ -86,7 +86,7 @@ const Items = {
       // 组合技（毛笔×照片等）由谜题模块接管 / combos handled by puzzles
       if (typeof Puzzles !== 'undefined' && Puzzles.onItemSelected &&
           Puzzles.onItemSelected(id)) return;
-      msg('选中了「' + ITEMS[id].name + '」，再点场景里的地方使用。');
+      msg(T('选中了「{0}」，再点场景里的地方使用。', ITEMS[id].name));
     }
   },
 
@@ -103,11 +103,11 @@ const Items = {
     const id = state.selectedItem;
     if (!id) return false;
     const spot = Scene.find(hotspotId);
-    const spotName = spot ? spot.label : '这里';
+    const spotName = spot ? spot.label : null;
     const fn = Items._useMap[id + ':' + hotspotId];
     if (fn) { fn(); return true; }
     // 通用失败反馈 / generic no-effect
-    msg('对「' + ITEMS[id].name + '」来说，' + spotName + '这里用不上。');
+    msg(spotName ? T('对「{0}」来说，{1}这里用不上。', ITEMS[id].name, spotName) : T('对「{0}」来说，这里用不上。', ITEMS[id].name));
     Items.deselect(); // 下次点按回到普通调查 / next tap investigates normally
     return true;
   }

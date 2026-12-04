@@ -67,7 +67,7 @@ function advanceClock() {
   state.clockMin = Math.min(12 * 60, state.clockMin + 15);
   renderClock();
   if (typeof SoundFX !== 'undefined') SoundFX.clunk();
-  msg('挂钟「咔」地一响——' + clockText() + '。');
+  msg(T('挂钟「咔」地一响——{0}。', clockText()));
 }
 
 /* ---------- 消息条 / message bar ---------- */
@@ -95,14 +95,14 @@ function msg(text, ms = 3200) {
 
 /** 立绘 → 说话人名牌 / portrait → speaker name tag */
 const SPEAKERS = {
-  'assets/characters/lin-xiaoyue.webp': '林晓月',
-  'assets/characters/shen-nianzi.webp': '沈念慈',
-  'assets/characters/supporting.webp': '陈教授',
-  'assets/characters/lin-shocked.webp': '林晓月',
-  'assets/characters/lin-resolved.webp': '林晓月',
-  'assets/characters/lin-relieved.webp': '林晓月',
-  'assets/characters/shen-veiled.webp': '沈念慈',
-  'assets/characters/shen-peace.webp': '沈念慈'
+  'assets/characters/lin-xiaoyue.webp': T('林晓月'),
+  'assets/characters/shen-nianzi.webp': T('沈念慈'),
+  'assets/characters/supporting.webp': T('陈教授'),
+  'assets/characters/lin-shocked.webp': T('林晓月'),
+  'assets/characters/lin-resolved.webp': T('林晓月'),
+  'assets/characters/lin-relieved.webp': T('林晓月'),
+  'assets/characters/shen-veiled.webp': T('沈念慈'),
+  'assets/characters/shen-peace.webp': T('沈念慈')
 };
 
 const monologue = {

@@ -95,17 +95,17 @@ for art direction, where you only know what you want after you see it.
 
 ### What's next
 
-An English text mode (the game is Chinese-only today) and a second floor. The upstairs window on
+A second floor. The upstairs window on
 the title screen already has someone in it.
 
 ---
 
 ## Judge notes (private field, if offered)
 
-- Game text is Chinese. A full English walkthrough is in the README under "English walkthrough".
+- The game is fully playable in English (it follows the browser language; ⚙ top right switches). A walkthrough is in the README.
 - Fastest path: lamps 死 → 生 → 归; chest code **1107**; paint lips → brows → eyes; write **沈念慈**, then hang the
   photo in the empty frame. Don't burn it unless you want the bad ending (it can be rolled back).
-- Sound is on by default; headphones recommended (🔊 at the top right turns it off).
+- Sound is on by default; headphones recommended (⚙ at the top right turns it off).
 
 ---
 

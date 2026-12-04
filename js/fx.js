@@ -129,7 +129,7 @@ const Pickup = {
     fx.className = 'pickup-fx';
     fx.innerHTML = (Art.has('item-' + id) ? '<img src="assets/items/' + id + '.webp" alt="">'
       : '<div class="item-card-svg">' + it.icon + '</div>') +
-      '<span class="pickup-name">获得 · ' + it.name + '</span>';
+      '<span class="pickup-name">' + T('获得 · {0}', it.name) + '</span>';
     document.body.appendChild(fx);
     SoundFX.ding();
     await fxWait(1100);
