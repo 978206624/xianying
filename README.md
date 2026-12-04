@@ -47,8 +47,7 @@ The spooky design *is* the interface. Every scare is attached to a real piece of
   stutter more often. At 11:30 the lights die twice.
 - **Sound instead of a soundtrack.** No music, only the room: wind, a stuck clock that ticks and catches, distant
   creaks, the darkroom's lamp hum. It gets denser toward midnight and a heartbeat comes in at 11:45. A second before
-  each scare, the whole room goes silent. Key horror and physical sounds use royalty-free samples (`assets/sfx/`) layered
-  with live WebAudio synthesis and automatic synthesized fallback.
+  each scare, the whole room goes silent. Every action has its own sound, all synthesized live with no audio files.
 - **Nine one-time scares.** A face surfaces between the window bars; a figure flits behind the mirror's dust; the dead
   phone screen reflects a bride standing behind you; after you restore her face she is suddenly *in* the family photo;
   the clock hands spin backwards; idle too long and someone knocks on the front door.
@@ -112,9 +111,9 @@ js/endings.js         endings and epilogue
 js/fx.js              cut-scene, item peek, pickup fly-in, close-ups, opening animation, scene patches
 js/interact.js        hands-on opening: lock wheels, lid, key, drawer, brick
 js/eggs.js            rising tension and the nine scares
-js/audio.js           sampled + WebAudio synthesized SFX and ambience that escalates toward midnight (on by default)
+js/audio.js           synthesized SFX + ambience that escalates toward midnight (on by default)
 js/art.js             optional-art probing
-assets/               scenes, portraits, close-ups, items, UI textures, scene patches, font, SFX samples
+assets/               scenes, portraits, close-ups, items, UI textures, scene patches, font
 tools/                art manifest + generator (dev only), hook scripts
 test/                 headless smoke test
 STORY_DESIGN.md       story, dialogue and puzzle answers (single source of truth)
@@ -131,14 +130,12 @@ STORY_DESIGN.md       story, dialogue and puzzle answers (single source of truth
   any image; all lettering is HTML/CSS.
 - **Font:** [Ma Shan Zheng](https://fonts.google.com/specimen/Ma+Shan+Zheng) by Ma Shan Zheng, SIL Open Font License
   1.1. A subset with only the title glyphs is bundled at `assets/fonts/` together with its licence.
-- **Sound:** 9 key horror/physical sound effects in `assets/sfx/` are royalty-free samples from [Mixkit](https://mixkit.co/free-sound-effects/)
-  under the Mixkit Sound Effects Free License (see `assets/sfx/CREDITS.txt`), paired with live WebAudio synthesis for
-  all remaining cues and seamless synthesized fallback.
+- **Sound:** every sound is synthesized live in the browser with WebAudio. There are no audio files and no
+  recorded or third-party audio.
 
 ## License
 
-[MIT](LICENSE). The bundled font keeps its own licence (OFL 1.1, `assets/fonts/MaShanZheng-OFL.txt`), and the audio
-samples in `assets/sfx/` remain under the Mixkit Sound Effects Free License (`assets/sfx/CREDITS.txt`).
+[MIT](LICENSE). The bundled font keeps its own licence (OFL 1.1, `assets/fonts/MaShanZheng-OFL.txt`).
 
 ---
 

@@ -42,7 +42,7 @@ screenshots.
 
 ## 3. Steering — `.kiro/steering/`
 
-- `product.md`: originality rules. No existing game names in prompts, no third-party visual assets, and text never painted
+- `product.md`: originality rules. No existing game names in prompts, no third-party assets, and text never painted
   into images (the 「生/死/归」 glyphs on the lamps and the price list are overlaid in CSS, because image models misspell Chinese).
 - `tech.md`: static site only, no build step, no runtime dependencies, works offline, 44 px touch targets,
   `prefers-reduced-motion` respected.
