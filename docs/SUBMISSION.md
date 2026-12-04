@@ -14,7 +14,7 @@ Copy-paste material for the Kiroween 2026 Devpost form. Everything here is check
 | Bonus prizes | Best Demo (automatic). Optional: Blog Post, Social Blitz (see below) |
 | GitHub repo | https://github.com/978206624/xianying |
 | Working app URL | https://978206624.github.io/xianying/ (no login) |
-| Demo video | *your YouTube link (public, ≤ 3:00)* |
+| Demo video | https://youtu.be/Vvp_u2jx6zY |
 | Built with | kiro, javascript, html5, css3, webaudio, playwright, github-pages, openai-image-api |
 
 ---
