@@ -1,24 +1,22 @@
 /* ============================================================
- * audio.js — 真实采样 + WebAudio 合成音效与环境声 / sampled + synthesized SFX & ambience
- * 核心恐怖/物理音效优先使用免费商用采样（assets/sfx/*.mp3，见 CREDITS.txt），
- * 加载未完成或离线不可用时自动无缝回退到 WebAudio 现场合成。默认开启，右上角可关。
+ * audio.js — WebAudio 合成音效与环境声 / synthesized SFX + ambience
+ * 全部现场合成，不用任何音频文件（无版权问题，离线可用）。默认开启，右上角可关。
+ * 保留了加载录音的接口（SFX_FILES），目前为空；有录音时优先播放，没有就用合成音。
+ * Everything is synthesized live. A hook for recorded samples remains (SFX_FILES, empty).
  *
  * 两条总线：sfx（事件音效）与 amb（环境声）。惊吓前只压环境声，惊吓音照样响。
  * Two buses: sfx and amb. Scares duck only the ambience, never the sting.
  * ============================================================ */
 'use strict';
 
-const SFX_FILES = {
-  sting:     'assets/sfx/sting.mp3',
-  slam:      'assets/sfx/slam.mp3',
-  knock:     'assets/sfx/knock.mp3',
-  creak:     'assets/sfx/creak.mp3',
-  wind:      'assets/sfx/wind.mp3',
-  heartbeat: 'assets/sfx/heartbeat.mp3',
-  shutter:   'assets/sfx/shutter.mp3',
-  ignite:    'assets/sfx/ignite.mp3',
-  clockTick: 'assets/sfx/clock-tick.mp3'
-};
+/**
+ * 可选的真实录音（key → 路径）。目前为空：全部音效现场合成。
+ * 只放允许随开源仓库再分发的文件（例如 CC0），并在 assets/sfx/CREDITS.txt 注明来源。
+ * Mixkit 等素材库的授权禁止「与源文件一起」再分发，不能放进本仓库。
+ * Optional recorded samples. Empty: every sound is synthesized. Only add files whose
+ * licence allows redistribution in a public source repo (e.g. CC0), with credits.
+ */
+const SFX_FILES = {};
 
 const SoundFX = {
   muted: false,  // 默认开启 / on by default
