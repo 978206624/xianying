@@ -36,56 +36,56 @@ function face(key) {
 
 const TXT = {
   lampOrder: ['lamp-center', 'lamp-left', 'lamp-right'], // 中(死)→左(生)→右(归)
-  lampWrong: '三盏灯一齐灭了。顺序……不对。',
-  lampDone: '三盏红灯齐齐亮起，墙角的暗格「咔」地弹开了。',
-  develop1: '药水一荡，底片上的影子慢慢浮上来……',
-  develop2: '照片里的新娘，没有脸。',
-  develop3: '不对——她有脸。',
-  develop4: '那张脸，是我的脸。',
-  develop5: '再眨一眼，那张脸又褪了下去。新娘的脸上，只剩一片空白。',
+  lampWrong: T('三盏灯一齐灭了。顺序……不对。'),
+  lampDone: T('三盏红灯齐齐亮起，墙角的暗格「咔」地弹开了。'),
+  develop1: T('药水一荡，底片上的影子慢慢浮上来……'),
+  develop2: T('照片里的新娘，没有脸。'),
+  develop3: T('不对——她有脸。'),
+  develop4: T('那张脸，是我的脸。'),
+  develop5: T('再眨一眼，那张脸又褪了下去。新娘的脸上，只剩一片空白。'),
 
-  diaryTitle: '沈念慈的日记',
+  diaryTitle: T('沈念慈的日记'),
   diaryPages: [
-    '冬月初三。娘说，冬月初七我就要出嫁了。嫁的是城东陆家的大少爷，我没见过他。',
-    '冬月初五。今天去照相馆拍了出嫁照。师傅说，照片会把人的魂留住一半。我有点怕。',
-    '冬月初六，出嫁前夜。我把自己的名字从族谱上划掉了。我不是第一个，也不会是最后一个。下一个，是我的外曾孙女。她会回来，替我把名字写回去。'
+    T('冬月初三。娘说，冬月初七我就要出嫁了。嫁的是城东陆家的大少爷，我没见过他。'),
+    T('冬月初五。今天去照相馆拍了出嫁照。师傅说，照片会把人的魂留住一半。我有点怕。'),
+    T('冬月初六，出嫁前夜。我把自己的名字从族谱上划掉了。我不是第一个，也不会是最后一个。下一个，是我的外曾孙女。她会回来，替我把名字写回去。')
   ],
-  genealogyTitle: '族谱残页',
-  genealogyText: '一行名字被朱笔划掉了——「沈念慈」。旁边小字：「冬月初七出嫁」。',
+  genealogyTitle: T('族谱残页'),
+  genealogyText: T('一行名字被朱笔划掉了——「沈念慈」。旁边小字：「冬月初七出嫁」。'),
 
-  mirrorSpeech: '林晓月。A 大民俗学，大二。论文题目是《民国照相馆与民间丧葬影像》。\n——你以为，是你选了这个题吗？',
-  mirrorAfter: '她知道我的一切。她等了我九十年。',
+  mirrorSpeech: T('林晓月。A 大民俗学，大二。论文题目是《民国照相馆与民间丧葬影像》。\n——你以为，是你选了这个题吗？'),
+  mirrorAfter: T('她知道我的一切。她等了我九十年。'),
 
-  makeup: '「眉如远山，眼含秋水，唇点朱砂。」\n下面一行小字：「朱砂先落，远山后起，秋水最后——点了睛，人就醒了。」',
+  makeup: T('「眉如远山，眼含秋水，唇点朱砂。」\n下面一行小字：「朱砂先落，远山后起，秋水最后——点了睛，人就醒了。」'),
   faceOrder: ['lip', 'brow', 'eye'], // 朱砂(唇)→远山(眉)→秋水(眼)，点睛最后
-  faceWrong: '胭脂晕开了……顺序不对。妆容图下面那行小字，说的是先后。',
-  faceAppear: '照片上那片空白里，慢慢长出了一张脸。眉眼跟我很像——可那不是我。',
+  faceWrong: T('胭脂晕开了……顺序不对。妆容图下面那行小字，说的是先后。'),
+  faceAppear: T('照片上那片空白里，慢慢长出了一张脸。眉眼跟我很像——可那不是我。'),
 
   shenSpeech: [
-    '谢谢你，晓月。你终于来了。',
-    '九十年前，我出嫁前夜，把自己的名字从族谱上划掉了——我不想嫁。可第二天，我还是上了陆家的花轿。',
-    '拍出嫁照那天，我的魂有一半留在了底片里。嫁过去的那个我，生儿育女，过完了一辈子，却总像丢了什么。留下来的这一半，没有名字，哪儿也去不了。',
-    '我在这里等一个和我八字一样的人回来，替我把名字写回去。你的论文选题、导师给你的地址、馆主留下的钥匙——每一步，都是我牵着你走的。不是你选了这个题，是这个题选了你。',
-    '照片显影的瞬间，你就走进底片里了。这里是 1937 年和 2026 年之间。只有把名字写回去，你才能走出去。',
-    '你小时候，外婆给你讲过一张没有脸的新娘照片吧？那不是鬼故事。那是我。你外婆，是我的女儿。'
+    T('谢谢你，晓月。你终于来了。'),
+    T('九十年前，我出嫁前夜，把自己的名字从族谱上划掉了——我不想嫁。可第二天，我还是上了陆家的花轿。'),
+    T('拍出嫁照那天，我的魂有一半留在了底片里。嫁过去的那个我，生儿育女，过完了一辈子，却总像丢了什么。留下来的这一半，没有名字，哪儿也去不了。'),
+    T('我在这里等一个和我八字一样的人回来，替我把名字写回去。你的论文选题、导师给你的地址、馆主留下的钥匙——每一步，都是我牵着你走的。不是你选了这个题，是这个题选了你。'),
+    T('照片显影的瞬间，你就走进底片里了。这里是 1937 年和 2026 年之间。只有把名字写回去，你才能走出去。'),
+    T('你小时候，外婆给你讲过一张没有脸的新娘照片吧？那不是鬼故事。那是我。你外婆，是我的女儿。')
   ],
-  twist3: '我不是来救她的。我是她等的人。我来这里，不是偶然。',
-  faceAfter: '照片洗好了，新娘有了脸。供桌上的香炉，墙上的空相框……该怎么送她走？',
+  twist3: T('我不是来救她的。我是她等的人。我来这里，不是偶然。'),
+  faceAfter: T('照片洗好了，新娘有了脸。供桌上的香炉，墙上的空相框……该怎么送她走？'),
 
-  hangThanks: '照片里的新娘对我微微一笑，轻声说：\n「谢谢你，记得我。」',
-  hangDawn: '挂钟「咔、咔、咔」——十二点整。门开了，天亮了。',
+  hangThanks: T('照片里的新娘对我微微一笑，轻声说：\n「谢谢你，记得我。」'),
+  hangDawn: T('挂钟「咔、咔、咔」——十二点整。门开了，天亮了。'),
 
-  burnFlash: '火光一闪，照片卷成灰。门——开了？',
-  badEnding: '你替她留下了。下一张底片里的人，是你。',
-  badLabel: '—— 坏结局 · 替身（可回到烧照片之前）',
-  selfFlash: '笔一落，照片里的新娘慢慢长出了我的脸。\n她从相框里走了出来。我，被关了进去。',
-  selfEnding: '你把自己的名字写了上去。下一张底片里的人，是你。',
-  selfLabel: '—— 坏结局 · 替身（可回到写名字之前）',
-  wrongName: '墨迹慢慢洇开，散得干干净净。\n——她要的不是谁家的媳妇，是她自己的名字。',
-  framePlate: '框底一块铜铭牌：「沈氏 · 民国二十六年冬」。',
-  trueEnding: '沈念慈要的不是被送走，是被记住。\n有些名字不能被划掉。被记住的人，才不会真的消失。\n\n——《显影》完',
-  epilogueProf: '你这篇论文，我三十年前也指导过一个学生写，题目一模一样。\n那个学生，叫沈念慈。',
-  epilogueLast: '最后一帧：林晓月的毕业照洗出来，角落里站着一个穿嫁衣的女人，正在对她笑。'
+  burnFlash: T('火光一闪，照片卷成灰。门——开了？'),
+  badEnding: T('你替她留下了。下一张底片里的人，是你。'),
+  badLabel: T('—— 坏结局 · 替身（可回到烧照片之前）'),
+  selfFlash: T('笔一落，照片里的新娘慢慢长出了我的脸。\n她从相框里走了出来。我，被关了进去。'),
+  selfEnding: T('你把自己的名字写了上去。下一张底片里的人，是你。'),
+  selfLabel: T('—— 坏结局 · 替身（可回到写名字之前）'),
+  wrongName: T('墨迹慢慢洇开，散得干干净净。\n——她要的不是谁家的媳妇，是她自己的名字。'),
+  framePlate: T('框底一块铜铭牌：「沈氏 · 民国二十六年冬」。'),
+  trueEnding: T('沈念慈要的不是被送走，是被记住。\n有些名字不能被划掉。被记住的人，才不会真的消失。\n\n——《显影》完'),
+  epilogueProf: T('你这篇论文，我三十年前也指导过一个学生写，题目一模一样。\n那个学生，叫沈念慈。'),
+  epilogueLast: T('最后一帧：林晓月的毕业照洗出来，角落里站着一个穿嫁衣的女人，正在对她笑。')
 };
 
 const Puzzles = {
@@ -153,12 +153,12 @@ const Puzzles = {
   priceTable() {
     if (!state.priceFlipped) {
       state.priceFlipped = true;
-      msg('全家福一块二，单人半身八毛……字迹很旧。背面好像还写着什么。');
+      msg(T('全家福一块二，单人半身八毛……字迹很旧。背面好像还写着什么。'));
     } else if (!Notebook.has('price-verse')) {
       Notebook.found('price-verse');
-      msg('背面一行小字：「先死后生，方能归。」——像是句口诀。');
+      msg(T('背面一行小字：「先死后生，方能归。」——像是句口诀。'));
     } else {
-      msg('价目表背面：「先死后生，方能归。」');
+      msg(T('价目表背面：「先死后生，方能归。」'));
     }
   },
 
@@ -168,9 +168,9 @@ const Puzzles = {
   formulaPage() {
     if (!Notebook.has('dev-formula')) {
       Notebook.found('dev-formula');
-      msg('残页：「先死后生，方能归。灯下之字，其序亦然。」');
+      msg(T('残页：「先死后生，方能归。灯下之字，其序亦然。」'));
     } else {
-      msg('残页写着：先死后生，方能归。灯下之字，其序亦然。');
+      msg(T('残页写着：先死后生，方能归。灯下之字，其序亦然。'));
     }
   },
 
@@ -178,7 +178,7 @@ const Puzzles = {
    * T2.2 三盏红灯（中死 → 左生 → 右归）
    * ============================================================ */
   lampPress(id) {
-    if (state.solved.lamp) { msg('三盏红灯都亮着，暖得像烛火。'); return; }
+    if (state.solved.lamp) { msg(T('三盏红灯都亮着，暖得像烛火。')); return; }
     if (state.lampOpen) { return; }
     const seq = state.attempts.lampSeq;
     const expected = TXT.lampOrder[seq.length];
@@ -191,14 +191,14 @@ const Puzzles = {
       seq.length = 0;
       for (const l of TXT.lampOrder) Scene.el(l).classList.remove('lit');
       SoundFX.lampOff();
-      msg(TXT.lampWrong + '（口诀是「先死后生，方能归」……）');
+      msg(TXT.lampWrong + T('（口诀是「先死后生，方能归」……）'));
     }
   },
 
   _lampSolved() {
     state.lampOpen = true;
     SoundFX.whoosh();
-    msg(TXT.lampDone + '（去墙角看看）');
+    msg(TXT.lampDone + T('（去墙角看看）'));
   },
 
   /** 恢复快照后重绘红灯 / redraw lamps after restore */
@@ -220,12 +220,12 @@ const Puzzles = {
       Items.add('note');
       Notebook.found('note-clue');
       // 拾取音由拾取动画播放 / pickup sound plays with the fly-in
-      msg('暗格里有一张底片，和一张字条：「我的脸丢了，帮我找回来。」');
+      msg(T('暗格里有一张底片，和一张字条：「我的脸丢了，帮我找回来。」'));
       if (typeof OpenFx !== 'undefined') OpenFx.play('alcove', _lastMsg); // 抽砖演出 / pull the brick
       const el = Scene.el('alcove');
-      el.querySelector('.hs-label').textContent = '空暗格';
+      el.querySelector('.hs-label').textContent = T('空暗格');
     } else {
-      msg('暗格空了。');
+      msg(T('暗格空了。'));
     }
     return true;
   },
@@ -234,9 +234,9 @@ const Puzzles = {
    * 显影盘
    * ============================================================ */
   trayTap() {
-    if (state.solved.lamp) { msg('药水映着红光，很静。'); return true; }
+    if (state.solved.lamp) { msg(T('药水映着红光，很静。')); return true; }
     if (hasItem('negative')) {
-      msg('把底片放进去？先在背包里选中「底片·婚礼」。');
+      msg(T('把底片放进去？先在背包里选中「底片·婚礼」。'));
       return true;
     }
     return false;
@@ -246,11 +246,11 @@ const Puzzles = {
    * T2.5 显影 → 反转 1 → T2.6 解锁
    * ============================================================ */
   async develop() {
-    if (state.solved.lamp || state.negativeDeveloped) { msg('已经显过影了。'); return; }
+    if (state.solved.lamp || state.negativeDeveloped) { msg(T('已经显过影了。')); return; }
     if (state.selectedItem) Items.deselect();
     state.negativeDeveloped = true;
     SoundFX.develop();
-    msg('把底片浸进药水……');
+    msg(T('把底片浸进药水……'));
     await wait(1400);
     Items.remove('negative');
     Items.add('photoFaceless', true);
@@ -260,12 +260,12 @@ const Puzzles = {
       TXT.develop3,
       TXT.develop4,
       TXT.develop5,
-      { text: '（底片背面一行小字：「1937 年冬月，沈念慈出嫁前夜。」）' }
+      { text: T('（底片背面一行小字：「1937 年冬月，沈念慈出嫁前夜。」）') }
     ]);
     Notebook.found('negative-back');
     state.solved.lamp = true;
     advanceClock(); // 11:15
-    msg('大堂那面试衣镜，好像亮了一下。');
+    msg(T('大堂那面试衣镜，好像亮了一下。'));
   },
 
   /* ============================================================
@@ -278,9 +278,9 @@ const Puzzles = {
       state.handkerchiefTaken = true;
       Items.add('handkerchief');
       // 拾取音由拾取动画播放
-      msg('抽屉里叠着一块干净的旧手帕。');
+      msg(T('抽屉里叠着一块干净的旧手帕。'));
     } else {
-      msg('抽屉空了。');
+      msg(T('抽屉空了。'));
     }
     return true;
   },
@@ -291,9 +291,9 @@ const Puzzles = {
       state.matchesTaken = true;
       Items.add('matches');
       // 拾取音由拾取动画播放
-      msg('拿起火柴盒。指腹有点抖。');
+      msg(T('拿起火柴盒。指腹有点抖。'));
     } else {
-      msg('火柴已经拿在手里了……在背包里。');
+      msg(T('火柴已经拿在手里了……在背包里。'));
     }
     return true;
   },
@@ -302,16 +302,16 @@ const Puzzles = {
     if (!state.solved.lamp) return false;            // 默认：蒙灰文案
     if (state.mirrorRevealed) { $('mirror-overlay').classList.add('show'); return true; } // 可再看一次
     if (hasItem('handkerchief')) {
-      msg('镜面的灰还在。背包里有块手帕——选中它再擦。');
+      msg(T('镜面的灰还在。背包里有块手帕——选中它再擦。'));
     } else {
-      msg('镜面蒙着灰。也许找块干净的手帕……柜台下的抽屉？');
+      msg(T('镜面蒙着灰。也许找块干净的手帕……柜台下的抽屉？'));
     }
     return true;
   },
 
   /** 手帕擦镜 → 镜中婚礼 + 团扇日期 */
   wipeMirror() {
-    if (!state.solved.lamp) { msg('镜面擦亮了一些，映出的还是这间大堂。也许……还不到时候。'); return; }
+    if (!state.solved.lamp) { msg(T('镜面擦亮了一些，映出的还是这间大堂。也许……还不到时候。')); return; }
     if (state.mirrorRevealed) { Puzzles.mirrorTap(); return; }
     Items.remove('handkerchief');
     state.mirrorRevealed = true;
@@ -326,20 +326,20 @@ const Puzzles = {
     if (!state.mirrorRevealed || state.mirrorSpoken) return;
     state.mirrorSpoken = true;
     await monologue.show([
-      { text: '镜子里的新娘，慢慢转过头来看我。' },
+      { text: T('镜子里的新娘，慢慢转过头来看我。') },
       { text: TXT.mirrorSpeech, img: face('shenVeil') },  // 还没有脸 / no face yet
       { text: TXT.mirrorAfter, img: face('linShock') }
     ]);
-    msg('团扇上写着「冬月初七」。柜台边那口木箱，锁是四位数的。');
+    msg(T('团扇上写着「冬月初七」。柜台边那口木箱，锁是四位数的。'));
   },
 
   boxTap() {
     if (!state.solved.lamp) return false;            // 默认：锁着
-    if (state.boxOpen) { msg('箱子开着，里面已经空了。'); return true; }
-    if (!state.mirrorRevealed) { msg('四位数的密码锁。四位数字……线索还没找到。'); return true; }
+    if (state.boxOpen) { msg(T('箱子开着，里面已经空了。')); return true; }
+    if (!state.mirrorRevealed) { msg(T('四位数的密码锁。四位数字……线索还没找到。')); return true; }
     Puzzles.openCode((code) => {
       if (code === '1107') { Puzzles._boxOpen(); return true; }
-      msg('密码不对。团扇上写着「冬月初七」……冬月，是几月？');
+      msg(T('密码不对。团扇上写着「冬月初七」……冬月，是几月？'));
       return false;
     });
     return true;
@@ -355,34 +355,33 @@ const Puzzles = {
     Items.add('brassKey', true);
     Notebook.found('diary-pages');
     const el = Scene.el('wooden-box');
-    el.querySelector('.hs-label').textContent = '开着的箱';
+    el.querySelector('.hs-label').textContent = T('开着的箱');
     state.solved.mirror = true;
     advanceClock(); // 11:30
-    msg('木箱开了：一本日记、一盒胭脂、一支毛笔，还有一把小小的黄铜钥匙。挂钟「咔」地一响——' +
-        clockText() + '。', 5200);
+    msg(T('木箱开了：一本日记、一盒胭脂、一支毛笔，还有一把小小的黄铜钥匙。挂钟「咔」地一响——{0}。', clockText()), 5200);
     if (typeof OpenFx !== 'undefined') OpenFx.play('wooden-box', _lastMsg); // 开箱演出 / opening animation
   },
 
   smallDrawerTap() {
-    if (state.smallDrawerOpen) { msg('小抽屉开着，已经空了。'); return true; }
-    msg('锁着。锁孔小小的——像是配那把黄铜钥匙的。');
+    if (state.smallDrawerOpen) { msg(T('小抽屉开着，已经空了。')); return true; }
+    msg(T('锁着。锁孔小小的——像是配那把黄铜钥匙的。'));
     return true;
   },
 
   /** 黄铜钥匙 → 小抽屉 → 族谱残页（佐证：名字被划掉） */
   openSmallDrawer() {
-    if (!state.solved.lamp || !state.boxOpen) { msg('这里好像还用不上钥匙。'); return; }
-    if (state.smallDrawerOpen) { msg('小抽屉已经开过了。'); return; }
+    if (!state.solved.lamp || !state.boxOpen) { msg(T('这里好像还用不上钥匙。')); return; }
+    if (state.smallDrawerOpen) { msg(T('小抽屉已经开过了。')); return; }
     state.smallDrawerOpen = true;
     Items.remove('brassKey');
     Items.add('genealogy', true);
     Notebook.found('genealogy-clue');
     // 开抽屉音由开启演出播放
     Puzzles.read({ title: TXT.genealogyTitle, text: TXT.genealogyText }, () => {
-      msg('她自己划掉的名字。没有名字的人，该怎么回家？');
+      msg(T('她自己划掉的名字。没有名字的人，该怎么回家？'));
     });
     // 开抽屉演出叠在阅读页上面，关掉后看到族谱 / plays above the reading page
-    if (typeof OpenFx !== 'undefined') OpenFx.play('small-drawer', '黄铜钥匙转了半圈，小抽屉开了。里面压着一页族谱。', true);
+    if (typeof OpenFx !== 'undefined') OpenFx.play('small-drawer', T('黄铜钥匙转了半圈，小抽屉开了。里面压着一页族谱。'), true);
   },
 
   /* ============================================================
@@ -396,10 +395,10 @@ const Puzzles = {
   },
 
   standTap() {
-    if (state.solved.face) { msg('木架空了。那张照片，在我手里。'); return true; }
+    if (state.solved.face) { msg(T('木架空了。那张照片，在我手里。')); return true; }
     if (!hasItem('photoFaceless')) return false;     // 默认：空木架
     if (!state.solved.mirror) {
-      msg('把照片夹上木架。新娘脸上一片空白……拿什么给她补上？');
+      msg(T('把照片夹上木架。新娘脸上一片空白……拿什么给她补上？'));
       return true;
     }
     Puzzles.faceCheck();
@@ -408,12 +407,12 @@ const Puzzles = {
 
   /** 前置：胭脂 + 毛笔都在 / prerequisites */
   faceCheck() {
-    if (!state.solved.mirror) { msg('还用不上这些。'); return; }
+    if (!state.solved.mirror) { msg(T('还用不上这些。')); return; }
     const missing = [];
-    if (!hasItem('rouge')) missing.push('胭脂');
-    if (!hasItem('brush')) missing.push('毛笔');
+    if (!hasItem('rouge')) missing.push(T('胭脂'));
+    if (!hasItem('brush')) missing.push(T('毛笔'));
     if (missing.length) {
-      msg('要补脸，还缺：' + missing.join('、') + '。（木箱里也许有。）');
+      msg(T('要补脸，还缺：{0}。（木箱里也许有。）', missing.join(T('、'))));
       return;
     }
     if (state.selectedItem) Items.deselect();
@@ -487,18 +486,18 @@ const Puzzles = {
       return true;
     }
     if (id === 'note') {
-      msg('「我的脸丢了，帮我找回来。」');
+      msg(T('「我的脸丢了，帮我找回来。」'));
       return true;
     }
     if (state.solved.face) {
       if (id === 'brush' && hasItem('photoDone') && !state.nameWritten) {
-        msg('选中了「毛笔」。再点背包里的婚礼照，在背面写字。');
+        msg(T('选中了「毛笔」。再点背包里的婚礼照，在背面写字。'));
         return true;
       }
       if (id === 'photoDone') {
         msg(state.nameWritten
-          ? '选中了「婚礼照」。背面写着「沈念慈」。'
-          : '选中了「婚礼照」。照片的背面还空着。');
+          ? T('选中了「婚礼照」。背面写着「沈念慈」。')
+          : T('选中了「婚礼照」。照片的背面还空着。'));
         return true;
       }
     }
@@ -508,8 +507,8 @@ const Puzzles = {
   /* ---------- 写名字：三选一 / write a name: pick one of three ---------- */
 
   openWrite() {
-    if (!state.solved.face) { msg('还用不上。'); return; }
-    if (state.nameWritten) { msg('照片背面已经写好了「沈念慈」。'); return; }
+    if (!state.solved.face) { msg(T('还用不上。')); return; }
+    if (state.nameWritten) { msg(T('照片背面已经写好了「沈念慈」。')); return; }
     if (state.selectedItem) Items.deselect();
     $('write-overlay').classList.add('show');
   },
@@ -521,7 +520,7 @@ const Puzzles = {
       state.nameWritten = true;
       renderInventory();
       SoundFX.brush();
-      msg('「沈念慈」。墨迹渗进纸里，再也擦不掉了。', 4200);
+      msg(T('「沈念慈」。墨迹渗进纸里，再也擦不掉了。'), 4200);
     } else if (name === 'lu') {
       SoundFX.wrong();
       msg(TXT.wrongName, 5200);
@@ -535,24 +534,24 @@ const Puzzles = {
 
   frameTap() {
     Notebook.found('frame-plate');
-    if (state.photosHanged) { msg('照片端端正正地挂在相框里。'); return true; }
-    msg('墙上有个空相框，像在等一张照片。' + TXT.framePlate, 5200);
+    if (state.photosHanged) { msg(T('照片端端正正地挂在相框里。')); return true; }
+    msg(T('墙上有个空相框，像在等一张照片。') + TXT.framePlate, 5200);
     return true;
   },
 
   incenseTap() {
     if (!state.solved.face) return false;
-    msg('铜香炉，炉灰冷了很久。烧给她……她就能走了吗？');
+    msg(T('铜香炉，炉灰冷了很久。烧给她……她就能走了吗？'));
     return true;
   },
 
   /** 烧照片陷阱（需确认） / the trap: burning */
   tryBurn() {
-    if (!state.solved.face) { msg('现在烧东西，恐怕不妥。'); return; }
-    if (state.photosHanged) { msg('已经不需要烧什么了。'); return; }
-    if (!hasItem('matches')) { msg('香炉冷着，没有火。'); return; }
-    Puzzles.confirm('真的要烧吗？', (yes) => {
-      if (!yes) { msg('火柴收了回去。手心全是汗。'); return; }
+    if (!state.solved.face) { msg(T('现在烧东西，恐怕不妥。')); return; }
+    if (state.photosHanged) { msg(T('已经不需要烧什么了。')); return; }
+    if (!hasItem('matches')) { msg(T('香炉冷着，没有火。')); return; }
+    Puzzles.confirm(T('真的要烧吗？'), (yes) => {
+      if (!yes) { msg(T('火柴收了回去。手心全是汗。')); return; }
       Puzzles._burn();
     });
   },
@@ -565,10 +564,10 @@ const Puzzles = {
 
   /** 照片挂回相框 / hang the photo（真结局） */
   async hangPhoto() {
-    if (!state.solved.face) { msg('相框空着，像在等一张照片。'); return; }
-    if (state.photosHanged) { msg('照片端端正正地挂在相框里。'); return; }
+    if (!state.solved.face) { msg(T('相框空着，像在等一张照片。')); return; }
+    if (state.photosHanged) { msg(T('照片端端正正地挂在相框里。')); return; }
     if (!state.nameWritten) {
-      msg('照片挂上去，又滑了下来。背面空着——没有名字，她认不得回来的路。', 5200);
+      msg(T('照片挂上去，又滑了下来。背面空着——没有名字，她认不得回来的路。'), 5200);
       return;
     }
     if (state.selectedItem) Items.deselect();
@@ -653,7 +652,7 @@ const Puzzles = {
     d.textContent = (Puzzles._code + '----').slice(0, 4).split('').join(' ').replace(/-/g, '—');
   },
   _submitCode() {
-    if (Puzzles._code.length < 4) { msg('四位都拨好再开。'); return; }
+    if (Puzzles._code.length < 4) { msg(T('四位都拨好再开。')); return; }
     const ok = Puzzles._codeOk && Puzzles._codeOk(Puzzles._code);
     if (!ok) {
       $('code-display').classList.add('wrong');

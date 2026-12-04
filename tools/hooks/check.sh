@@ -5,8 +5,10 @@ cd "$(git rev-parse --show-toplevel 2>/dev/null || pwd)" || exit 0
 for f in js/*.js test/*.js tools/*.mjs; do
   node --check "$f" || { echo "SYNTAX ERROR in $f" >&2; exit 1; }
 done
-out=$(node test/smoke.js 2>&1)
-status=$?
-echo "$out" | grep -E "^not ok|FAIL" | head -10
-echo "$out" | tail -1
+status=0
+for lang in zh en; do
+  out=$(XY_LANG=$lang node test/smoke.js 2>&1) || status=1
+  echo "$out" | grep -E "FAIL|untranslated|missing" | head -10
+  echo "$out" | tail -1
+done
 exit $status

@@ -33,58 +33,58 @@ const I = {
  */
 const SCENES = {
   lobby: [
-    { id: 'main-door',      label: '大门',     icon: I.door,     x: 13, y: 53, w: 22, h: 34,
-      text: '拉不开。门纹丝不动，锁孔里没有钥匙。' },
-    { id: 'window',         label: '窗户',     icon: I.window,   x: 13, y: 22, w: 20, h: 26,
-      text: '外面不是街道，是一片黑。街灯和行人全不见了。' },
-    { id: 'phone',          label: '手机',     icon: I.phone,    x: 69, y: 54, w: 10, h: 5,
-      text: '没有信号。一格都没有。' },
-    { id: 'wall-clock',     label: '挂钟',     icon: I.clock,    x: 48, y: 16, w: 14, h: 13,
-      text: () => '停在 ' + clockText() + '。秒针在抖，像是想走，又不敢走。' },
-    { id: 'makeup-chart',   label: '妆容图',   icon: I.easel,    x: 33, y: 29, w: 13, h: 18,
-      text: '墙上一幅「新娘妆容图」，字迹娟秀。' },
-    { id: 'family-photo',   label: '全家福',   icon: I.photo,    x: 60, y: 31, w: 34, h: 14,
-      text: '一张全家福，每个人的脸都模糊了，像被人用手指抹掉。正中间空着一个位置——像是少了一个人。' },
-    { id: 'wall-frame',     label: '相框',     icon: I.frame,    x: 88, y: 29, w: 14, h: 15,
-      text: '墙上有个空相框，像在等一张照片。' }, // 调查逻辑在 Puzzles.frameTap
-    { id: 'counter',        label: '柜台',     icon: I.counter,  x: 76, y: 59, w: 18, h: 6,
-      text: '老式木柜台，台面擦得很亮。' },
-    { id: 'price-table',    label: '价目表',   icon: I.scroll,   x: 52, y: 59, w: 10, h: 8,
-      text: '一张发黄的价目表钉在柜台侧。' },
-    { id: 'counter-drawer', label: '抽屉',     icon: I.drawer,   x: 58, y: 67, w: 19, h: 5,
-      text: '柜台下的抽屉半开着。' },
-    { id: 'small-drawer',   label: '小抽屉',   icon: I.drawer,   x: 77, y: 67, w: 14, h: 5,
-      text: '一个小抽屉，锁着。' },
-    { id: 'mirror',         label: '试衣镜',   icon: I.mirror,   x: 33, y: 55, w: 18, h: 32,
-      text: '镜面蒙着一层灰，照不清人。' },
-    { id: 'altar',          label: '供桌',     icon: I.altar,    x: 24, y: 87, w: 30, h: 6,
-      text: '供桌上一应俱全，香炉、烛台、砚墨。' },
-    { id: 'incense',        label: '香炉',     icon: I.incense,  x: 29, y: 80, w: 14, h: 7,
-      text: '铜香炉，炉灰冷了很久。' },
-    { id: 'matches',        label: '火柴',     icon: I.matchbox, x: 14, y: 83, w: 9, h: 5,
-      text: '供桌角上有一盒火柴。' },
-    { id: 'wooden-box',     label: '木箱',     icon: I.box,      x: 72, y: 82, w: 32, h: 12,
-      text: '一口樟木箱，铜扣上挂着四位数的密码锁。' },
-    { id: 'darkroom-door',  label: '暗房门',   icon: I.darkroom, x: 92, y: 53, w: 14, h: 30,
-      text: '虚掩着，里面透出红光。', act: () => Scene.go('darkroom') }
+    { id: 'main-door',      label: T('大门'),     icon: I.door,     x: 13, y: 53, w: 22, h: 34,
+      text: T('拉不开。门纹丝不动，锁孔里没有钥匙。') },
+    { id: 'window',         label: T('窗户'),     icon: I.window,   x: 13, y: 22, w: 20, h: 26,
+      text: T('外面不是街道，是一片黑。街灯和行人全不见了。') },
+    { id: 'phone',          label: T('手机'),     icon: I.phone,    x: 69, y: 54, w: 10, h: 5,
+      text: T('没有信号。一格都没有。') },
+    { id: 'wall-clock',     label: T('挂钟'),     icon: I.clock,    x: 48, y: 16, w: 14, h: 13,
+      text: () => T('停在 {0}。秒针在抖，像是想走，又不敢走。', clockText()) },
+    { id: 'makeup-chart',   label: T('妆容图'),   icon: I.easel,    x: 33, y: 29, w: 13, h: 18,
+      text: T('墙上一幅「新娘妆容图」，字迹娟秀。') },
+    { id: 'family-photo',   label: T('全家福'),   icon: I.photo,    x: 60, y: 31, w: 34, h: 14,
+      text: T('一张全家福，每个人的脸都模糊了，像被人用手指抹掉。正中间空着一个位置——像是少了一个人。') },
+    { id: 'wall-frame',     label: T('相框'),     icon: I.frame,    x: 88, y: 29, w: 14, h: 15,
+      text: T('墙上有个空相框，像在等一张照片。') }, // 调查逻辑在 Puzzles.frameTap
+    { id: 'counter',        label: T('柜台'),     icon: I.counter,  x: 76, y: 59, w: 18, h: 6,
+      text: T('老式木柜台，台面擦得很亮。') },
+    { id: 'price-table',    label: T('价目表'),   icon: I.scroll,   x: 52, y: 59, w: 10, h: 8,
+      text: T('一张发黄的价目表钉在柜台侧。') },
+    { id: 'counter-drawer', label: T('抽屉'),     icon: I.drawer,   x: 58, y: 67, w: 19, h: 5,
+      text: T('柜台下的抽屉半开着。') },
+    { id: 'small-drawer',   label: T('小抽屉'),   icon: I.drawer,   x: 77, y: 67, w: 14, h: 5,
+      text: T('一个小抽屉，锁着。') },
+    { id: 'mirror',         label: T('试衣镜'),   icon: I.mirror,   x: 33, y: 55, w: 18, h: 32,
+      text: T('镜面蒙着一层灰，照不清人。') },
+    { id: 'altar',          label: T('供桌'),     icon: I.altar,    x: 24, y: 87, w: 30, h: 6,
+      text: T('供桌上一应俱全，香炉、烛台、砚墨。') },
+    { id: 'incense',        label: T('香炉'),     icon: I.incense,  x: 29, y: 80, w: 14, h: 7,
+      text: T('铜香炉，炉灰冷了很久。') },
+    { id: 'matches',        label: T('火柴'),     icon: I.matchbox, x: 14, y: 83, w: 9, h: 5,
+      text: T('供桌角上有一盒火柴。') },
+    { id: 'wooden-box',     label: T('木箱'),     icon: I.box,      x: 72, y: 82, w: 32, h: 12,
+      text: T('一口樟木箱，铜扣上挂着四位数的密码锁。') },
+    { id: 'darkroom-door',  label: T('暗房门'),   icon: I.darkroom, x: 92, y: 53, w: 14, h: 30,
+      text: T('虚掩着，里面透出红光。'), act: () => Scene.go('darkroom') }
   ],
   darkroom: [
-    { id: 'lamp-left',     label: '灯·生',    icon: I.lamp,  x: 23, y: 21, w: 16, h: 11, cls: 'lamp', glyph: '生',
-      text: '红灯下刻着一个字：生。' },
-    { id: 'lamp-center',   label: '灯·死',    icon: I.lamp,  x: 50, y: 16, w: 16, h: 12, cls: 'lamp', glyph: '死',
-      text: '红灯下刻着一个字：死。' },
-    { id: 'lamp-right',    label: '灯·归',    icon: I.lamp,  x: 78, y: 21, w: 16, h: 11, cls: 'lamp', glyph: '归',
-      text: '红灯下刻着一个字：归。' },
-    { id: 'formula-page',  label: '残页',      icon: I.scroll, x: 11, y: 39, w: 13, h: 12,
-      text: '墙上贴着一页残破的口诀。' },
-    { id: 'photo-stand',   label: '照片架',   icon: I.easel,  x: 34, y: 60, w: 22, h: 16,
-      text: '一个空木架，夹照片晾干用的。' },
-    { id: 'dev-tray',      label: '显影盘',   icon: I.tray,   x: 63, y: 69, w: 30, h: 8,
-      text: '盘里的药水很静，映着头顶的红。' },
-    { id: 'alcove',        label: '暗格',     icon: I.niche,  x: 85, y: 49, w: 14, h: 9,
-      text: '墙上有块砖的缝比别处宽。' },
-    { id: 'back-door',     label: '回大堂',   icon: I.door,    x: 8, y: 74, w: 14, h: 26,
-      text: '回到大堂去。', act: () => Scene.go('lobby') }
+    { id: 'lamp-left',     label: T('灯·生'),    icon: I.lamp,  x: 23, y: 21, w: 16, h: 11, cls: 'lamp', glyph: '生',
+      text: T('红灯下刻着一个字：生。') },
+    { id: 'lamp-center',   label: T('灯·死'),    icon: I.lamp,  x: 50, y: 16, w: 16, h: 12, cls: 'lamp', glyph: '死',
+      text: T('红灯下刻着一个字：死。') },
+    { id: 'lamp-right',    label: T('灯·归'),    icon: I.lamp,  x: 78, y: 21, w: 16, h: 11, cls: 'lamp', glyph: '归',
+      text: T('红灯下刻着一个字：归。') },
+    { id: 'formula-page',  label: T('残页'),      icon: I.scroll, x: 11, y: 39, w: 13, h: 12,
+      text: T('墙上贴着一页残破的口诀。') },
+    { id: 'photo-stand',   label: T('照片架'),   icon: I.easel,  x: 34, y: 60, w: 22, h: 16,
+      text: T('一个空木架，夹照片晾干用的。') },
+    { id: 'dev-tray',      label: T('显影盘'),   icon: I.tray,   x: 63, y: 69, w: 30, h: 8,
+      text: T('盘里的药水很静，映着头顶的红。') },
+    { id: 'alcove',        label: T('暗格'),     icon: I.niche,  x: 85, y: 49, w: 14, h: 9,
+      text: T('墙上有块砖的缝比别处宽。') },
+    { id: 'back-door',     label: T('回大堂'),   icon: I.door,    x: 8, y: 74, w: 14, h: 26,
+      text: T('回到大堂去。'), act: () => Scene.go('lobby') }
   ]
 };
 
@@ -106,7 +106,8 @@ const Scene = {
         b.style.setProperty('--w', (s.w || 12) + '%');
         b.style.setProperty('--h', (s.h || 8) + '%');
         // 灯下刻字由页面叠加，不靠生图写字 / glyphs are overlaid, not painted
-        const glyph = s.glyph ? '<span class="hs-glyph">' + s.glyph + '</span>' : '';
+        const glyph = s.glyph ? '<span class="hs-glyph">' + s.glyph +
+          (LANG === 'en' && GLYPH_EN[s.glyph] ? '<small>' + GLYPH_EN[s.glyph] + '</small>' : '') + '</span>' : '';
         b.innerHTML = s.icon + '<span class="hs-spark"></span>' + glyph +
           '<span class="hs-label">' + s.label + '</span>';
         b.setAttribute('aria-label', s.label);
@@ -174,7 +175,7 @@ const Scene = {
       el.classList.toggle('active', el.dataset.area === area);
     });
     const name = document.getElementById('area-name');
-    name.textContent = area === 'lobby' ? '大 堂' : '暗 房';
+    name.textContent = area === 'lobby' ? T('大 堂') : T('暗 房');
     name.classList.add('show');
     clearTimeout(Scene._nameTimer);
     Scene._nameTimer = setTimeout(() => name.classList.remove('show'), 2200);

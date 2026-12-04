@@ -359,7 +359,7 @@ html.art-aligned .hotspot.lamp.lit::after { inset: -35%; mix-blend-mode: screen;
   box-shadow: inset 0 0 0 1px rgba(255,220,200,.25), inset 0 0 10px rgba(0,0,0,.35), 0 3px 10px rgba(0,0,0,.6);
   cursor: pointer;
 }
-#hud-actions #audio-toggle {
+#hud-actions .settings-btn {
   padding: 0;
   width: 44px;
   font-family: inherit;
@@ -1524,6 +1524,98 @@ html.has-wheels .wheel-tip, html.has-wheels #code-pull { display: block; margin-
   #rotate-hint small { font-family: var(--font-serif); letter-spacing: .1em; color: var(--dim); }
 }
 @keyframes rotate-phone { 0%, 30% { transform: rotate(90deg); } 60%, 100% { transform: rotate(0); } }
+
+/* ============================================================
+   设置 / settings panel
+   ============================================================ */
+.settings-btn svg { width: 22px; height: 22px; display: block; margin: auto; }
+#hud-actions .settings-btn { color: var(--gold); }
+/* 封面右上角的齿轮 / gear on the title screen */
+#ts-settings {
+  position: absolute; top: calc(.8rem + env(safe-area-inset-top)); right: .8rem; z-index: 3;
+  width: 44px; height: 44px; padding: 0;
+  color: rgba(234,223,202,.75);
+  background: rgba(0,0,0,.35); border: 1px solid rgba(194,160,103,.4); border-radius: 50%;
+  cursor: pointer;
+}
+#settings-panel { z-index: 85; }
+.settings-inner { max-width: min(22rem, calc(var(--stage-w) - 1.4rem)); text-align: left; }
+.settings-inner h2 { text-align: center; }
+.set-row { display: flex; align-items: center; justify-content: space-between; gap: .8rem; margin: 1rem 0; }
+.set-label { font-family: var(--font-brush); letter-spacing: .12em; color: var(--paper-ink); }
+.seg { display: flex; border-radius: 3px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(80,55,35,.45); }
+.seg button {
+  min-width: 4.4rem; min-height: 44px; padding: 0 .7rem;
+  font: inherit; font-size: .95rem; color: var(--paper-ink-2);
+  background: transparent; border: none; cursor: pointer;
+}
+.seg button + button { box-shadow: inset 1px 0 0 rgba(80,55,35,.35); }
+.seg button.on { color: #f6e8d0; background: linear-gradient(160deg, var(--cinnabar-hi), var(--cinnabar) 55%, var(--cinnabar-deep)); }
+#settings-note { color: var(--cinnabar); text-align: center; }
+.settings-inner .overlay-btn { display: block; margin-left: auto; margin-right: auto; }
+#settings-switch { margin-top: .6rem; }
+
+/* ============================================================
+   英文版 / English layout
+   中文的大字距、竖排在英文里都不合适 / wide CJK tracking and vertical text don't suit English
+   ============================================================ */
+html.i18n-pending body { visibility: hidden; }
+html[lang="en"] {
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Noto Serif SC", serif;
+  --font-brush: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Noto Serif SC", serif;
+}
+html[lang="en"] body * { letter-spacing: .02em !important; }
+html[lang="en"] .small-title, html[lang="en"] .ts-start, html[lang="en"] .ts-tag, html[lang="en"] #area-name,
+html[lang="en"] .overlay-btn, html[lang="en"] .pickup-name, html[lang="en"] #closeup-name { letter-spacing: .08em !important; }
+/* 封面：中文大标题保留，英文副标题与按钮 / keep the brush title, English tagline */
+html[lang="en"] .ts-word, html[lang="en"] .ts-title .title-seal, html[lang="en"] .ts-sign { letter-spacing: inherit !important; }
+html[lang="en"] .ts-word { letter-spacing: .04em !important; }
+html[lang="en"] .ts-sign { letter-spacing: .4em !important; }
+html[lang="en"] .ts-tag { padding-left: 0; font-style: italic; font-size: 3.8cqw; }
+html[lang="en"] .ts-start { padding-left: 0; font-size: 5.4cqw; font-family: var(--font-serif); }
+html[lang="en"] .game-title { letter-spacing: .3rem !important; }
+/* 区域名改横排 / area name horizontal */
+html[lang="en"] #area-name { writing-mode: horizontal-tb; padding: .35rem .8rem; font-size: 1rem; }
+/* 写名字：汉字竖排 + 下面拼音 / name choice: hanzi on top, pinyin below */
+html[lang="en"] #write-choices { gap: .6rem; }
+html[lang="en"] .name-choice {
+  writing-mode: horizontal-tb; min-height: 0; min-width: 0; flex: 1;
+  display: flex; flex-direction: column; align-items: center; gap: .35rem;
+  padding: .9rem .4rem .8rem; font-size: 1.5rem; letter-spacing: .1em !important;
+}
+.name-en { display: none; }
+html[lang="en"] .name-en {
+  display: block; font-family: var(--font-serif); font-size: .82rem; line-height: 1.3;
+  color: var(--paper-ink); letter-spacing: .02em !important;
+}
+html[lang="en"] .name-en i { display: block; font-size: .72rem; color: var(--paper-ink-2); }
+/* 灯下刻字加英文小注 / lamp glyph with English gloss */
+.hs-glyph small { display: block; font-family: var(--font-serif); font-size: .6rem; letter-spacing: .08em; margin-top: .1rem; opacity: .85; }
+/* 补脸三区：英文词更长，字小一点 / face zones: smaller English words */
+html[lang="en"] .face-zone span { font-size: .72rem; }
+/* 背包上方的道具小卡、消息条：英文行距 / English line height */
+html[lang="en"] #msgbar, html[lang="en"] #monologue-text, html[lang="en"] #closeup-text, html[lang="en"] .chat-msg, html[lang="en"] #intro-text { line-height: 1.6; }
+html[lang="en"] .hs-label { font-size: .72rem; }
+
+/* 关掉的设置面板在淡出时不挡点击 / a closing settings panel doesn't swallow taps */
+#settings-panel:not(.show) { pointer-events: none; }
+/* 窄屏：设置一行放不下就换行 / narrow screens: settings rows wrap */
+.set-row { flex-wrap: wrap; }
+@media (max-width: 360px) { .seg button { min-width: 3.6rem; padding: 0 .5rem; } }
+/* 英文窄屏：名字卡片的汉字不折行，补脸面板压紧 / English on narrow screens */
+html[lang="en"] .name-choice { white-space: nowrap; }
+html[lang="en"] .name-en { white-space: normal; }
+@media (max-width: 360px) {
+  html[lang="en"] .name-choice { font-size: 1.2rem; padding-left: .25rem; padding-right: .25rem; }
+  html[lang="en"] #write-choices { gap: .4rem; }
+}
+html[lang="en"] #photo-overlay .small-title { font-size: 1rem; margin-bottom: .5rem; }
+html[lang="en"] #photo-overlay { overflow-y: auto; }
+@media (max-height: 620px) {
+  #photo-overlay .full-img { max-height: 46vh; }
+  #photo-overlay .dim { margin-top: .4rem; font-size: .8rem; line-height: 1.6; }
+  #photo-overlay .overlay-btn { margin-top: .6rem; }
+}
 
 /* 动效减弱 / reduced motion */
 @media (prefers-reduced-motion: reduce) {

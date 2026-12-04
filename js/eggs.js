@@ -88,7 +88,7 @@ const Eggs = {
     if (st) { st.classList.remove('knock'); void st.offsetWidth; st.classList.add('knock'); }
     const door = Scene.el('main-door');
     if (door) { door.classList.remove('egg-door'); void door.offsetWidth; door.classList.add('egg-door'); }
-    setTimeout(() => msg('咚。咚。咚。……有人在外面敲门。', 4200), 300);
+    setTimeout(() => msg(T('咚。咚。咚。……有人在外面敲门。'), 4200), 300);
   },
 
   /** 近景打开时调用，给近景加料 / dress up a close-up as it opens */

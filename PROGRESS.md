@@ -197,9 +197,18 @@ intro 1 · ending-bad 3 · ending-true 3 · 道具：note 2，其余 1 · 界面
 - **事件音效**：点物件 tap · 拿到道具 ding · 答错 wrong · 红灯亮 lampOn · 灯灭 lampOff · 擦镜 wipe · 落笔 brush · 挂钟走 15 分钟 clunk · 沈念慈开口 sigh · 烧照片 ignite · 关门 slam · 锁扣 latch · 砖落地 thud · 显影 develop · 坏结局迎亲锣鼓 procession · 真结局开门与鸟叫 dawn。原来快门声和烛火声各被 13–15 个事件共用，现在各有各的声音。
 - 每个音效都用 OfflineAudioContext 渲染核对过：都能听到、没有削波。
 
+## 英文版与设置 / English mode & settings — 完成 ✔
+
+- `js/i18n.js`：代码里所有中文写成 `T('中文')`（脚本按 JS 词法自动包裹），英文表以中文原文为键，共 300 条；页面里写死的中文在加载时替换
+- 语言在 `<head>` 里决定：本地设置优先，否则跟浏览器（中文浏览器 → 中文，其他 → 英文），首屏不闪中文
+- 画面里保留中文：灯下「死 / 生 / 归」加英文小注；团扇「冬月初七」加释义；写名字三选一保留汉字加拼音（婚后称呼加释义）；封面「显影」、招牌、印章不翻
+- 设置界面（封面右上角和 HUD 的 ⚙）：语言 中文 / English，声音 开启 / 关闭，都记在本地。游戏开始后切语言会先提示「会重新开始」
+- 英文排版：去掉中文大字距，区域名、名字卡改横排，窄屏适配
+- 测试：`node test/smoke.js`（中文）和 `XY_LANG=en node test/smoke.js`（英文）；英文这遍会检查所有提示有没有漏翻
+
 ## 运行 / Run
 
 ```bash
 python3 -m http.server 8000   # 打开 http://localhost:8000
-node test/smoke.js             # 无头全流程烟测
+node test/smoke.js             # 无头全流程烟测（XY_LANG=en 跑英文）
 ```

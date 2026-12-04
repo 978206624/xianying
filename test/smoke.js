@@ -140,11 +140,18 @@ function findHotspot(id) {
 }
 
 /* ---------------- 装载游戏脚本 / load game scripts ---------------- */
-const files = ['state.js','scene.js','items.js','art.js','fx.js','eggs.js','interact.js','puzzles.js','notebook.js','audio.js','endings.js','main.js'];
+const files = ['i18n.js','state.js','scene.js','items.js','art.js','fx.js','eggs.js','interact.js','puzzles.js','notebook.js','audio.js','endings.js','main.js'];
 let code = files.map(f => fs.readFileSync(path.join(__dirname, '..', 'js', f), 'utf8')).join('\n;\n');
 // 独白桩：立即翻页 / stub monologue to resolve immediately
 code += '\n;monologue.show = () => Promise.resolve();\n';
+// 英文模式：记下所有仍含汉字的提示（画面里保留的字除外）/ English run: catch messages that still contain Chinese
+code += `\n;var HAN_LEAKS = [];
+if (LANG === 'en') {
+  const KEEP_HAN = /冬月初七|[生死归]/g;
+  const _msg = msg;
+  msg = function (t, ms) { if (/[\\u3400-\\u9fff]/.test(String(t).replace(KEEP_HAN, ''))) HAN_LEAKS.push(String(t)); return _msg(t, ms); };
+}\n`;
 // 测试驱动 / test driver
 code += '\n' + fs.readFileSync(path.join(__dirname, 'driver.js'), 'utf8');
 
-vm.runInContext(code, vm.createContext({ document: documentStub, window: {}, console, process, setTimeout, clearTimeout, setInterval, clearInterval, Date, Math, Promise }), { filename: 'bundle.js' });
+vm.runInContext(code, vm.createContext({ document: documentStub, window: { XY_LANG: process.env.XY_LANG }, console, process, setTimeout, clearTimeout, setInterval, clearInterval, Date, Math, Promise }), { filename: 'bundle.js' });

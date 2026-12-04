@@ -25,17 +25,17 @@ const Endings = {
 
     if (type === 'bad') {
       txt.innerHTML = TXT.badEnding + '<span class="ghost">' + TXT.badLabel + '</span>';
-      rollback.textContent = '回到烧照片之前';
+      rollback.textContent = T('回到烧照片之前');
     } else if (type === 'self') {
       txt.innerHTML = TXT.selfEnding + '<span class="ghost">' + TXT.selfLabel + '</span>';
-      rollback.textContent = '回到写名字之前';
+      rollback.textContent = T('回到写名字之前');
     } else {
       txt.textContent = TXT.trueEnding;
     }
     ov.dataset.type = isBad ? 'bad' : 'true'; // CSS 按类型换结局底图 / ending art
-    stats.textContent = '用时 / time: ' + Endings.elapsedText();
+    stats.textContent = T('用时 / time: {0}', Endings.elapsedText());
     rollback.classList.toggle('hidden', !isBad || !state.snapshot);
-    restart.textContent = isBad ? '重新开始' : '再玩一次';
+    restart.textContent = isBad ? T('重新开始') : T('再玩一次');
     restart.onclick = () => location.reload();
 
     ov.classList.add('show');
@@ -46,7 +46,7 @@ const Endings = {
     if (!state.startTime) return '—';
     const s = Math.floor((Date.now() - state.startTime) / 1000);
     const m = Math.floor(s / 60);
-    return m + ' 分 ' + (s % 60) + ' 秒';
+    return T('{0} 分 {1} 秒', m, s % 60);
   }
 };
 
@@ -58,7 +58,7 @@ document.getElementById('ending-rollback').addEventListener('pointerup', () => {
     SoundFX.whoosh();
     if (typeof Ambience !== 'undefined') setTimeout(Ambience.start, 600); // 回溯后环境声回来 / ambience returns after rollback
     msg(Endings._last === 'self'
-      ? '回到了写名字之前。她要的，是她自己的名字。'
-      : '回到了烧照片之前。这一次——别烧了。', 5200);
+      ? T('回到了写名字之前。她要的，是她自己的名字。')
+      : T('回到了烧照片之前。这一次——别烧了。'), 5200);
   }
 });

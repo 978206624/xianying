@@ -4,6 +4,18 @@
 <meta charset="UTF-8">
 <!-- 移动端视口 / Mobile viewport -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<!-- 语言：本地设置优先，否则跟浏览器；在首屏绘制前定好 / language, decided before first paint -->
+<script>
+(function () {
+  var l = null;
+  try { l = localStorage.getItem('xy-lang'); } catch (e) {}
+  if (l !== 'zh' && l !== 'en') l = /^zh\b/i.test(navigator.language || '') ? 'zh' : 'en';
+  window.XY_LANG = l;
+  var h = document.documentElement;
+  h.lang = l === 'en' ? 'en' : 'zh-CN';
+  if (l === 'en') h.className += ' i18n-pending';
+})();
+</script>
 <title>显影 · 时光照相馆</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -33,7 +45,7 @@
     <header id="hud">
       <div id="clock" title="挂钟 · 午夜 12 点前离开">11:00</div>
       <div id="hud-actions">
-        <button id="audio-toggle" type="button" title="音效开关">🔊</button>
+        <button id="settings-btn" class="settings-btn" type="button" title="设置" aria-label="设置"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8zm8.2 4.6-1.7 1 .1 1.9-1.9 1.9-1.9-.1-1 1.7h-2.6l-1-1.7-1.9.1-1.9-1.9.1-1.9-1.7-1v-2.6l1.7-1-.1-1.9 1.9-1.9 1.9.1 1-1.7h2.6l1 1.7 1.9-.1 1.9 1.9-.1 1.9 1.7 1z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
         <button id="notebook-btn" type="button" title="线索本">线索本</button>
       </div>
     </header>
@@ -87,7 +99,8 @@
       <p class="ts-tag">中式民俗恐怖解谜</p>
       <p class="ts-start">轻点开始</p>
     </div>
-    <p class="ts-foot">建议戴耳机 · 右上角可关闭声音</p>
+    <p class="ts-foot">建议戴耳机 · 右上角 ⚙ 设置语言与声音</p>
+    <button id="ts-settings" class="settings-btn" type="button" title="设置" aria-label="设置"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8zm8.2 4.6-1.7 1 .1 1.9-1.9 1.9-1.9-.1-1 1.7h-2.6l-1-1.7-1.9.1-1.9-1.9.1-1.9-1.7-1v-2.6l1.7-1-.1-1.9 1.9-1.9 1.9.1 1-1.7h2.6l1 1.7 1.9-.1 1.9 1.9-.1 1.9 1.7 1z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
   </div>
 </div>
 
@@ -144,6 +157,30 @@
     <div class="closeup-hint">轻点任意处返回</div>
     <div id="closeup-hint-gesture" aria-live="polite"></div>
     <button id="closeup-skip" type="button">直接打开</button>
+  </div>
+</div>
+
+<!-- ============ 设置 / Settings（语言、声音）============ -->
+<div id="settings-panel" class="overlay">
+  <div class="overlay-inner panel settings-inner">
+    <h2>设置</h2>
+    <div class="set-row">
+      <span class="set-label">语言 · Language</span>
+      <div class="seg" role="group">
+        <button type="button" class="lang-choice" data-lang="zh">中文</button>
+        <button type="button" class="lang-choice" data-lang="en">English</button>
+      </div>
+    </div>
+    <div class="set-row">
+      <span class="set-label">声音</span>
+      <div class="seg" role="group">
+        <button type="button" data-sound="on">开启</button>
+        <button type="button" data-sound="off">关闭</button>
+      </div>
+    </div>
+    <p id="settings-note" class="dim hidden">切换语言会重新开始游戏。</p>
+    <button id="settings-switch" class="overlay-btn hidden" type="button">切换并重新开始</button>
+    <button id="settings-close" class="overlay-btn" type="button">完成</button>
   </div>
 </div>
 
@@ -264,6 +301,7 @@
 </div>
 
 <!-- 按依赖顺序引入脚本 / scripts in dependency order -->
+<script src="js/i18n.js"></script>
 <script src="js/state.js"></script>
 <script src="js/scene.js"></script>
 <script src="js/items.js"></script>
